@@ -32,11 +32,17 @@
 
   /* Dictionary chunks fetched the first time a language is selected. */
   var CHUNKS = {
-    es: ["js/i18n/es-core.js", "js/i18n/es-pages.js", "js/i18n/es-content.js"],
+    es: [
+      "js/i18n/es-core.js",
+      "js/i18n/es-pages.js",
+      "js/i18n/es-content.js",
+      "js/i18n/es-market.js",
+    ],
     "fr-CA": [
       "js/i18n/fr-CA-core.js",
       "js/i18n/fr-CA-pages.js",
       "js/i18n/fr-CA-content.js",
+      "js/i18n/fr-CA-market.js",
     ],
   };
 
@@ -530,18 +536,47 @@
     });
   }
 
-  function renderDesktopSwitcher() {
-    var navLinks = document.querySelector(".nav-links");
+  /* Marketplace and admin screens do not load Newnavbar.css, so the switcher
+     brings its own stylesheet along. */
+  function ensureMarketplaceStyles() {
+    if (document.getElementById("brainfx-lang-switch-css")) {
+      return;
+    }
 
-    if (!navLinks || navLinks.querySelector(".lang-switch")) {
+    var link = document.createElement("link");
+    link.id = "brainfx-lang-switch-css";
+    link.rel = "stylesheet";
+    link.href = BASE_URL + "css/css/lang-switch.css";
+    document.head.appendChild(link);
+  }
+
+  function renderDesktopSwitcher() {
+    if (document.querySelector(".lang-switch.is-desktop")) {
+      return;
+    }
+
+    /* Marketplace pages keep their nav links absolutely centred, so the
+       switcher belongs in the right-hand action group there. */
+    var actions = document.querySelector(".site-nav .nav-actions");
+    var host = actions || document.querySelector(".nav-links");
+
+    if (!host) {
       return;
     }
 
     var wrapper = document.createElement("div");
-    wrapper.className = "lang-switch is-desktop";
+    wrapper.className =
+      "lang-switch is-desktop" + (actions ? " is-marketplace" : "");
     wrapper.setAttribute("data-i18n-skip", "true");
     wrapper.innerHTML = switcherMarkup(currentLang);
-    navLinks.appendChild(wrapper);
+
+    if (actions) {
+      ensureMarketplaceStyles();
+      actions.insertBefore(wrapper, actions.firstChild);
+    } else {
+      host.appendChild(wrapper);
+    }
+
     bindSwitcher(wrapper);
   }
 
