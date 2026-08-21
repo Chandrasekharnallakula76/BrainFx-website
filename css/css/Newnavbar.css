@@ -243,7 +243,7 @@ html[data-wf-page="6760858fd1c261f9adc849e3"] {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1.25rem;
+  gap: 0.35rem;
   margin: 0 auto;
   flex: 1 1 auto;
 }
@@ -258,7 +258,7 @@ html[data-wf-page="6760858fd1c261f9adc849e3"] {
   color: rgb(0, 0, 0);
   text-decoration: none;
   font-size: 16px;
-  padding: 20px 10px;
+  padding: 20px 8px;
   border-radius: 0px;
   cursor: pointer;
   position: relative;
@@ -1661,4 +1661,188 @@ html[data-wf-page="67693909a05dfb9471b6843e"]
 .precentage-card.is-light .display-size,
 .precentage-card.is-light p {
   color: #ffffff !important;
+}
+
+
+/* ------------------------------------------------------------------ */
+/* Language switcher (js/i18n.js)                                     */
+/* ------------------------------------------------------------------ */
+
+.lang-switch {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.lang-switch .lang-trigger {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  font-family: inherit;
+  color: rgb(0, 0, 0);
+  cursor: pointer;
+  gap: 6px;
+}
+
+.lang-switch .lang-trigger-label {
+  font-weight: 600;
+}
+
+.lang-switch .lang-trigger-caret {
+  font-size: 0.7rem;
+  opacity: 0.6;
+  transition: transform 0.25s ease;
+}
+
+.lang-switch.is-open .lang-trigger {
+  background-color: var(--nav-link-hover-bg);
+  border-bottom: 2px solid var(--nav-link-accent);
+  color: var(--nav-link-hover-color);
+  border-radius: 12px 12px 0 0;
+}
+
+.lang-switch.is-open .lang-trigger-caret {
+  transform: rotate(180deg);
+  opacity: 1;
+}
+
+.lang-switch .lang-dropdown {
+  left: auto;
+  right: 0;
+  transform: none;
+  padding: 0.55rem;
+  min-width: 15rem;
+  border-radius: 1rem;
+}
+
+.lang-switch.is-open .lang-dropdown {
+  display: block;
+}
+
+/* Transparent bridge across the 12px gap so the menu stays open while the
+   pointer travels from the trigger down into it. */
+.lang-switch .lang-dropdown::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 0;
+  right: 0;
+  height: 14px;
+}
+
+.lang-switch .lang-dropdown .arrow {
+  left: auto;
+  right: 1.35rem;
+  transform: none;
+}
+
+.lang-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.lang-option {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  padding: 0.6rem 0.7rem;
+  background: none;
+  border: none;
+  border-radius: 0.7rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #12263a;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.lang-option:hover {
+  background-color: var(--nav-card-surface-hover);
+  color: var(--nav-link-hover-color);
+}
+
+.lang-option-code {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.1rem;
+  padding: 0.15rem 0.35rem;
+  border-radius: 0.45rem;
+  background-color: var(--nav-card-surface);
+  color: var(--nav-card-icon-color);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.lang-option-name {
+  flex: 1 1 auto;
+  white-space: nowrap;
+}
+
+.lang-option-check {
+  flex: 0 0 auto;
+  font-size: 0.75rem;
+  color: var(--nav-link-accent);
+  opacity: 0;
+}
+
+.lang-option.is-active {
+  background-color: var(--nav-card-surface);
+  color: var(--nav-link-active-color);
+  font-weight: 600;
+}
+
+.lang-option.is-active .lang-option-code {
+  background-color: var(--nav-link-accent);
+  color: #ffffff;
+}
+
+.lang-option.is-active .lang-option-check {
+  opacity: 1;
+}
+
+html[data-brainfx-lang-loading="true"] .lang-switch .lang-trigger {
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.lang-switch.is-mobile {
+  display: none;
+}
+
+@media (max-width: 990px) {
+  .lang-switch.is-mobile {
+    display: block;
+    width: 100%;
+  }
+
+  .lang-switch.is-mobile .lang-trigger {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 12px 0;
+  }
+
+  .lang-switch.is-mobile .lang-trigger-caret {
+    margin-left: auto;
+  }
+
+  .lang-switch.is-mobile .lang-dropdown {
+    position: static;
+    margin-top: 0;
+    box-shadow: none;
+    background-color: transparent;
+    padding: 0 0 0.5rem 0;
+    min-width: 0;
+  }
+
+  .lang-switch.is-mobile .lang-dropdown .arrow {
+    display: none;
+  }
 }
