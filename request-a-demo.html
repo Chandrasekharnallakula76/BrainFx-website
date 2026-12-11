@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <!-- This site was created in Webflow. https://webflow.com --><!-- Last Published: Wed Mar 19 2025 08:12:06 GMT+0000 (Coordinated Universal Time) -->
 <html
   data-wf-domain="brainfx.webflow.io"
@@ -31,16 +31,30 @@
       !(function (o, c) {
         var n = c.documentElement,
           t = " w-mod-";
-        (n.className += t + "js"),
+        ((n.className += t + "js"),
           ("ontouchstart" in o ||
             (o.DocumentTouch && c instanceof DocumentTouch)) &&
-            (n.className += t + "touch");
+            (n.className += t + "touch"));
       })(window, document);
     </script>
     <link rel="icon" href="assets/images/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16x16.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="assets/images/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="assets/images/favicon-16x16.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="assets/images/apple-touch-icon.png"
+    />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
@@ -50,7 +64,10 @@
     <style>
       .image-container i {
         font-size: 30px !important; /* Force the icon to be larger */
-        color: var(--nav-card-icon-color, #4f7d1f) !important; /* Optional: Set icon color */
+        color: var(
+          --nav-card-icon-color,
+          #4f7d1f
+        ) !important; /* Optional: Set icon color */
       }
       .provider-card:hover .image-container i,
       .assessment-card:hover .image-container i,
@@ -58,7 +75,7 @@
         color: var(--nav-card-icon-hover-color, #86c23e) !important;
       }
     </style>
-  <style>
+    <style>
       .assessment-dropdown {
         max-height: 80vh;
         overflow: visible;
@@ -79,6 +96,748 @@
       /* Chrome, Edge, Safari */
       .assessment-dropdown .assessment-cards::-webkit-scrollbar {
         display: none;
+      }
+    </style>
+    <style>
+      /* Request a Demo form */
+      .demo-form-card {
+        --demo-blue: #1182cf;
+        --demo-blue-dark: #0b5f95;
+        --demo-ink: #10233a;
+        --demo-muted: #5b6b7f;
+        --demo-border: #d6e1ec;
+        --demo-error: #d64545;
+        position: relative;
+        background: #ffffff;
+        border: 1px solid #e3ebf3;
+        border-radius: 20px;
+        box-shadow:
+          0 24px 60px rgba(11, 95, 149, 0.12),
+          0 2px 6px rgba(16, 35, 58, 0.05);
+        padding: 2.5rem 2.5rem 2rem;
+        overflow: hidden;
+        align-self: start;
+      }
+
+      .demo-form-head {
+        margin-bottom: 1.75rem;
+      }
+
+      .demo-form-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.35rem 0.8rem;
+        border-radius: 8px;
+        background: rgba(17, 130, 207, 0.1);
+        color: var(--demo-blue-dark);
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+
+      .demo-form-title {
+        margin: 0.9rem 0 0.4rem;
+        color: var(--demo-ink);
+        font-size: 2rem;
+        line-height: 1.15;
+        font-weight: 700;
+      }
+
+      .demo-form-sub {
+        margin: 0;
+        color: var(--demo-muted);
+        font-size: 0.92rem;
+        line-height: 1.5;
+      }
+
+      .demo-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.1rem;
+      }
+
+      .demo-form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.1rem;
+      }
+
+      .demo-field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        min-width: 0;
+      }
+
+      .demo-field label {
+        color: var(--demo-ink);
+        font-size: 0.88rem;
+        font-weight: 600;
+      }
+
+      .demo-field label span {
+        color: var(--demo-blue);
+      }
+
+      .demo-input {
+        position: relative;
+      }
+
+      .demo-input i {
+        position: absolute;
+        left: 0.95rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #8aa0b6;
+        font-size: 0.9rem;
+        pointer-events: none;
+        transition: color 0.2s ease;
+      }
+
+      .demo-field input,
+      .demo-field textarea {
+        width: 100%;
+        box-sizing: border-box;
+        margin: 0;
+        border: 1.5px solid var(--demo-border);
+        border-radius: 12px;
+        background: #f8fbfe;
+        color: var(--demo-ink);
+        font: inherit;
+        font-size: 0.97rem;
+        transition:
+          border-color 0.2s ease,
+          box-shadow 0.2s ease,
+          background-color 0.2s ease;
+      }
+
+      .demo-field input {
+        height: 50px;
+        padding: 0 1rem 0 2.6rem;
+      }
+
+      .demo-field textarea {
+        min-height: 120px;
+        padding: 0.85rem 1rem;
+        line-height: 1.5;
+        resize: vertical;
+      }
+
+      .demo-field input::placeholder,
+      .demo-field textarea::placeholder {
+        color: #9aabbc;
+      }
+
+      .demo-field input:hover,
+      .demo-field textarea:hover {
+        border-color: #b9cde0;
+      }
+
+      .demo-field input:focus,
+      .demo-field textarea:focus {
+        outline: none;
+        border-color: var(--demo-blue);
+        background: #ffffff;
+        box-shadow: 0 0 0 4px rgba(17, 130, 207, 0.14);
+      }
+
+      .demo-input:focus-within i {
+        color: var(--demo-blue);
+      }
+
+      .demo-error {
+        display: none;
+        margin: 0;
+        color: var(--demo-error);
+        font-size: 0.8rem;
+      }
+
+      .demo-field.is-invalid input,
+      .demo-field.is-invalid textarea {
+        border-color: var(--demo-error);
+        background: #fffafa;
+      }
+
+      .demo-field.is-invalid input:focus,
+      .demo-field.is-invalid textarea:focus {
+        box-shadow: 0 0 0 4px rgba(214, 69, 69, 0.12);
+      }
+
+      .demo-field.is-invalid .demo-error {
+        display: block;
+      }
+
+      .demo-submit {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+        width: 100%;
+        height: 54px;
+        margin-top: 0.4rem;
+        border: 0;
+        border-radius: 12px;
+        background: #1182cf;
+        color: #ffffff;
+        font: inherit;
+        font-size: 1.02rem;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 14px 28px rgba(17, 130, 207, 0.25);
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease,
+          background-color 0.2s ease;
+      }
+
+      .demo-submit:hover {
+        transform: translateY(-1px);
+        background: #0b5f95;
+        box-shadow: 0 18px 32px rgba(17, 130, 207, 0.32);
+      }
+
+      .demo-submit:focus-visible {
+        outline: 3px solid rgba(17, 130, 207, 0.35);
+        outline-offset: 3px;
+      }
+
+      .demo-submit-icon {
+        transition: transform 0.2s ease;
+      }
+
+      .demo-submit:hover .demo-submit-icon {
+        transform: translateX(3px);
+      }
+
+      .demo-spinner {
+        display: none;
+        width: 18px;
+        height: 18px;
+        border: 2px solid rgba(255, 255, 255, 0.4);
+        border-top-color: #ffffff;
+        border-radius: 50%;
+        animation: demo-spin 0.8s linear infinite;
+      }
+
+      .demo-submit.is-loading {
+        cursor: progress;
+        opacity: 0.9;
+        transform: none;
+      }
+
+      .demo-submit.is-loading .demo-submit-icon {
+        display: none;
+      }
+
+      .demo-submit.is-loading .demo-spinner {
+        display: inline-block;
+      }
+
+      @keyframes demo-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .demo-success {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem 0.5rem;
+        text-align: center;
+      }
+
+      .demo-success[hidden],
+      .demo-form[hidden] {
+        display: none;
+      }
+
+      .demo-success-icon {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 76px;
+        height: 76px;
+        margin-bottom: 1.4rem;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #8cc63f 0%, #5ea82b 100%);
+        box-shadow: 0 14px 28px rgba(140, 198, 63, 0.35);
+      }
+
+      .demo-success-icon::before,
+      .demo-success-icon::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 2px solid rgba(140, 198, 63, 0.45);
+        opacity: 0;
+      }
+
+      .demo-success-icon svg {
+        width: 44px;
+        height: 44px;
+      }
+
+      .demo-success-check {
+        stroke: #ffffff;
+        stroke-width: 4.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-dasharray: 40;
+        stroke-dashoffset: 40;
+      }
+
+      .demo-success.is-shown .demo-success-icon {
+        animation: demo-pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+      }
+
+      .demo-success.is-shown .demo-success-icon::before {
+        animation: demo-ripple 1.6s ease-out 0.4s 2;
+      }
+
+      .demo-success.is-shown .demo-success-icon::after {
+        animation: demo-ripple 1.6s ease-out 0.9s 2;
+      }
+
+      .demo-success.is-shown .demo-success-check {
+        animation: demo-draw 0.45s ease-out 0.4s forwards;
+      }
+
+      .demo-success.is-shown h3 {
+        animation: demo-rise 0.5s ease-out 0.55s both;
+      }
+
+      .demo-success.is-shown p {
+        animation: demo-rise 0.5s ease-out 0.7s both;
+      }
+
+      .demo-success-timer {
+        width: 160px;
+        height: 4px;
+        margin-top: 2rem;
+        overflow: hidden;
+        border-radius: 4px;
+        background: #e8eef4;
+      }
+
+      .demo-success-timer span {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #1182cf, #8cc63f);
+        transform-origin: left center;
+      }
+
+      .demo-success.is-shown .demo-success-timer {
+        animation: demo-rise 0.5s ease-out 0.85s both;
+      }
+
+      .demo-success.is-shown .demo-success-timer span {
+        animation: demo-countdown 8s linear forwards;
+      }
+
+      @keyframes demo-pop {
+        0% {
+          transform: scale(0);
+          opacity: 0;
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      @keyframes demo-ripple {
+        0% {
+          transform: scale(1);
+          opacity: 0.8;
+        }
+        100% {
+          transform: scale(1.8);
+          opacity: 0;
+        }
+      }
+
+      @keyframes demo-draw {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+
+      @keyframes demo-rise {
+        0% {
+          transform: translateY(12px);
+          opacity: 0;
+        }
+        100% {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      @keyframes demo-countdown {
+        from {
+          transform: scaleX(1);
+        }
+        to {
+          transform: scaleX(0);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .demo-success.is-shown *,
+        .demo-success.is-shown *::before,
+        .demo-success.is-shown *::after {
+          animation: none !important;
+        }
+
+        .demo-success-check {
+          stroke-dashoffset: 0;
+        }
+      }
+
+      .demo-success h3 {
+        margin: 0 0 0.5rem;
+        color: var(--demo-ink);
+        font-size: 1.6rem;
+        font-weight: 700;
+      }
+
+      .demo-success p {
+        margin: 0 auto 0;
+        max-width: 26rem;
+        color: var(--demo-muted);
+        line-height: 1.55;
+      }
+
+      .demo-botcheck {
+        display: none !important;
+      }
+
+      .demo-form-alert {
+        margin: 0;
+        padding: 0.8rem 1rem;
+        border: 1px solid rgba(214, 69, 69, 0.3);
+        border-radius: 10px;
+        background: #fff5f5;
+        color: #b23a3a;
+        font-size: 0.9rem;
+      }
+
+      .demo-form-alert[hidden] {
+        display: none;
+      }
+
+      @media (max-width: 767px) {
+        .demo-form-card {
+          padding: 2rem 1.25rem 1.5rem;
+          border-radius: 16px;
+        }
+
+        .demo-form-row {
+          grid-template-columns: 1fr;
+        }
+
+        .demo-form-title {
+          font-size: 1.65rem;
+        }
+      }
+    </style>
+    <style>
+      /* Request a Demo page layout */
+      .demo-page {
+        background:
+          radial-gradient(
+            60rem 30rem at 85% 0%,
+            rgba(17, 130, 207, 0.08),
+            transparent 70%
+          ),
+          radial-gradient(
+            40rem 24rem at 0% 30%,
+            rgba(140, 198, 63, 0.07),
+            transparent 70%
+          ),
+          #f7fafd;
+      }
+
+      .demo-page-wrap {
+        padding-top: 7rem;
+        padding-bottom: 3rem;
+      }
+
+      .demo-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+        gap: 4.5rem;
+        align-items: start;
+      }
+
+      .demo-intro {
+        padding-top: 0.5rem;
+        color: #10233a;
+      }
+
+      .demo-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #0b5f95;
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .demo-heading {
+        margin: 1rem 0 1.25rem;
+        color: #10233a;
+        font-size: clamp(2.4rem, 4vw, 3.6rem);
+        line-height: 1.08;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .demo-heading span {
+        background: linear-gradient(90deg, #1182cf 0%, #0b5f95 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .demo-lead {
+        margin: 0 0 1rem;
+        color: #10233a;
+        font-size: 1.2rem;
+        line-height: 1.55;
+        font-weight: 500;
+      }
+
+      .demo-copy {
+        margin: 0;
+        color: #5b6b7f;
+        font-size: 1rem;
+        line-height: 1.7;
+      }
+
+      .demo-subheading {
+        margin: 0 0 1.1rem;
+        color: #10233a;
+        font-size: 1.05rem;
+        font-weight: 700;
+        line-height: 1.3;
+      }
+
+      .demo-benefits {
+        margin-top: 2.25rem;
+      }
+
+      .demo-benefit-list {
+        display: grid;
+        gap: 0.65rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .demo-benefit-list li {
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+        margin: 0;
+        padding: 0.75rem 1rem;
+        border: 1px solid #e3ebf3;
+        border-radius: 14px;
+        background: #ffffff;
+        box-shadow: 0 6px 18px rgba(11, 95, 149, 0.05);
+        color: #10233a;
+        font-size: 0.98rem;
+        line-height: 1.45;
+        transition:
+          border-color 0.2s ease,
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .demo-benefit-list li:hover {
+        border-color: #c6dcef;
+        transform: translateX(3px);
+        box-shadow: 0 10px 24px rgba(11, 95, 149, 0.1);
+      }
+
+      .demo-benefit-icon {
+        flex: 0 0 36px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: rgba(17, 130, 207, 0.1);
+        color: #1182cf;
+        font-size: 0.95rem;
+      }
+
+      .demo-steps {
+        grid-column: 1 / -1;
+        padding: 2.25rem 2.5rem;
+        border-radius: 20px;
+        background: linear-gradient(135deg, #0b5f95 0%, #1182cf 100%);
+        color: #ffffff;
+        box-shadow: 0 18px 40px rgba(11, 95, 149, 0.2);
+      }
+
+      .demo-steps .demo-subheading {
+        margin-bottom: 1.5rem;
+        color: #ffffff;
+        font-size: 1.35rem;
+      }
+
+      .demo-step-list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 2.75rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .demo-step-list li {
+        position: relative;
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        margin: 0;
+        padding: 1.4rem 1.35rem;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.08);
+        transition:
+          background-color 0.25s ease,
+          transform 0.25s ease;
+      }
+
+      .demo-step-list li:hover {
+        background: rgba(255, 255, 255, 0.14);
+        transform: translateY(-3px);
+      }
+
+      .demo-step-list li:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 100%;
+        width: 2.75rem;
+        height: 0;
+        border-top: 2px dashed rgba(255, 255, 255, 0.45);
+        transform: translateY(-50%);
+      }
+
+      .demo-step-list li:not(:last-child)::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: calc(100% + 1.375rem);
+        z-index: 1;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #8cc63f;
+        box-shadow: 0 0 0 4px rgba(140, 198, 63, 0.3);
+        transform: translate(-50%, -50%);
+      }
+
+      .demo-step-icon {
+        flex: 0 0 46px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        background: #ffffff;
+        color: #1182cf;
+        font-size: 1.1rem;
+        box-shadow: 0 8px 18px rgba(5, 40, 70, 0.18);
+      }
+
+      .demo-step-num {
+        display: block;
+        margin-bottom: 0.2rem;
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .demo-step-list strong {
+        display: block;
+        font-size: 1.05rem;
+      }
+
+      .demo-step-list p {
+        margin: 0.3rem 0 0;
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 0.92rem;
+        line-height: 1.5;
+      }
+
+      .demo-layout .demo-form-card {
+        position: sticky;
+        top: 110px;
+        transform: translateY(40px);
+      }
+
+      .demo-field label {
+        margin: 0;
+        display: block;
+      }
+
+      @media (max-width: 991px) {
+        .demo-page-wrap {
+          padding-top: 6rem;
+          padding-bottom: 2.5rem;
+        }
+
+        .demo-layout {
+          grid-template-columns: 1fr;
+          gap: 2.5rem;
+        }
+
+        .demo-layout .demo-form-card {
+          position: relative;
+          top: 0;
+        }
+
+        .demo-step-list {
+          grid-template-columns: 1fr;
+          gap: 2.5rem;
+        }
+
+        .demo-step-list li:not(:last-child)::after {
+          top: 100%;
+          left: 50%;
+          width: 0;
+          height: 2.5rem;
+          border-top: 0;
+          border-left: 2px dashed rgba(255, 255, 255, 0.45);
+          transform: translateX(-50%);
+        }
+
+        .demo-step-list li:not(:last-child)::before {
+          top: calc(100% + 1.25rem);
+          left: 50%;
+        }
+
+        .demo-steps {
+          padding: 1.75rem 1.25rem;
+        }
       }
     </style>
   </head>
@@ -120,7 +879,7 @@
             );
           }
 
-           ::selection {
+          ::selection {
             background: #0b5f95;
             color: #ffffff;
           }
@@ -135,10 +894,7 @@
                   id="w-node-e2b8ba89-0725-6719-9a04-e97eb499049f-b499049b"
                   class="top-bar-col-1"
                 >
-                 <div class="eyebrow">
-                   
-                  
-                  </div>
+                  <div class="eyebrow"></div>
                 </div>
                 <div
                   id="w-node-e2b8ba89-0725-6719-9a04-e97eb49904a4-b499049b"
@@ -196,7 +952,7 @@
                       ><div class="eyebrow is-mob">Login</div></a
                     >
                   </div>
-                    <!-- <a
+                  <!-- <a
                     href="request-a-demo.html"
                     class="demo-btn is-mob w-inline-block"
                     ><div class="eyebrow txt-bold is-mob">
@@ -262,7 +1018,7 @@
                     </a>
                     <div class="horizental-line"></div>
 
-                   <div class="submenu">
+                    <div class="submenu">
                       <a href="360.html">
                         <i class="fa-solid fa-globe"></i>
                         <span>360 Assessment</span>
@@ -307,7 +1063,12 @@
                       </a>
                     </div>
                     <div class="horizental-line"></div>
-                    <a class="mobile-market-places" href="market-places/index.html" target="_blank" rel="noopener">
+                    <a
+                      class="mobile-market-places"
+                      href="market-places/index.html"
+                      target="_blank"
+                      rel="noopener"
+                    >
                       <i class="fas fa-store"></i> <span>Market Place</span>
                     </a>
                     <div class="horizental-line"></div>
@@ -343,7 +1104,10 @@
                               </div>
                               <div class="card-text-main">
                                 <h3>The Science Behind BrainFx</h3>
-                                <p>Explore the research foundation behind the BrainFx approach to brain health and function.</p>
+                                <p>
+                                  Explore the research foundation behind the
+                                  BrainFx approach to brain health and function.
+                                </p>
                               </div>
                             </div>
                           </a>
@@ -354,7 +1118,10 @@
                               </div>
                               <div class="card-text-main">
                                 <h3>Scientific Validation</h3>
-                                <p>Review the evidence supporting BrainFx accuracy, reliability, and clinical value.</p>
+                                <p>
+                                  Review the evidence supporting BrainFx
+                                  accuracy, reliability, and clinical value.
+                                </p>
                               </div>
                             </div>
                           </a>
@@ -377,7 +1144,10 @@
                               </div>
                               <div class="card-text-main">
                                 <h3>Physicians</h3>
-                                <p>Physicians carefully diagnose and effectively treat health conditions.</p>
+                                <p>
+                                  Physicians carefully diagnose and effectively
+                                  treat health conditions.
+                                </p>
                               </div>
                             </div>
                           </a>
@@ -388,7 +1158,10 @@
                               </div>
                               <div class="card-text-main">
                                 <h3>Health Care Organizations</h3>
-                                <p>Health care organizations can use BrainFx to support integrated care and service planning.</p>
+                                <p>
+                                  Health care organizations can use BrainFx to
+                                  support integrated care and service planning.
+                                </p>
                               </div>
                             </div>
                           </a>
@@ -399,7 +1172,10 @@
                               </div>
                               <div class="card-text-main">
                                 <h3>Senior Care</h3>
-                                <p>Senior care supports comfort, safety, and well-being for older adults.</p>
+                                <p>
+                                  Senior care supports comfort, safety, and
+                                  well-being for older adults.
+                                </p>
                               </div>
                             </div>
                           </a>
@@ -410,7 +1186,10 @@
                               </div>
                               <div class="card-text-main">
                                 <h3>Employers</h3>
-                                <p>Employers benefit from practical cognitive insights that support workforce health.</p>
+                                <p>
+                                  Employers benefit from practical cognitive
+                                  insights that support workforce health.
+                                </p>
                               </div>
                             </div>
                           </a>
@@ -421,7 +1200,10 @@
                               </div>
                               <div class="card-text-main">
                                 <h3>Athletics</h3>
-                                <p>Athletics programs can use BrainFx to support performance and recovery decisions.</p>
+                                <p>
+                                  Athletics programs can use BrainFx to support
+                                  performance and recovery decisions.
+                                </p>
                               </div>
                             </div>
                           </a>
@@ -445,7 +1227,10 @@
                                 </div>
                                 <div class="card-text-main">
                                   <h3>360</h3>
-                                  <p>BrainFx 360 offers a broader connected view of neurofunction and performance.</p>
+                                  <p>
+                                    BrainFx 360 offers a broader connected view
+                                    of neurofunction and performance.
+                                  </p>
                                 </div>
                               </div>
                             </a>
@@ -456,7 +1241,10 @@
                                 </div>
                                 <div class="card-text-main">
                                   <h3>Screen</h3>
-                                  <p>BrainFx SCREEN supports fast cognitive screening for focused clinical review.</p>
+                                  <p>
+                                    BrainFx SCREEN supports fast cognitive
+                                    screening for focused clinical review.
+                                  </p>
                                 </div>
                               </div>
                             </a>
@@ -467,7 +1255,10 @@
                                 </div>
                                 <div class="card-text-main">
                                   <h3>VCA</h3>
-                                  <p>BrainFx VCA presents visual cognitive insights in a compact and practical format.</p>
+                                  <p>
+                                    BrainFx VCA presents visual cognitive
+                                    insights in a compact and practical format.
+                                  </p>
                                 </div>
                               </div>
                             </a>
@@ -478,18 +1269,28 @@
                                 </div>
                                 <div class="card-text-main">
                                   <h3>Assessment Bundle</h3>
-                                  <p>Integrated BrainFx assessments supporting faster, smarter clinical decision-making.</p>
+                                  <p>
+                                    Integrated BrainFx assessments supporting
+                                    faster, smarter clinical decision-making.
+                                  </p>
                                 </div>
                               </div>
                             </a>
                             <a href="brainfx-training.html">
-                              <div class="assessment-card" data-training-card="true">
+                              <div
+                                class="assessment-card"
+                                data-training-card="true"
+                              >
                                 <div class="image-container">
                                   <i class="fa-solid fa-graduation-cap"></i>
                                 </div>
                                 <div class="card-text-main">
                                   <h3>Training</h3>
-                                  <p>BrainFx training supports learning, certification, and confident assessment delivery.</p>
+                                  <p>
+                                    BrainFx training supports learning,
+                                    certification, and confident assessment
+                                    delivery.
+                                  </p>
                                 </div>
                               </div>
                             </a>
@@ -507,7 +1308,11 @@
                         <i class="fas fa-brain"></i> Nova Brain
                       </span>
                     </a>
-                    <a href="market-places/index.html" target="_blank" rel="noopener">
+                    <a
+                      href="market-places/index.html"
+                      target="_blank"
+                      rel="noopener"
+                    >
                       <span class="nav-link">
                         <i class="fas fa-store"></i> Market Place
                       </span>
@@ -519,7 +1324,10 @@
                         <div class="btn-label-txt">Request a Demo</div>
                       </div>
                       <div class="btn-clickabe">
-                        <a href="request-a-demo.html" class="btn-link w-inline-block">
+                        <a
+                          href="request-a-demo.html"
+                          class="btn-link w-inline-block"
+                        >
                           <span class="screen-reader-only">Request a Demo</span>
                         </a>
                       </div>
@@ -548,245 +1356,474 @@
           </div>
         </nav>
 
+        <section class="section demo-page">
+          <div class="content">
+            <div class="container-padding-global">
+              <div class="section-wrapper demo-page-wrap">
+                <div class="demo-layout">
+                  <div class="demo-intro">
+                    <span class="demo-eyebrow">Request a demo</span>
+                    <h1 class="demo-heading">
+                      Connect with an <span>expert</span>
+                    </h1>
+                    <p class="demo-lead">
+                      See for yourself why 1,000+ clinicians trust BrainFx to
+                      deliver the critical insights and tools they need to
+                      provide better care, faster.
+                    </p>
+                    <p class="demo-copy">
+                      BrainFx's assessment and treatment planning platform
+                      provides everything you need to build personalized
+                      cognitive health profiles, objectively identify areas of
+                      deficit, and develop highly targeted treatment plans,
+                      backed by a dedicated clinical and technical support team
+                      committed to your success.
+                    </p>
 
-        <section class="section is-providers-hero">
-          <div class="content">
-            <div class="container-padding-global">
-              <div class="section-wrapper is-providers-hero">
-                <div class="hero-page-label no-padding">
-                  <h1 class="display-size-s ch-16">Connect with an expert</h1>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-        <section class="section">
-          <div class="content">
-            <div class="container-padding-global">
-              <div class="section-wrapper is-our-story">
-                <div class="_2-col-grid is-contant-form">
-                  <div class="contact-info-wrap">
-                    <div class="contact-links-top is-demo-form">
-                      <p class="p-size">
-  See for yourself why 1,000+ clinicians trust BrainFx to deliver the critical insights and tools they need to provide better care, faster.
-  <br /><br />
-  BrainFx's assessment and treatment planning platform provides everything you need to build personalized cognitive health profiles, objectively identify areas of deficit, and develop highly targeted treatment plans—backed by a dedicated clinical and technical support team committed to your success.
-</p>
-                    </div>
-                    <div class="contact-links-bottom">
-                      <div class="rich-txt w-richtext">
-                       <p>
-  <strong>With BrainFx's platform, you'll be able to:</strong>
-</p>
-                        <ul role="list">
-                          <li>
-                            Assess for mild to moderate cognitive dysfunction
-                          </li>
-                          <li>
-  Conduct quick screens or comprehensive assessments – from anywhere
-</li>
-                          <li>
-                            Confidently make objective, performance-based
-                            decisions
-                          </li>
-                          <li>Improve treatment planning</li>
-                          <li>
-                            Reduce manual paperwork and report writing time
-                          </li>
-                        </ul>
-                   
-                      </div>
+                    <div class="demo-benefits">
+                      <h2 class="demo-subheading">
+                        With BrainFx's platform, you'll be able to:
+                      </h2>
+                      <ul class="demo-benefit-list" role="list">
+                        <li>
+                          <span class="demo-benefit-icon"
+                            ><i class="fa-solid fa-brain"></i
+                          ></span>
+                          <span
+                            >Assess for mild to moderate cognitive
+                            dysfunction</span
+                          >
+                        </li>
+                        <li>
+                          <span class="demo-benefit-icon"
+                            ><i class="fa-solid fa-laptop-medical"></i
+                          ></span>
+                          <span
+                            >Conduct quick screens or comprehensive assessments
+                            from anywhere</span
+                          >
+                        </li>
+                        <li>
+                          <span class="demo-benefit-icon"
+                            ><i class="fa-solid fa-chart-line"></i
+                          ></span>
+                          <span
+                            >Confidently make objective, performance-based
+                            decisions</span
+                          >
+                        </li>
+                        <li>
+                          <span class="demo-benefit-icon"
+                            ><i class="fa-solid fa-clipboard-list"></i
+                          ></span>
+                          <span>Improve treatment planning</span>
+                        </li>
+                        <li>
+                          <span class="demo-benefit-icon"
+                            ><i class="fa-solid fa-file-lines"></i
+                          ></span>
+                          <span
+                            >Reduce manual paperwork and report writing
+                            time</span
+                          >
+                        </li>
+                      </ul>
                     </div>
                   </div>
-                  <!-- <div class="contant-from-wrap">
-                    <div class="contact-form-header">
-                      <div class="h1-size">Request a demo</div>
-                    </div> -->
-
-                    <!-- <div class="form-contact w-form">
-                      <form
-                        action="https://api.web3forms.com/submit"
-                        method="POST"
-                        id="wf-form-Contact-Form"
-                        class="form-elements-wrap is-contact-form"
+                  <div class="demo-form-card" id="demo-form-card">
+                    <div class="demo-form-head">
+                      <span class="demo-form-badge"
+                        ><i class="fa-solid fa-calendar-check"></i> Free
+                        personalized demo</span
                       >
+                      <h2 class="demo-form-title">Request a Demo</h2>
+                      <p class="demo-form-sub">
+                        Share a few details and our team will be in touch.
+                      </p>
+                    </div>
 
-                        <input
-                          type="hidden"
-                          name="access_key"
-                          value="0e2dadf4-eef2-44e1-847e-7754a72df47c"
-                        />
-                        <input
-                          type="hidden"
-                          name="subject"
-                          id="form-subject"
-                          value="Request a demo"
-                        />
+                    <form
+                      id="demo-form"
+                      class="demo-form"
+                      action="https://api.web3forms.com/submit"
+                      method="POST"
+                      novalidate
+                    >
+                      <input
+                        type="hidden"
+                        name="access_key"
+                        value="99eb91e2-7415-448a-9224-76c15004c5ff"
+                      />
+                      <input
+                        type="hidden"
+                        name="subject"
+                        id="demo-subject"
+                        value="New Request a Demo submission"
+                      />
+                      <input
+                        type="hidden"
+                        name="from_name"
+                        value="BrainFx Website"
+                      />
+                      <input
+                        type="hidden"
+                        name="name"
+                        id="demo-fullname"
+                        value=""
+                      />
+                      <input
+                        type="checkbox"
+                        name="botcheck"
+                        class="demo-botcheck"
+                        tabindex="-1"
+                        autocomplete="off"
+                        aria-hidden="true"
+                      />
 
-                        <div class="_2-col-form-wrap">
-                          <input
-                            class="form-txt-field w-input"
-                            maxlength="256"
-                            name="first_name"
-                            placeholder="First name"
-                            id="name"
-                            type="text"
-                            required
-                          />
-                          <input
-                            class="form-txt-field w-input"
-                            maxlength="256"
-                            name="last_name"
-                            placeholder="Last name"
-                            type="text"
-                            required
-                          />
+                      <div class="demo-form-row">
+                        <div class="demo-field">
+                          <label for="demo-first"
+                            >First name <span aria-hidden="true">*</span></label
+                          >
+                          <div class="demo-input">
+                            <i class="fa-regular fa-user"></i>
+                            <input
+                              id="demo-first"
+                              name="first_name"
+                              type="text"
+                              maxlength="255"
+                              autocomplete="given-name"
+                              placeholder="Jane"
+                              required
+                            />
+                          </div>
+                          <p class="demo-error">
+                            Please enter your first name.
+                          </p>
                         </div>
-
-                        <div class="_2-col-form-wrap">
-                          <input
-                            class="form-txt-field w-input"
-                            maxlength="256"
-                            name="email"
-                            placeholder="Email"
-                            type="email"
-                            required
-                          />
-                          <input
-                            class="form-txt-field w-input"
-                            maxlength="256"
-                            name="telephone"
-                            placeholder="Telephone"
-                            type="tel"
-                            required
-                          />
+                        <div class="demo-field">
+                          <label for="demo-last"
+                            >Last name <span aria-hidden="true">*</span></label
+                          >
+                          <div class="demo-input">
+                            <i class="fa-regular fa-user"></i>
+                            <input
+                              id="demo-last"
+                              name="last_name"
+                              type="text"
+                              maxlength="255"
+                              autocomplete="family-name"
+                              placeholder="Smith"
+                              required
+                            />
+                          </div>
+                          <p class="demo-error">Please enter your last name.</p>
                         </div>
+                      </div>
 
-                        <input
-                          class="form-txt-field w-input"
-                          maxlength="256"
-                          name="job_role"
-                          placeholder="Job role"
-                          type="text"
-                        />
-                        <input
-                          class="form-txt-field w-input"
-                          maxlength="256"
-                          name="organization"
-                          placeholder="Organization / Institution"
-                          type="text"
-                          required
-                        />
+                      <div class="demo-form-row">
+                        <div class="demo-field">
+                          <label for="demo-email"
+                            >Work email <span aria-hidden="true">*</span></label
+                          >
+                          <div class="demo-input">
+                            <i class="fa-regular fa-envelope"></i>
+                            <input
+                              id="demo-email"
+                              name="email"
+                              type="email"
+                              maxlength="255"
+                              autocomplete="email"
+                              placeholder="jane@clinic.com"
+                              required
+                            />
+                          </div>
+                          <p class="demo-error">
+                            Please enter a valid email address.
+                          </p>
+                        </div>
+                        <div class="demo-field">
+                          <label for="demo-phone"
+                            >Phone <span aria-hidden="true">*</span></label
+                          >
+                          <div class="demo-input">
+                            <i class="fa-solid fa-phone"></i>
+                            <input
+                              id="demo-phone"
+                              name="phone"
+                              type="tel"
+                              maxlength="20"
+                              autocomplete="tel"
+                              placeholder="(555) 123-4567"
+                              pattern="[0-9+()\-.\s]{7,20}"
+                              required
+                            />
+                          </div>
+                          <p class="demo-error">
+                            Please enter a valid phone number.
+                          </p>
+                        </div>
+                      </div>
 
+                      <div class="demo-form-row">
+                        <div class="demo-field">
+                          <label for="demo-role"
+                            >Job role <span aria-hidden="true">*</span></label
+                          >
+                          <div class="demo-input">
+                            <i class="fa-solid fa-briefcase"></i>
+                            <input
+                              id="demo-role"
+                              name="job_role"
+                              type="text"
+                              maxlength="255"
+                              autocomplete="organization-title"
+                              placeholder="e.g. Occupational Therapist"
+                              required
+                            />
+                          </div>
+                          <p class="demo-error">Please enter your job role.</p>
+                        </div>
+                        <div class="demo-field">
+                          <label for="demo-org"
+                            >Organization / Institution
+                            <span aria-hidden="true">*</span></label
+                          >
+                          <div class="demo-input">
+                            <i class="fa-regular fa-building"></i>
+                            <input
+                              id="demo-org"
+                              name="organization"
+                              type="text"
+                              maxlength="255"
+                              autocomplete="organization"
+                              placeholder="e.g. Northside Rehab Clinic"
+                              required
+                            />
+                          </div>
+                          <p class="demo-error">
+                            Please enter your organization.
+                          </p>
+                        </div>
+                      </div>
+
+                      <div class="demo-field">
+                        <label for="demo-message"
+                          >How can we help?
+                          <span aria-hidden="true">*</span></label
+                        >
                         <textarea
+                          id="demo-message"
                           name="message"
+                          rows="4"
                           maxlength="5000"
-                          placeholder="Please explain the situation or problem you are trying to address"
-                          class="form-message-area w-input"
+                          placeholder="Tell us about your practice, patient population, or what you'd like to see in the demo."
                           required
                         ></textarea>
-
-                        <input
-                          type="submit"
-                          class="submit-button w-button"
-                          value="Submit"
-                        />
-                      </form> -->
-                       <div style="height: 840px">
-                    <iframe
-                      src="https://forms.zohopublic.ca/brainfxinc1/form/RequestaDemo/formperma/t6_YY5xtxQ8cp1pahySnKD77ceS1oVMJUppnLJPA1gg"
-                      src=""
-                      width="100%"
-                      height="94%"
-                      style="border-radius: 9px; overflow: hidden; border: 0"
-                      allowfullscreen=""
-                      loading="lazy"
-                      referrerpolicy="no-referrer-when-downgrade"
-                    ></iframe>
-                  </div>
-
-                      <script>
-                        // Update subject dynamically as user types their name
-                        const nameInput = document.getElementById("name");
-                        const subjectInput =
-                          document.getElementById("form-subject");
-
-                        nameInput.addEventListener("input", () => {
-                          subjectInput.value =
-                            "Request a demo from " + nameInput.value;
-                        });
-                      </script>
-                      <div class="contact-sucess-message-form w-form-done">
-                        <div class="success-message-wrap">
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="100%"
-                            viewbox="0 0 90 90"
-                            fill="none"
-                            class="success-icon"
-                          >
-                            <path
-                              d="M40.3343 1.61701C43.0805 -0.539004 46.9195 -0.539003 49.6657 1.61701L56.5812 7.04628C57.8366 8.03189 59.3649 8.59525 60.9521 8.65751L69.6956 9.00047C73.1676 9.13666 76.1084 11.6358 76.8438 15.0752L78.6955 23.7363C79.0317 25.3086 79.8449 26.7351 81.0213 27.8161L87.5015 33.7708C90.0748 36.1354 90.7414 39.9644 89.1218 43.0778L85.0434 50.9181C84.303 52.3414 84.0206 53.9635 84.2357 55.5575L85.4205 64.3376C85.891 67.8243 83.9715 71.1914 80.7548 72.5221L72.6545 75.873C71.184 76.4814 69.9381 77.5401 69.0913 78.9012L64.4263 86.3985C62.5738 89.3757 58.9664 90.7055 55.6577 89.6308L47.3257 86.9244C45.8132 86.4331 44.1868 86.4331 42.6743 86.9244L34.3423 89.6308C31.0336 90.7055 27.4262 89.3757 25.5737 86.3985L20.9088 78.9012C20.0619 77.5401 18.816 76.4814 17.3455 75.873L9.24521 72.5221C6.02851 71.1914 4.10904 67.8243 4.57953 64.3377L5.76433 55.5575C5.97941 53.9635 5.69699 52.3414 4.95661 50.9181L0.878162 43.0778C-0.741426 39.9644 -0.0748038 36.1354 2.49853 33.7708L8.97871 27.8161C10.1551 26.7351 10.9683 25.3086 11.3045 23.7363L13.1562 15.0752C13.8916 11.6358 16.8324 9.13666 20.3044 9.00047L29.0479 8.65751C30.6351 8.59525 32.1634 8.03189 33.4188 7.04628L40.3343 1.61701Z"
-                              fill="currentColor"
-                              class="check-success-bgr"
-                            ></path>
-                            <path
-                              fill-rule="evenodd"
-                              clip-rule="evenodd"
-                              d="M64.6875 35.8933L38.7912 61.875L22.5 45.5302L27.4396 40.5743L38.7912 51.9633L59.7479 30.9375L64.6875 35.8933Z"
-                              fill="currentColor"
-                              class="check-success-icon"
-                            ></path>
-                          </svg>
-                          <div class="h1-size txt-light ch-18">
-                            Thank you for submitting your request!
-                          </div>
-                          <div class="h4-size txt-light ch-18">
-                            We&#x27;ll contact you shortly to answer your
-                            request.
-                          </div>
-                        </div>
+                        <p class="demo-error">
+                          Please add a few details so we can tailor your demo.
+                        </p>
                       </div>
-                      <div class="error-message-form w-form-fail">
-                        <div class="error-message-wrap">
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="100%"
-                            viewbox="0 0 86 86"
+
+                      <p
+                        class="demo-form-alert"
+                        id="demo-form-alert"
+                        role="alert"
+                        hidden
+                      >
+                        Sorry, something went wrong while sending your request.
+                        Please try again in a moment.
+                      </p>
+
+                      <button type="submit" class="demo-submit">
+                        <span class="demo-submit-label">Request my demo</span>
+                        <i class="fa-solid fa-arrow-right demo-submit-icon"></i>
+                        <span class="demo-spinner" aria-hidden="true"></span>
+                      </button>
+                    </form>
+
+                    <div
+                      class="demo-success"
+                      id="demo-success"
+                      role="status"
+                      aria-live="polite"
+                      hidden
+                    >
+                      <div class="demo-success-icon">
+                        <svg viewBox="0 0 52 52" aria-hidden="true">
+                          <path
+                            class="demo-success-check"
                             fill="none"
-                            class="error-message-icon"
-                          >
-                            <circle
-                              cx="43"
-                              cy="43"
-                              r="43"
-                              fill="currentColor"
-                            ></circle>
-                            <path
-                              d="M30.7148 30.7144L55.2863 55.2858"
-                              stroke="currentColor"
-                              stroke-width="6"
-                              stroke-linecap="square"
-                              stroke-linejoin="round"
-                              class="error-x-icon"
-                            ></path>
-                            <path
-                              d="M55.2852 30.7144L30.7137 55.2858"
-                              stroke="currentColor"
-                              stroke-width="6"
-                              stroke-linecap="square"
-                              stroke-linejoin="round"
-                              class="error-x-icon"
-                            ></path>
-                          </svg>
-                          <div class="h6-size ch-30">
-                            Oops! Something went wrong while submitting the
-                            form.
-                          </div>
-                        </div>
+                            d="M15 27l7.5 7.5L38 19"
+                          />
+                        </svg>
+                      </div>
+                      <h3>Thank you for your request!</h3>
+                      <p>
+                        A BrainFx specialist will contact you shortly to
+                        schedule your demo.
+                      </p>
+                      <div class="demo-success-timer" aria-hidden="true">
+                        <span></span>
                       </div>
                     </div>
                   </div>
+
+                  <div class="demo-steps">
+                    <h2 class="demo-subheading">What happens next</h2>
+                    <ol class="demo-step-list">
+                      <li>
+                        <span class="demo-step-icon"
+                          ><i class="fa-solid fa-paper-plane"></i
+                        ></span>
+                        <div>
+                          <span class="demo-step-num">Step 1</span>
+                          <strong>Send your request</strong>
+                          <p>
+                            Share a few details about you and your organization.
+                          </p>
+                        </div>
+                      </li>
+                      <li>
+                        <span class="demo-step-icon"
+                          ><i class="fa-solid fa-phone-volume"></i
+                        ></span>
+                        <div>
+                          <span class="demo-step-num">Step 2</span>
+                          <strong>We reach out</strong>
+                          <p>
+                            A BrainFx specialist contacts you to find a time
+                            that works.
+                          </p>
+                        </div>
+                      </li>
+                      <li>
+                        <span class="demo-step-icon"
+                          ><i class="fa-solid fa-desktop"></i
+                        ></span>
+                        <div>
+                          <span class="demo-step-num">Step 3</span>
+                          <strong>See BrainFx in action</strong>
+                          <p>
+                            Get a walkthrough tailored to your practice and
+                            patients.
+                          </p>
+                        </div>
+                      </li>
+                    </ol>
+                  </div>
+
+                  <script>
+                    (function () {
+                      var form = document.getElementById("demo-form");
+                      var success = document.getElementById("demo-success");
+                      var alertBox = document.getElementById("demo-form-alert");
+                      var button = form.querySelector(".demo-submit");
+                      var fields = form.querySelectorAll(
+                        ".demo-field input, .demo-field textarea",
+                      );
+
+                      function checkField(field) {
+                        var wrap = field.closest(".demo-field");
+                        if (
+                          field.type !== "email" &&
+                          field.value.trim() === ""
+                        ) {
+                          field.value = "";
+                        }
+                        var ok = field.checkValidity();
+                        wrap.classList.toggle("is-invalid", !ok);
+                        field.setAttribute(
+                          "aria-invalid",
+                          ok ? "false" : "true",
+                        );
+                        return ok;
+                      }
+
+                      fields.forEach(function (field) {
+                        field.addEventListener("blur", function () {
+                          if (field.value !== "") checkField(field);
+                        });
+                        field.addEventListener("input", function () {
+                          if (
+                            field
+                              .closest(".demo-field")
+                              .classList.contains("is-invalid")
+                          )
+                            checkField(field);
+                        });
+                      });
+
+                      function setLoading(isLoading) {
+                        button.disabled = isLoading;
+                        button.classList.toggle("is-loading", isLoading);
+                      }
+
+                      form.addEventListener("submit", function (event) {
+                        event.preventDefault();
+                        alertBox.hidden = true;
+
+                        var firstBad = null;
+                        fields.forEach(function (field) {
+                          if (!checkField(field) && !firstBad) firstBad = field;
+                        });
+                        if (firstBad) {
+                          firstBad.focus();
+                          return;
+                        }
+
+                        var fullName = (
+                          form.first_name.value.trim() +
+                          " " +
+                          form.last_name.value.trim()
+                        ).trim();
+                        document.getElementById("demo-fullname").value =
+                          fullName;
+                        document.getElementById("demo-subject").value =
+                          "Request a Demo from " + fullName;
+
+                        setLoading(true);
+                        fetch(form.action, {
+                          method: "POST",
+                          headers: { Accept: "application/json" },
+                          body: new FormData(form),
+                        })
+                          .then(function (response) {
+                            return response.json().catch(function () {
+                              return { success: false };
+                            });
+                          })
+                          .then(function (data) {
+                            if (!data || !data.success)
+                              throw new Error("Submit failed");
+                            success.style.minHeight = form.offsetHeight + "px";
+                            form.reset();
+                            form.hidden = true;
+                            success.hidden = false;
+                            void success.offsetWidth;
+                            success.classList.add("is-shown");
+                            setTimeout(function () {
+                              success.classList.remove("is-shown");
+                              success.hidden = true;
+                              success.style.minHeight = "";
+                              form.hidden = false;
+                            }, 8000);
+                            document
+                              .getElementById("demo-form-card")
+                              .scrollIntoView({
+                                behavior: "smooth",
+                                block: "start",
+                              });
+                          })
+                          .catch(function () {
+                            alertBox.hidden = false;
+                          })
+                          .then(function () {
+                            setLoading(false);
+                          });
+                      });
+                    })();
+                  </script>
                 </div>
               </div>
             </div>
@@ -944,15 +1981,18 @@
                       class="footer-header-link w-inline-block"
                       ><div class="p-size txt-bold">Assessments</div></a
                     ><a
-                      href="https://360ax.brainfx.ai/" target="_blank"
+                      href="https://360ax.brainfx.ai/"
+                      target="_blank"
                       class="footer-link w-inline-block"
                       ><div class="p-size">360 Assessment</div></a
                     ><a
-                      href="https://screen.brainfx.ai/" target="_blank"
+                      href="https://screen.brainfx.ai/"
+                      target="_blank"
                       class="footer-link w-inline-block"
                       ><div class="p-size">Screen Assessment</div></a
                     ><a
-                      href="https://vcax.brainfx.com" target="_blank"
+                      href="https://vcax.brainfx.com"
+                      target="_blank"
                       class="footer-link w-inline-block"
                       ><div class="p-size">VCA Assessment</div></a
                     >
@@ -981,7 +2021,7 @@
                   >
                     <a href="#" class="footer-header-link w-inline-block"
                       ><div class="p-size txt-bold">Our Portals</div></a
-                                        ><a
+                    ><a
                       href="https://admin.brainfx.ai/"
                       target="_blank"
                       class="footer-link w-inline-block"
@@ -1016,22 +2056,22 @@
                       results detail the patient/client&#x27;s performance on
                       assessment activities completed and only assist the health
                       care team in identifying potential areas of strength or
-                      challenge as related to function. Assessments DO NOT provide
-                      any diagnosis or treatment recommendations. BrainFx
-                      Assessments are only permitted to be delivered by trained
-                      clinicians. Assessment reports are not stand-alone and
-                      require the interpretation of a health professional within
-                      their scope of practice and in the context of all
+                      challenge as related to function. Assessments DO NOT
+                      provide any diagnosis or treatment recommendations.
+                      BrainFx Assessments are only permitted to be delivered by
+                      trained clinicians. Assessment reports are not stand-alone
+                      and require the interpretation of a health professional
+                      within their scope of practice and in the context of all
                       information that they have gathered about their
                       patient/client. In Canada, BrainFx Assessments are cleared
-                      by Health Canada as a Class 1 Software as a Medical Device.
-                      BrainFx Assessments and the statements made on this website
-                      have not been evaluated by any other regulatory bodies.
-                      Assessments are not intended to diagnose, treat, cure, or
-                      prevent any disease. Information provided by BrainFx is not
-                      a substitute for face-to-face consultation with your health
-                      care professional and should not be construed as individual
-                      medical advice.
+                      by Health Canada as a Class 1 Software as a Medical
+                      Device. BrainFx Assessments and the statements made on
+                      this website have not been evaluated by any other
+                      regulatory bodies. Assessments are not intended to
+                      diagnose, treat, cure, or prevent any disease. Information
+                      provided by BrainFx is not a substitute for face-to-face
+                      consultation with your health care professional and should
+                      not be construed as individual medical advice.
                     </p>
                   </div>
 
@@ -1064,7 +2104,7 @@
                     class="footer-impressum-col-1"
                   >
                     <div class="eyebrow txt-neut-4">
-                      Copyright Ã‚Â© 2026 - BrainFx AI Inc. All rights reserved.
+                      Copyright © 2026 - BrainFx AI Inc. All rights reserved
                     </div>
                   </div>
                   <div
@@ -1141,7 +2181,7 @@
 
     // Provider hover handlers
     providerLink.addEventListener("mouseenter", () =>
-      addHoverBorder(providerLink, providerDropdown)
+      addHoverBorder(providerLink, providerDropdown),
     );
     providerLink.addEventListener("mouseleave", () => {
       setTimeout(() => {
@@ -1154,15 +2194,15 @@
       }, 100);
     });
     providerDropdown.addEventListener("mouseenter", () =>
-      addHoverBorder(providerLink, providerDropdown)
+      addHoverBorder(providerLink, providerDropdown),
     );
     providerDropdown.addEventListener("mouseleave", () =>
-      removeHoverBorder(providerLink, providerDropdown)
+      removeHoverBorder(providerLink, providerDropdown),
     );
 
     // Assessment hover handlers
     assessmentLink.addEventListener("mouseenter", () =>
-      addHoverBorder(assessmentLink, assessmentDropdown)
+      addHoverBorder(assessmentLink, assessmentDropdown),
     );
     assessmentLink.addEventListener("mouseleave", () => {
       setTimeout(() => {
@@ -1175,15 +2215,15 @@
       }, 100);
     });
     assessmentDropdown.addEventListener("mouseenter", () =>
-      addHoverBorder(assessmentLink, assessmentDropdown)
+      addHoverBorder(assessmentLink, assessmentDropdown),
     );
     assessmentDropdown.addEventListener("mouseleave", () =>
-      removeHoverBorder(assessmentLink, assessmentDropdown)
+      removeHoverBorder(assessmentLink, assessmentDropdown),
     );
 
     // Research hover handlers
     researchLink.addEventListener("mouseenter", () =>
-      addHoverBorder(researchLink, researchDropdown)
+      addHoverBorder(researchLink, researchDropdown),
     );
     researchLink.addEventListener("mouseleave", () => {
       setTimeout(() => {
@@ -1196,14 +2236,13 @@
       }, 100);
     });
     researchDropdown.addEventListener("mouseenter", () =>
-      addHoverBorder(researchLink, researchDropdown)
+      addHoverBorder(researchLink, researchDropdown),
     );
     researchDropdown.addEventListener("mouseleave", () =>
-      removeHoverBorder(researchLink, researchDropdown)
+      removeHoverBorder(researchLink, researchDropdown),
     );
   </script>
-    <script src="js/navbar.js"></script>
-    <script src="js/i18n.js"></script>
+  <script src="js/navbar.js"></script>
   <script>
     const trainingCard = document.querySelector("[data-training-card='true']");
     const trainingSubmenu = document.querySelector(
@@ -1285,12 +2324,3 @@
     }
   </script>
 </html>
-
-
-
-
-
-
-
-
-

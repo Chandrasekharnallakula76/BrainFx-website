@@ -243,7 +243,7 @@ html[data-wf-page="6760858fd1c261f9adc849e3"] {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.35rem;
+  gap: 0.5rem;
   margin: 0 auto;
   flex: 1 1 auto;
 }
@@ -283,6 +283,15 @@ html[data-wf-page="6760858fd1c261f9adc849e3"] {
 
 .nav-link i {
   font-size: 0.98rem;
+  width: 1.15em;
+  text-align: center;
+  color: var(--nav-link-accent);
+  opacity: 0.85;
+  transition: opacity 0.3s ease;
+}
+
+.nav-link:hover i {
+  opacity: 1;
 }
 .responsive-footer-padding {
   padding: 0 70px;
@@ -1200,22 +1209,24 @@ a.current {
 @media (min-width: 900px) {
   .nav-pages-links {
     .nav-link {
-      font-size: 12px !important;
+      font-size: 14px !important;
       padding: 9px 6px !important;
+      gap: 6px !important;
     }
     i {
-      font-size: 10px !important;
+      font-size: 12px !important;
     }
   }
 }
 @media (min-width: 1150px) {
   .nav-pages-links {
     .nav-link {
-      font-size: 14px !important;
-      padding: 9px 8px !important;
+      font-size: 16px !important;
+      padding: 9px 9px !important;
+      gap: 7px !important;
     }
     i {
-      font-size: 10px !important;
+      font-size: 14px !important;
     }
   }
 }
@@ -1223,11 +1234,13 @@ a.current {
 @media (min-width: 1300px) {
   .nav-pages-links {
     .nav-link {
-      font-size: 16px !important;
-      padding: 10px 15px !important;
+      font-size: 17px !important;
+      padding: 10px 13px !important;
+      gap: 8px !important;
+      letter-spacing: 0.01em;
     }
     i {
-      font-size: 12px !important;
+      font-size: 15px !important;
     }
   }
 }
