@@ -33,7 +33,7 @@ function safeArray(value){
   return String(value || "").split(",").map(item => item.trim()).filter(Boolean);
 }
 function initialsFromName(name){
-  return String(name || "BF").split(/\s+/).filter(Boolean).slice(0,2).map(part => part[0]).join("").toUpperCase() || "BF";
+  return String(name || "BF").replace(/^(dr|mr|mrs|ms|prof)\.?\s+/i, "").split(/\s+/).filter(Boolean).slice(0,2).map(part => part[0]).join("").toUpperCase() || "BF";
 }
 function normalizeProfile(profile, index=0){
   const fallback = brainfxBaseProfiles[index] || brainfxBaseProfiles[0] || {};
@@ -123,8 +123,16 @@ function filteredProfiles(){
 function badgeText(p){
   return p.type === "clinic" ? "BrainFX Verified Clinic" : "BrainFX Verified Clinician";
 }
+// Short experience label from the API's free-text field, e.g. "14 years in rehab" -> "14 yrs".
+function shortExperience(text){
+  const t = String(text || "").trim();
+  if(!t) return "";
+  const m = t.match(/(\d+)\s*\+?\s*(years?|yrs?)/i) || t.match(/^(\d+)\b/);
+  return m ? `${m[1]} yrs` : (t.length > 18 ? t.slice(0, 16).trim() + "…" : t);
+}
 function cardMarkup(p){
   const place = [p.city, p.region].filter(Boolean).join(", ");
+  const exp = shortExperience(p.experience);
   const avail = p.availability || "";
   const open = /available|week|today/i.test(avail);
   const tags = p.specialties.slice(0,3);
@@ -137,10 +145,15 @@ function cardMarkup(p){
         <div class="pc-role">${escapeHtml(p.role || (p.type === "clinic" ? "Clinic" : "Clinician"))}</div>
       </div>
     </div>
-    <div class="pc-meta">
-      ${place ? `<span class="pc-loc">${escapeHtml(place)}</span>` : ""}
-      ${avail ? `<span class="pc-avail${open ? " on" : ""}">${escapeHtml(avail)}</span>` : ""}
+    <div class="pc-stats">
+      <div><span>Experience</span><strong>${escapeHtml(exp || "—")}</strong></div>
+      <div><span>Availability</span><strong class="${open ? "on" : ""}">${escapeHtml(avail || "—")}</strong></div>
+      <div><span>Languages</span><strong>${escapeHtml((p.languages || []).slice(0,2).join(", ") || "—")}</strong></div>
     </div>
+    ${p.calendly || place ? `<div class="pc-meta">
+      ${place ? `<span class="pc-loc">${escapeHtml(place)}</span>` : ""}
+      ${p.calendly ? `<span class="pc-cal">Online booking</span>` : ""}
+    </div>` : ""}
     ${tags.length ? `<div class="pc-tags">${tags.map(s => `<span>${escapeHtml(s)}</span>`).join("")}${more > 0 ? `<span class="pc-more">+${more}</span>` : ""}</div>` : ""}
     ${p.bio ? `<p class="pc-bio">${escapeHtml(p.bio)}</p>` : ""}
     <div class="pc-actions"><button class="btn ghost" type="button" data-action="profile" data-id="${p.id}">View profile</button><button class="btn green" type="button" data-action="book" data-id="${p.id}">Book</button></div>

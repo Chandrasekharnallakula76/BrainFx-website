@@ -520,3 +520,13 @@ if(localStorage.getItem(adminSessionKey) === "open"){
 document.addEventListener("keydown", event => {
   if(event.key === "Escape" && leadDrawerOpen) closeLeadDrawer();
 });
+
+/* Show / hide passcode on the sign-in card */
+admin$("#togglePasscode")?.addEventListener("click", event => {
+  const input = admin$("#ownerPasscode");
+  const show = input.type === "password";
+  input.type = show ? "text" : "password";
+  event.currentTarget.setAttribute("aria-pressed", String(show));
+  event.currentTarget.setAttribute("aria-label", show ? "Hide passcode" : "Show passcode");
+  input.focus();
+});

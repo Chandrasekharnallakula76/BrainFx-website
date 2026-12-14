@@ -213,3 +213,13 @@ html body .lead-success .ls-done{margin-top:24px;min-width:160px;height:44px;bor
 @keyframes lsUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes lsFade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.lead-success *,.lead-success{animation:none!important}.ls-ring,.ls-tick{stroke-dashoffset:0}}
+
+html body .pc-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #eef2f6;border-radius:12px;background:#f8fafc}
+html body .pc-stats div{padding:10px 12px;min-width:0;border-left:1px solid #eef2f6}
+html body .pc-stats div:first-child{border-left:0}
+html body .pc-stats span{display:block;font-size:11px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:#94a3b8}
+html body .pc-stats strong{display:block;margin-top:3px;font-size:13.5px;font-weight:700;color:#0f172a;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body .pc-stats strong.on{color:#15803d}
+html body .pc-cal{display:inline-flex;align-items:center;gap:6px}
+html body .pc-cal::before{content:"";width:15px;height:15px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%2364748b%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%273%27%20y%3D%274%27%20width%3D%2718%27%20height%3D%2718%27%20rx%3D%272%27%2F%3E%3Cpath%20d%3D%27M16%202v4M8%202v4M3%2010h18%27%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+html body .pc-stats strong{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}

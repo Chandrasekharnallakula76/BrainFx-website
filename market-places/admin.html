@@ -13,17 +13,25 @@
 <body>
   <a class="admin-home" href="index.html" aria-label="Back to marketplace"><span class="home-icon"></span><span>Back to marketplace</span></a>
   <section class="login-gate" id="loginGate">
-    <div class="login-card">
-      <div class="brand"><img src="assets/brainfx-mark-cropped.png" alt="BrainFX"><span>Brain<span>FX</span></span></div>
-      <h1>Owner sign in</h1>
-      <p>Manage booking requests, profile submissions, and directory settings.</p>
-      <form id="loginForm">
+    <div class="login-card v3">
+      <div class="lc-top">
+        <div class="brand"><img src="assets/brainfx-mark-cropped.png" alt="BrainFX"><span>Brain<span>FX</span></span></div>
+        <span class="lc-tag">Owner portal</span>
+      </div>
+      <h1>Welcome back</h1>
+      <p>Sign in to manage booking requests, profile submissions, and directory settings.</p>
+      <form id="loginForm" novalidate>
         <label for="ownerPasscode">Passcode</label>
-        <input id="ownerPasscode" type="password" autocomplete="current-password" placeholder="Enter your owner passcode">
-        <div class="login-error" id="loginError">That passcode is not correct. Please try again.</div>
-        <button class="btn green" type="submit">Sign in</button>
+        <div class="lc-input">
+          <input id="ownerPasscode" type="password" autocomplete="current-password" placeholder="Enter your passcode">
+          <button class="lc-eye" id="togglePasscode" type="button" aria-label="Show passcode" aria-pressed="false"></button>
+        </div>
+        <div class="login-error" id="loginError" role="alert">That passcode is not correct. Please try again.</div>
+        <button class="btn lc-submit" type="submit">Sign in</button>
       </form>
-      <small>Private area for BrainFX owners only.</small>
+      <div class="lc-foot">
+        <small class="lc-secure">Private area for BrainFX owners</small>
+      </div>
     </div>
   </section>
 
