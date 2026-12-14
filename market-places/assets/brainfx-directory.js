@@ -304,7 +304,7 @@ function leadModalMarkup(p){
     </div>
     <div class="lead-body">
       <div class="lead-profile"><div class="avatar" style="width:48px;height:48px;border-radius:14px;font-size:14px">${escapeHtml(p.initials)}</div><div><strong>${escapeHtml(p.name)}</strong><span>${escapeHtml(p.role)}, ${escapeHtml(p.city)}, ${escapeHtml(p.region)}</span></div></div>
-      <p class="lead-note">Share your details and the provider will follow up. Their booking calendar opens after you send this request.</p>
+      <p class="lead-note">Share your details and the provider will contact you to confirm a time.</p>
       <div class="lead-error" id="leadError">Please enter your name and a valid email address.</div>
       <div class="lead-grid">
         <div class="field"><label for="leadName">Full name</label><input id="leadName" name="name" autocomplete="name" required></div>
@@ -369,10 +369,27 @@ function saveLeadFromForm(form){
   leads.unshift(lead);
   writeLeads(leads);
   submitNetlifyLead(lead);
-  showToast("Lead saved to private admin");
-  closeLeadCapture();
-  if(p.calendly) window.open(p.calendly, "_blank", "noopener,noreferrer");
+  showLeadSuccess(p, lead);
   return true;
+}
+function showLeadSuccess(p, lead){
+  const box = $("#leadContent");
+  if(!box) return;
+  box.innerHTML = `<div class="lead-success" role="status" aria-live="polite">
+    <button class="ls-close" type="button" data-action="lead-close" aria-label="Close">&times;</button>
+    <div class="ls-check" aria-hidden="true">
+      <svg viewBox="0 0 52 52"><circle class="ls-ring" cx="26" cy="26" r="24"/><path class="ls-tick" d="M15 27l7.5 7.5L38 19"/></svg>
+    </div>
+    <h3>Request sent</h3>
+    <p>Thanks, ${escapeHtml(lead.patientName.split(" ")[0])}. ${escapeHtml(p.name)} will contact you at <strong>${escapeHtml(lead.email)}</strong> to confirm a time.</p>
+    <div class="ls-summary">
+      <div><span>Provider</span><strong>${escapeHtml(p.name)}</strong></div>
+      <div><span>Need</span><strong>${escapeHtml(lead.need || "General")}</strong></div>
+      <div><span>Reference</span><strong>${escapeHtml(lead.id)}</strong></div>
+    </div>
+    <button class="btn green ls-done" type="button" data-action="lead-close">Done</button>
+  </div>`;
+  setTimeout(() => box.querySelector(".ls-done")?.focus(), 60);
 }
 function showToast(message){
   const toast = $("#toast");

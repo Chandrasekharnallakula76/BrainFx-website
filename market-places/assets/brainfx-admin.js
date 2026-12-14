@@ -154,7 +154,7 @@ function renderLeadDetail(){
       <h3>${adminEscape(lead.patientName)}</h3>
       <div class="detail-meta">${statusPill(lead.status)}<span class="pill">${adminEscape(lead.priority || "Normal")}</span><span class="pill gray">${adminEscape(lead.id)}</span></div>
     </div>
-    <div class="detail-actions">${statuses.map(status => `<button class="status-btn ${lead.status === status ? "active" : ""}" type="button" data-status="${status}">${status}</button>`).join("")}</div>
+    <div class="detail-actions status-tabs" role="tablist" aria-label="Lead status">${statuses.map(status => `<button class="status-btn ${lead.status === status ? "active" : ""}" type="button" role="tab" aria-selected="${lead.status === status}" data-status="${status}">${status}</button>`).join("")}</div>
   </div>
   <div class="assign-card">
     <div>
@@ -290,10 +290,42 @@ function assignSelectedLead(){
   renderAdmin();
   showAdminToast("Lead assigned");
 }
-function deleteSelectedLead(){
+/* In-page confirmation dialog (replaces the browser confirm box). */
+function adminConfirm({title, message, confirmText = "Confirm", danger = true}){
+  const dlg = admin$("#confirmDialog");
+  admin$("#confirmTitle").textContent = title;
+  admin$("#confirmMessage").textContent = message;
+  const ok = admin$("#confirmOk");
+  ok.textContent = confirmText;
+  ok.classList.toggle("danger", danger);
+  dlg.classList.add("open");
+  dlg.setAttribute("aria-hidden", "false");
+  setTimeout(() => admin$("#confirmCancel").focus(), 30);
+  return new Promise(resolve => {
+    const done = value => {
+      dlg.classList.remove("open");
+      dlg.setAttribute("aria-hidden", "true");
+      dlg.removeEventListener("click", onClick);
+      document.removeEventListener("keydown", onKey, true);
+      resolve(value);
+    };
+    const onClick = e => {
+      if(e.target.closest("#confirmOk")) done(true);
+      else if(e.target.closest("#confirmCancel") || e.target.matches(".confirm-scrim")) done(false);
+    };
+    const onKey = e => {
+      if(e.key === "Escape"){ e.stopPropagation(); done(false); }
+      if(e.key === "Enter" && document.activeElement !== admin$("#confirmCancel")){ e.preventDefault(); done(true); }
+    };
+    dlg.addEventListener("click", onClick);
+    document.addEventListener("keydown", onKey, true);
+  });
+}
+async function deleteSelectedLead(){
   const lead = adminLeads.find(item => item.id === selectedLeadId);
   if(!lead) return;
-  if(!confirm(`Delete lead for ${lead.patientName}?`)) return;
+  const yes = await adminConfirm({title:"Delete lead?", message:`The booking request from ${lead.patientName || "this patient"} will be permanently removed from your inbox.`, confirmText:"Delete lead"});
+  if(!yes) return;
   adminLeads = adminLeads.filter(item => item.id !== selectedLeadId);
   selectedLeadId = adminLeads[0]?.id || "";
   writeAdminLeads();
@@ -409,16 +441,16 @@ admin$("#loginForm").addEventListener("submit", event => {
 });
 admin$("#logoutBtn").addEventListener("click", lockAdmin);
 admin$("#exportBtn").addEventListener("click", exportCsv);
-admin$("#clearBtn").addEventListener("click", () => {
-  if(!confirm("Clear all saved leads?")) return;
+admin$("#clearBtn").addEventListener("click", async () => {
+  if(!await adminConfirm({title:"Clear all leads?", message:"Every saved booking request will be removed from this inbox. This cannot be undone.", confirmText:"Clear leads"})) return;
   adminLeads = [];
   selectedLeadId = "";
   writeAdminLeads();
   renderAdmin();
   showAdminToast("Leads cleared");
 });
-admin$("#resetProfilesBtn").addEventListener("click", () => {
-  if(!confirm("Reset directory profiles to the original version?")) return;
+admin$("#resetProfilesBtn").addEventListener("click", async () => {
+  if(!await adminConfirm({title:"Reset directory profiles?", message:"Directory profiles will be restored to their original version.", confirmText:"Reset"})) return;
   window.brainfxProfileStore?.reset();
   adminProfiles = readAdminProfiles();
   selectedProfileId = adminProfiles[0]?.id || "";
@@ -461,8 +493,9 @@ document.addEventListener("click", event => {
   const deleteLead = event.target.closest("[data-delete-lead]");
   if(deleteLead){
     const deletingId = selectedLeadId;
-    deleteSelectedLead();
-    if(!adminLeads.some(lead => lead.id === deletingId)) closeLeadDrawer();
+    deleteSelectedLead().then(() => {
+      if(!adminLeads.some(lead => lead.id === deletingId)) closeLeadDrawer();
+    });
   }
   const saveNotes = event.target.closest("[data-save-notes]");
   if(saveNotes) saveLeadNotes();
