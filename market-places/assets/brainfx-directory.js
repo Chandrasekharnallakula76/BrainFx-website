@@ -1,85 +1,10 @@
-const brainfxBaseProfiles = [
-  {
-    id:"c1", type:"clinician", name:"Dr. Hannah Mehta", initials:"HM", role:"Clinical Neuropsychologist", city:"Toronto", region:"Ontario", lat:43.6532, lng:-79.3832, rating:"4.9", reviews:183, experience:"14 yrs", availability:"Available this week", published:true,
-    specialties:["ABI","Stroke","Pediatric","Neuropsychology"], languages:["English","Hindi"], verified:"BrainFX 360 Advanced Verified",
-    bio:"Supports patients recovering from acquired brain injury, stroke, and complex cognitive changes with structured cognitive assessment and practical rehabilitation planning.",
-    education:["PhD Clinical Neuropsychology, University of Toronto","Postdoctoral Fellowship in Cognitive Rehabilitation","BrainFX 360 Advanced Certification"],
-    experienceList:["14 years in hospital and outpatient neurorehabilitation settings","Led interdisciplinary cognitive assessment programs for ABI and stroke recovery","Created return to school and family guidance pathways"],
-    services:["BrainFX 360 Assessment","Cognitive Rehabilitation Planning","Pediatric Neuropsychological Assessment","Caregiver Consultation"],
-    approach:"Warm, evidence informed, and goal oriented. Patients receive clear findings and practical next steps.",
-    calendly:"https://calendly.com/brainfx/hannah-mehta"
-  },
-  {
-    id:"c2", type:"clinician", name:"Amelia Morin", initials:"AM", role:"Occupational Therapist", city:"Montreal", region:"Quebec", lat:45.5017, lng:-73.5673, rating:"4.8", reviews:124, experience:"11 yrs", availability:"2 week wait", published:true,
-    specialties:["Return to Work","Dementia","Occupational Therapy"], languages:["English","French"], verified:"BrainFX Verified",
-    bio:"Focuses on daily function, workplace participation, dementia care planning, and practical strategies for home and community routines.",
-    education:["MSc Occupational Therapy, McGill University","Certified BrainFX 360 Clinician","Advanced workplace accommodation training"],
-    experienceList:["11 years in community based cognitive rehabilitation","Designed return to work plans for insurers and employers","Special focus on dementia care and caregiver education"],
-    services:["Functional Cognition Assessment","Return to Work Planning","Home and Workplace Accommodation","Caregiver Education"],
-    approach:"Collaborative and practical, with recommendations patients can use immediately.",
-    calendly:"https://calendly.com/brainfx/amelia-morin"
-  },
-  {
-    id:"c3", type:"clinician", name:"Marcus Silva", initials:"MS", role:"Occupational Therapist", city:"Vancouver", region:"British Columbia", lat:49.2827, lng:-123.1207, rating:"4.7", reviews:197, experience:"9 yrs", availability:"Available this week", published:true,
-    specialties:["Stroke","Concussion","Dementia"], languages:["English","Spanish"], verified:"BrainFX Verified",
-    bio:"Helps patients and families translate assessment findings into rehabilitation routines, safety strategies, and community reintegration plans.",
-    education:["MOT Occupational Therapy, University of British Columbia","BrainFX 360 Certification","Concussion management continuing education"],
-    experienceList:["9 years in neurorehabilitation and community OT practice","Supported stroke recovery programs across outpatient and home care settings","Experienced in fatigue management and cognitive pacing"],
-    services:["BrainFX 360 Assessment","Stroke Recovery Planning","Concussion Recovery Coaching","Community Reintegration"],
-    approach:"Structured, calm, and family centered, with measurable goals.",
-    calendly:"https://calendly.com/brainfx/marcus-silva"
-  },
-  {
-    id:"c4", type:"clinician", name:"Dr. Sophie Hart", initials:"SH", role:"Neuropsychologist", city:"Ottawa", region:"Ontario", lat:45.4215, lng:-75.6972, rating:"4.9", reviews:214, experience:"16 yrs", availability:"This month", published:true,
-    specialties:["Concussion","Pediatric","Neuropsychology"], languages:["English","French"], verified:"BrainFX 360 Advanced Verified",
-    bio:"Specializes in pediatric and young adult cognitive profiles, concussion, and school reintegration after injury or neurological change.",
-    education:["PsyD Clinical Neuropsychology, York University","Pediatric Neuropsychology Residency","BrainFX 360 Advanced Certification"],
-    experienceList:["16 years in pediatric neuropsychology and concussion care","Consulted with schools and families on return to learn plans","Built cognitive screening pathways for multidisciplinary clinics"],
-    services:["Pediatric Cognitive Assessment","Concussion Assessment","Return to Learn Planning","Family Consultation"],
-    approach:"Detailed, compassionate, and developmentally informed.",
-    calendly:"https://calendly.com/brainfx/sophie-hart"
-  },
-  {
-    id:"c5", type:"clinician", name:"Ethan Brooks", initials:"EB", role:"Speech Language Pathologist", city:"Calgary", region:"Alberta", lat:51.0447, lng:-114.0719, rating:"4.7", reviews:91, experience:"8 yrs", availability:"Available this week", published:true,
-    specialties:["Concussion","Communication","ABI"], languages:["English"], verified:"BrainFX Verified",
-    bio:"Supports cognitive communication changes, attention challenges, and fatigue after concussion or acquired brain injury.",
-    education:["MSc Speech Language Pathology, University of Alberta","BrainFX 360 Certification","Cognitive communication rehabilitation training"],
-    experienceList:["8 years in cognitive communication rehabilitation","Worked with athletes, students, and professionals after concussion","Collaborates with OTs and neuropsychologists"],
-    services:["Cognitive Communication Assessment","Concussion Recovery Planning","Attention and Memory Strategy Coaching","Family Education"],
-    approach:"Clear, encouraging, and skills based.",
-    calendly:"https://calendly.com/brainfx/ethan-brooks"
-  },
-  {
-    id:"k1", type:"clinic", name:"BrainFX NeuroCare Clinic", initials:"BN", role:"Integrated Cognitive Assessment Clinic", city:"Toronto", region:"Ontario", lat:43.6682, lng:-79.4052, rating:"4.9", reviews:342, experience:"12 yrs", availability:"Available this week", published:true,
-    specialties:["ABI","Stroke","Concussion","Dementia"], languages:["English","French"], verified:"BrainFX Verified Clinic",
-    bio:"Integrated clinic offering BrainFX 360 assessment, interdisciplinary care planning, and cognitive rehabilitation pathways.",
-    education:["BrainFX clinic verification completed","Interdisciplinary neurorehabilitation team review","Annual quality and credential review"],
-    experienceList:["Supports high volume cognitive assessment referrals","Coordinates OT, neuropsychology, and speech language services","Provides structured assessment summaries for patients and care teams"],
-    services:["BrainFX 360 Assessment","Interdisciplinary Case Review","Cognitive Rehabilitation","Family Consultation"],
-    team:["Dr. Hannah Mehta","Amelia Morin","Marcus Silva"], approach:"A coordinated clinic model for assessment, rehabilitation planning, and follow up support.",
-    calendly:"https://calendly.com/brainfx/neurocare-consult"
-  },
-  {
-    id:"k2", type:"clinic", name:"Cognitive Recovery Partners", initials:"CR", role:"Brain Injury and Return to Work Clinic", city:"Vancouver", region:"British Columbia", lat:49.2697, lng:-123.1456, rating:"4.8", reviews:286, experience:"10 yrs", availability:"2 week wait", published:true,
-    specialties:["Return to Work","Concussion","ABI","Rehabilitation"], languages:["English","Mandarin","Punjabi"], verified:"BrainFX Verified Clinic",
-    bio:"Clinic focused on concussion recovery, workplace accommodation, functional cognition, and return to work planning.",
-    education:["BrainFX clinic verification completed","Workplace accommodation pathway review","Clinical documentation standards review"],
-    experienceList:["Works with insurers, employers, and families","Builds functional recovery plans for work and school","Supports complex concussion and ABI cases"],
-    services:["Functional Cognition Assessment","Return to Work Planning","Concussion Recovery Program","Workplace Accommodation"],
-    team:["Dr. Sophie Hart","Ethan Brooks","Naomi Clarke"], approach:"Practical, workplace aware care that turns assessment findings into clear accommodations and recovery plans.",
-    calendly:"https://calendly.com/brainfx/recovery-partners"
-  },
-  {
-    id:"k3", type:"clinic", name:"MindBridge Cognitive Health", initials:"MB", role:"Memory and Neurorehabilitation Clinic", city:"Montreal", region:"Quebec", lat:45.5142, lng:-73.5857, rating:"4.7", reviews:198, experience:"9 yrs", availability:"Available this week", published:true,
-    specialties:["Dementia","Memory Care","Stroke","Rehabilitation"], languages:["English","French","Arabic"], verified:"BrainFX Verified Clinic",
-    bio:"Bilingual clinic supporting memory concerns, dementia screening, stroke recovery, and caregiver education.",
-    education:["BrainFX clinic verification completed","Bilingual care pathway review","Caregiver education standards review"],
-    experienceList:["Runs memory and cognitive screening programs","Supports families through structured caregiver guidance","Coordinates follow up for dementia and stroke care"],
-    services:["Memory Screening","BrainFX 360 Assessment","Caregiver Education","Stroke Recovery Planning"],
-    team:["Dr. Aria Tan","Leo Carter","Amelia Taylor"], approach:"Clear, supportive, and family centered guidance for patients and caregivers.",
-    calendly:"https://calendly.com/brainfx/mindbridge-intake"
-  }
-];
+// BrainFX marketplace — public directory.
+// Live data is served by the backend API (GET /api/profiles). Override the base
+// URL by setting window.BRAINFX_API before this script loads.
+const BRAINFX_API_BASE = (typeof window !== "undefined" && window.BRAINFX_API) || "http://localhost:5000";
+
+// Dummy data removed — the directory now shows API data only.
+const brainfxBaseProfiles = [];
 
 const profileStoreKey = "brainfxDirectoryProfiles";
 const leadStoreKey = "brainfxOwnerLeads";
@@ -131,18 +56,19 @@ function normalizeProfile(profile, index=0){
     published: profile.published !== false
   };
 }
+// Directory data lives in memory only and comes from the API — no localStorage
+// cache, so stale/dummy profiles can never linger between visits.
+let inMemoryProfiles = [];
+// Clear any cache left by older builds.
+try { localStorage.removeItem(profileStoreKey); } catch (error) {}
 function readStoredProfiles(){
-  try {
-    const stored = JSON.parse(localStorage.getItem(profileStoreKey) || "null");
-    if(Array.isArray(stored) && stored.length) return stored.map(normalizeProfile);
-  } catch (error) {}
-  return brainfxBaseProfiles.map(normalizeProfile);
+  return inMemoryProfiles.map(normalizeProfile);
 }
 function writeStoredProfiles(profiles){
-  localStorage.setItem(profileStoreKey, JSON.stringify(profiles.map((profile, index) => normalizeProfile(profile, index))));
+  inMemoryProfiles = (Array.isArray(profiles) ? profiles : []).map((profile, index) => normalizeProfile(profile, index));
 }
 function resetStoredProfiles(){
-  localStorage.removeItem(profileStoreKey);
+  inMemoryProfiles = [];
 }
 function loadPublicProfiles(){
   return readStoredProfiles().filter(profile => profile.published !== false);
@@ -497,3 +423,43 @@ render();
 window.addEventListener("resize", () => {
   leafletState.forEach(state => state.map.invalidateSize());
 });
+
+
+/* ---- Load the live directory from the BrainFX backend API ---- */
+// Map a backend profile record to the shape the directory cards expect.
+function mapApiProfile(p){
+  return {
+    id: p._id || p.id,
+    type: /clinic/i.test(p.profileType || "") && !/individual|clinician/i.test(p.profileType || "") ? "clinic" : "clinician",
+    name: p.displayName || p.contactName || "",
+    role: p.role || "",
+    city: p.city || "",
+    region: p.province || "",
+    availability: p.availability || "",
+    specialties: p.specialties || [],
+    languages: p.languages || [],
+    bio: p.shortDescription || "",
+    experience: typeof p.experience === "string" ? p.experience : "",
+    education: p.education ? (Array.isArray(p.education) ? p.education : [p.education]) : [],
+    experienceList: p.experience ? (Array.isArray(p.experience) ? p.experience : [p.experience]) : [],
+    services: typeof p.services === "string" ? p.services.split(",").map(s => s.trim()).filter(Boolean) : (Array.isArray(p.services) ? p.services : []),
+    calendly: p.calendlyLink || "",
+    verified: (/clinic/i.test(p.profileType || "")) ? "BrainFX Verified Clinic" : "BrainFX Verified",
+    published: true
+  };
+}
+async function bootProfilesFromApi(){
+  try {
+    // Only approved profiles are shown publicly.
+    const res = await fetch(`${BRAINFX_API_BASE}/api/profiles?status=approved&limit=100`, { headers:{ Accept:"application/json" } });
+    if(!res.ok) return;
+    const data = await res.json();
+    const rows = (data && Array.isArray(data.data)) ? data.data : [];
+    writeStoredProfiles(rows.map(mapApiProfile));
+    refreshPublicProfiles();
+    render();
+  } catch (error) {
+    console.warn("BrainFX API unavailable — directory is empty until the API is reachable.", error);
+  }
+}
+bootProfilesFromApi();

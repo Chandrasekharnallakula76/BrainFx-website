@@ -1,167 +1,698 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Create a BrainFX Profile</title>
-  <link rel="icon" href="../assets/images/favicon.ico" sizes="any" />
-  <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32x32.png" />
-  <link rel="icon" type="image/png" sizes="16x16" href="../assets/images/favicon-16x16.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="../assets/images/apple-touch-icon.png" />
-  <meta name="description" content="Submit a clinician or clinic profile request for the BrainFX marketplace.">
-  <link rel="stylesheet" href="assets/brainfx-directory.css">
-  <style>
-    .join-hero{background:linear-gradient(135deg,var(--navy),var(--blue) 62%,#4fa45f 140%);color:#fff;padding:72px 24px 54px}
-    .join-hero .wrap{display:grid;grid-template-columns:1fr .72fr;gap:34px;align-items:center}
-    .join-hero h1{color:#fff;max-width:760px}
-    .join-hero p{color:rgba(255,255,255,.84);font-size:18px;line-height:1.7;max-width:680px;margin-top:18px}
-    .join-note{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);border-radius:22px;padding:20px;backdrop-filter:blur(14px)}
-    .join-note strong{display:block;font-size:34px;line-height:1;color:#fff}.join-note span{display:block;color:rgba(255,255,255,.78);margin-top:8px}
-    .form-shell{padding:48px 0;background:#fff}
-    .profile-form{display:grid;gap:18px;background:#fff;border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:24px}
-    .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-    .form-card{border:1px solid var(--line);border-radius:18px;padding:18px;background:#f8fafc}
-    .form-card h2{font-size:22px;margin-bottom:12px}
-    .field.full{grid-column:1/-1}
-    .field textarea{min-height:116px}
-    .submit-row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px}
-    .submit-row p{color:var(--muted);max-width:700px}
-    @media(max-width:900px){.join-hero .wrap,.form-grid{grid-template-columns:1fr}}
-  </style>
-</head>
-<body>
-  <nav class="site-nav">
-    <div class="nav-inner">
-      <a class="brand" href="index.html"><img src="assets/brainfx-mark-cropped.png" alt="BrainFX"><span>Brain<span>FX</span></span></a>
-      <div class="nav-links">
-        <a href="profiles.html">Clinicians &amp; Clinics</a>
-        <a href="find-care.html">Find Care</a>
-        <a class="active" href="create-profile.html">Join Network</a>
-        <a href="https://www.brainfx.com" target="_blank" rel="noopener">About Us</a>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Join the BrainFX Network</title>
+    <link rel="icon" href="../assets/images/favicon.ico" sizes="any" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="../assets/images/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="../assets/images/favicon-16x16.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="../assets/images/apple-touch-icon.png"
+    />
+    <meta
+      name="description"
+      content="Add your clinician or clinic profile to the BrainFX marketplace."
+    />
+    <link rel="stylesheet" href="assets/brainfx-directory.css" />
+    <style>
+      /* Hero */
+      .join-hero {
+        position: relative;
+        overflow: hidden;
+        margin: 16px;
+        border-radius: 28px;
+        background: linear-gradient(
+          135deg,
+          var(--navy) 0%,
+          var(--blue) 60%,
+          #2f8f6a 150%
+        );
+        color: #fff;
+        padding: 70px 40px 60px;
+        box-shadow: 0 18px 50px rgba(10, 26, 58, 0.22);
+      }
+      @media (max-width: 640px) {
+        .join-hero { margin: 10px; border-radius: 20px; padding: 48px 22px 40px; }
+      }
+      .join-hero .wrap {
+        position: relative;
+        z-index: 2;
+      }
+      .join-eyebrow {
+        display: inline-block;
+        font-size: 13px;
+        font-weight: 900;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #bfe39a;
+        margin-bottom: 16px;
+      }
+      .join-hero h1 {
+        color: #fff;
+        font-size: clamp(32px, 4.4vw, 52px);
+        line-height: 1.08;
+        max-width: 760px;
+      }
+      .join-hero p {
+        color: rgba(255, 255, 255, 0.86);
+        font-size: 18px;
+        line-height: 1.7;
+        max-width: 620px;
+        margin-top: 16px;
+      }
+      .join-steps {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 30px;
+      }
+      .join-step {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 999px;
+        padding: 9px 16px 9px 9px;
+        font-size: 14px;
+        font-weight: 800;
+        color: #fff;
+        backdrop-filter: blur(10px);
+      }
+      .join-step b {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: #fff;
+        color: var(--blue);
+        font-size: 13px;
+      }
+
+      /* Layout */
+      .form-shell {
+        padding: 44px 0 64px;
+        background: var(--bg);
+      }
+      .form-layout {
+        display: grid;
+        grid-template-columns: 320px minmax(0, 1fr);
+        gap: 26px;
+        align-items: start;
+      }
+      .form-aside {
+        position: sticky;
+        top: 88px;
+        display: grid;
+        gap: 16px;
+      }
+      .aside-card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+        padding: 22px;
+      }
+      .aside-card h3 {
+        font-size: 17px;
+        font-weight: 900;
+        margin-bottom: 4px;
+      }
+      .aside-card .muted {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .how-list {
+        display: grid;
+        gap: 16px;
+        margin-top: 16px;
+      }
+      .how-item {
+        display: grid;
+        grid-template-columns: 34px 1fr;
+        gap: 12px;
+        align-items: start;
+      }
+      .how-item b {
+        width: 34px;
+        height: 34px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        background: #eef7ff;
+        border: 1px solid #d9ecfb;
+        color: var(--blue);
+        font-size: 15px;
+        font-weight: 900;
+      }
+      .how-item strong {
+        display: block;
+        font-size: 15px;
+      }
+      .how-item span {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.55;
+      }
+      .aside-review {
+        background: #f4fbeb;
+        border: 1px solid #dff0bf;
+      }
+      .aside-review strong {
+        color: #3a8f36;
+      }
+
+      /* Form */
+      .profile-form {
+        display: grid;
+        gap: 20px;
+      }
+      .form-card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        box-shadow: var(--shadow);
+        padding: 26px;
+      }
+      .form-card-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 6px;
+      }
+      .form-card-head .step-no {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: var(--blue);
+        color: #fff;
+        font-size: 14px;
+        font-weight: 900;
+        flex: none;
+      }
+      .form-card-head h2 {
+        font-size: 21px;
+        font-weight: 900;
+      }
+      .form-card-sub {
+        color: var(--muted);
+        font-size: 14px;
+        margin: 2px 0 18px 42px;
+      }
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .field.full {
+        grid-column: 1/-1;
+      }
+      .field label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .field label .req {
+        color: #d14343;
+      }
+      .field .hint {
+        font-size: 12px;
+        color: var(--muted);
+        font-weight: 600;
+        letter-spacing: 0;
+        text-transform: none;
+        margin-top: -2px;
+      }
+      .field textarea {
+        min-height: 110px;
+      }
+      .select-wrap {
+        position: relative;
+      }
+      .select-wrap select {
+        appearance: none;
+        -webkit-appearance: none;
+        padding-right: 40px;
+      }
+      .select-wrap::after {
+        content: "";
+        position: absolute;
+        right: 16px;
+        top: 50%;
+        width: 9px;
+        height: 9px;
+        border-right: 2px solid var(--muted);
+        border-bottom: 2px solid var(--muted);
+        transform: translateY(-70%) rotate(45deg);
+        pointer-events: none;
+      }
+
+      /* Submit */
+      .submit-card {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 18px;
+        flex-wrap: wrap;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        box-shadow: var(--shadow);
+        padding: 22px 26px;
+      }
+      .submit-card p {
+        color: var(--muted);
+        font-size: 14px;
+        max-width: 560px;
+        line-height: 1.6;
+      }
+      .submit-card .btn {
+        height: 50px;
+        padding: 0 30px;
+        font-size: 15px;
+      }
+
+      @media (max-width: 900px) {
+        .form-layout {
+          grid-template-columns: 1fr;
+        }
+        .form-aside {
+          position: static;
+        }
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a class="brand" href="index.html"
+          ><img src="assets/brainfx-mark-cropped.png" alt="BrainFX" /><span
+            >Brain<span>FX</span></span
+          ></a
+        >
+        <div class="nav-links">
+          <a href="profiles.html">Clinicians &amp; Clinics</a>
+          <a href="find-care.html">Find Care</a>
+          <a class="active" href="create-profile.html">Join Network</a>
+          <a href="https://www.brainfx.com" target="_blank" rel="noopener"
+            >About Us</a
+          >
+        </div>
+        <div class="nav-actions">
+          <a class="icon-btn" href="admin.html" aria-label="Private admin"
+            ><span class="admin-lock"></span
+          ></a>
+        </div>
       </div>
-      <div class="nav-actions">
-        <a class="icon-btn" href="admin.html" aria-label="Private admin"><span class="admin-lock"></span></a>
+    </nav>
+
+    <header class="join-hero">
+      <div class="wrap">
+        <span class="join-eyebrow">Join the network</span>
+        <h1>Add your profile to the BrainFX marketplace.</h1>
+        <p>
+          Tell us about your practice. Once our team approves it, patients can
+          find you and book directly.
+        </p>
+        <div class="join-steps">
+          <span class="join-step"><b>1</b> Fill in the form</span>
+          <span class="join-step"><b>2</b> We review it</span>
+          <span class="join-step"><b>3</b> You go live</span>
+        </div>
       </div>
-    </div>
-  </nav>
+    </header>
 
-  <header class="join-hero">
-    <div class="wrap">
-      <div>
-        <h1>Create your BrainFX marketplace profile.</h1>
-        <p>Submit your clinician or clinic details for BrainFX review. Once approved, your team can be added to the marketplace with specialties, availability, experience, services, and Calendly booking.</p>
+    <main class="form-shell">
+      <div class="wrap">
+        <div class="form-layout">
+          <aside class="form-aside">
+            <div class="aside-card">
+              <h3>How it works</h3>
+              <p class="muted">
+                It takes about 5 minutes. You only need to fill this in once.
+              </p>
+              <div class="how-list">
+                <div class="how-item">
+                  <b>1</b>
+                  <div>
+                    <strong>Share your details</strong
+                    ><span>Add your contact info and what you offer.</span>
+                  </div>
+                </div>
+                <div class="how-item">
+                  <b>2</b>
+                  <div>
+                    <strong>BrainFX reviews</strong
+                    ><span
+                      >Our team checks every request before it goes live.</span
+                    >
+                  </div>
+                </div>
+                <div class="how-item">
+                  <b>3</b>
+                  <div>
+                    <strong>Start getting bookings</strong
+                    ><span
+                      >Approved profiles appear in the directory with Calendly
+                      booking.</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="aside-card aside-review">
+              <strong>No cost to apply</strong>
+              <p class="muted">
+                Sending this form does not publish your profile right away.
+                Nothing goes live until BrainFX approves it.
+              </p>
+            </div>
+          </aside>
+
+          <form
+            class="profile-form"
+            name="brainfx-profile-request"
+            method="POST"
+            action="profile-request-success.html"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+          >
+            <input
+              type="hidden"
+              name="form-name"
+              value="brainfx-profile-request"
+            />
+            <p hidden>
+              <label>Do not fill this out: <input name="bot-field" /></label>
+            </p>
+
+            <div class="form-card">
+              <div class="form-card-head">
+                <span class="step-no">1</span>
+                <h2>Profile type</h2>
+              </div>
+              <p class="form-card-sub">
+                Tell us if you are an individual clinician or a clinic.
+              </p>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="profileType"
+                    >I am a <span class="req">*</span></label
+                  >
+                  <div class="select-wrap">
+                    <select id="profileType" name="profileType" required>
+                      <option value="">Select one</option>
+                      <option>Clinician</option>
+                      <option>Clinic</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="availability"
+                    >Availability <span class="req">*</span></label
+                  >
+                  <input
+                    id="availability"
+                    name="availability"
+                    placeholder="e.g. Available this week"
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-card">
+              <div class="form-card-head">
+                <span class="step-no">2</span>
+                <h2>Contact details</h2>
+              </div>
+              <p class="form-card-sub">
+                We use this to reach you. It is not shown to patients.
+              </p>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="contactName"
+                    >Your name <span class="req">*</span></label
+                  >
+                  <input
+                    id="contactName"
+                    name="contactName"
+                    autocomplete="name"
+                    required
+                  />
+                </div>
+                <div class="field">
+                  <label for="email">Email <span class="req">*</span></label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    required
+                  />
+                </div>
+                <div class="field">
+                  <label for="phone">Phone</label>
+                  <input
+                    id="phone"
+                    name="phone"
+                    autocomplete="tel"
+                    placeholder="Optional"
+                  />
+                </div>
+                <div class="field">
+                  <label for="calendly">Calendly link</label>
+                  <input
+                    id="calendly"
+                    name="calendly"
+                    type="url"
+                    placeholder="https://calendly.com/..."
+                  />
+                  <span class="hint"
+                    >Where patients will book a time with you.</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="form-card">
+              <div class="form-card-head">
+                <span class="step-no">3</span>
+                <h2>Public profile</h2>
+              </div>
+              <p class="form-card-sub">
+                This is what patients will see in the directory.
+              </p>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="displayName"
+                    >Name shown to patients <span class="req">*</span></label
+                  >
+                  <input
+                    id="displayName"
+                    name="displayName"
+                    placeholder="e.g. Dr. Hannah Mehta"
+                    required
+                  />
+                </div>
+                <div class="field">
+                  <label for="role"
+                    >Role or clinic type <span class="req">*</span></label
+                  >
+                  <input
+                    id="role"
+                    name="role"
+                    placeholder="e.g. Clinical Neuropsychologist"
+                    required
+                  />
+                </div>
+                <div class="field">
+                  <label for="city">City <span class="req">*</span></label>
+                  <input
+                    id="city"
+                    name="city"
+                    placeholder="e.g. Toronto"
+                    required
+                  />
+                </div>
+                <div class="field">
+                  <label for="region"
+                    >Province or region <span class="req">*</span></label
+                  >
+                  <input
+                    id="region"
+                    name="region"
+                    placeholder="e.g. Ontario"
+                    required
+                  />
+                </div>
+                <div class="field">
+                  <label for="languages">Languages</label>
+                  <input
+                    id="languages"
+                    name="languages"
+                    placeholder="e.g. English, French"
+                  />
+                  <span class="hint">Separate each language with a comma.</span>
+                </div>
+                <div class="field">
+                  <label for="specialties"
+                    >Specialties <span class="req">*</span></label
+                  >
+                  <input
+                    id="specialties"
+                    name="specialties"
+                    placeholder="e.g. ABI, Stroke, Concussion"
+                    required
+                  />
+                  <span class="hint">Separate each one with a comma.</span>
+                </div>
+                <div class="field full">
+                  <label for="bio"
+                    >Short description <span class="req">*</span></label
+                  >
+                  <textarea
+                    id="bio"
+                    name="bio"
+                    placeholder="A few sentences about how you help patients."
+                    required
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-card">
+              <div class="form-card-head">
+                <span class="step-no">4</span>
+                <h2>Your background</h2>
+              </div>
+              <p class="form-card-sub">
+                Optional, but it helps patients trust your profile.
+              </p>
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="education">Education and training</label>
+                  <textarea
+                    id="education"
+                    name="education"
+                    placeholder="Degrees, certifications, BrainFX training..."
+                  ></textarea>
+                </div>
+                <div class="field full">
+                  <label for="experience">Experience</label>
+                  <textarea
+                    id="experience"
+                    name="experience"
+                    placeholder="Years of practice, settings, and the patients you work with..."
+                  ></textarea>
+                </div>
+                <div class="field full">
+                  <label for="services">Services you offer</label>
+                  <textarea
+                    id="services"
+                    name="services"
+                    placeholder="Assessments, rehabilitation planning, caregiver support..."
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="submit-card">
+              <p>
+                By sending this form, you ask BrainFX to review your profile.
+                Nothing is published until it is approved.
+              </p>
+              <button class="btn green" type="submit">
+                Submit profile request
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
-      <div class="join-note">
-        <strong>Profile review</strong>
-        <span>Your submission goes to the BrainFX team through Netlify Forms.</span>
-      </div>
-    </div>
-  </header>
+    </main>
 
-  <main class="form-shell">
-    <div class="wrap">
-      <form class="profile-form" name="brainfx-profile-request" method="POST" action="profile-request-success.html" data-netlify="true" netlify-honeypot="bot-field">
-        <input type="hidden" name="form-name" value="brainfx-profile-request">
-        <p hidden><label>Do not fill this out: <input name="bot-field"></label></p>
-
-        <div class="form-card">
-          <h2>Profile type</h2>
-          <div class="form-grid">
-            <div class="field">
-              <label for="profileType">Type</label>
-              <select id="profileType" name="profileType" required>
-                <option value="">Select one</option>
-                <option>Clinician</option>
-                <option>Clinic</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="availability">Availability</label>
-              <input id="availability" name="availability" placeholder="Available this week, 2 week wait..." required>
-            </div>
-          </div>
-        </div>
-
-        <div class="form-card">
-          <h2>Contact</h2>
-          <div class="form-grid">
-            <div class="field">
-              <label for="contactName">Contact name</label>
-              <input id="contactName" name="contactName" autocomplete="name" required>
-            </div>
-            <div class="field">
-              <label for="email">Email</label>
-              <input id="email" name="email" type="email" autocomplete="email" required>
-            </div>
-            <div class="field">
-              <label for="phone">Phone</label>
-              <input id="phone" name="phone" autocomplete="tel">
-            </div>
-            <div class="field">
-              <label for="calendly">Calendly link</label>
-              <input id="calendly" name="calendly" type="url" placeholder="https://calendly.com/...">
-            </div>
-          </div>
-        </div>
-
-        <div class="form-card">
-          <h2>Public profile</h2>
-          <div class="form-grid">
-            <div class="field">
-              <label for="displayName">Clinician or clinic name</label>
-              <input id="displayName" name="displayName" required>
-            </div>
-            <div class="field">
-              <label for="role">Role or clinic type</label>
-              <input id="role" name="role" placeholder="Clinical Neuropsychologist, OT, Clinic..." required>
-            </div>
-            <div class="field">
-              <label for="city">City</label>
-              <input id="city" name="city" required>
-            </div>
-            <div class="field">
-              <label for="region">Province / region</label>
-              <input id="region" name="region" required>
-            </div>
-            <div class="field">
-              <label for="languages">Languages</label>
-              <input id="languages" name="languages" placeholder="English, French...">
-            </div>
-            <div class="field">
-              <label for="specialties">Specialties</label>
-              <input id="specialties" name="specialties" placeholder="ABI, Stroke, Concussion..." required>
-            </div>
-            <div class="field full">
-              <label for="bio">Profile bio</label>
-              <textarea id="bio" name="bio" placeholder="Short patient-facing summary..." required></textarea>
-            </div>
-          </div>
-        </div>
-
-        <div class="form-card">
-          <h2>Background</h2>
-          <div class="form-grid">
-            <div class="field full">
-              <label for="education">Education / studies</label>
-              <textarea id="education" name="education" placeholder="Degrees, certifications, BrainFX training..."></textarea>
-            </div>
-            <div class="field full">
-              <label for="experience">Experience</label>
-              <textarea id="experience" name="experience" placeholder="Years, settings, programs, patient groups..."></textarea>
-            </div>
-            <div class="field full">
-              <label for="services">Services offered</label>
-              <textarea id="services" name="services" placeholder="Assessments, rehabilitation planning, caregiver consultation..."></textarea>
-            </div>
-          </div>
-        </div>
-
-        <div class="submit-row">
-          <p>Submitting this form does not instantly publish a profile. BrainFX can review and approve requests before adding them to the public directory.</p>
-          <button class="btn green" type="submit">Submit profile request</button>
-        </div>
-      </form>
-    </div>
-  </main>
-</body>
+    <script src="assets/brainfx-config.js"></script>
+    <script>
+      window.BRAINFX_API = window.BRAINFX_API || "http://localhost:5000";
+      (function () {
+        var form = document.querySelector(".profile-form");
+        if (!form) return;
+        function list(value) {
+          return String(value || "")
+            .split(",")
+            .map(function (s) { return s.trim(); })
+            .filter(Boolean);
+        }
+        form.addEventListener("submit", async function (event) {
+          event.preventDefault();
+          var button = form.querySelector('button[type="submit"]');
+          var f = {};
+          new FormData(form).forEach(function (value, key) { f[key] = value; });
+          // Map the form fields to the backend API (BrainFX Website Backend).
+          var payload = {
+            profileType: /clinic/i.test(f.profileType) && !/clinician/i.test(f.profileType) ? "clinic" : "individual",
+            availability: f.availability,
+            contactName: f.contactName,
+            email: f.email,
+            phone: f.phone,
+            calendlyLink: f.calendly,
+            displayName: f.displayName,
+            role: f.role,
+            city: f.city,
+            province: f.region,
+            languages: list(f.languages),
+            specialties: list(f.specialties),
+            shortDescription: f.bio,
+            education: f.education,
+            experience: f.experience,
+            services: f.services,
+          };
+          if (button) { button.disabled = true; button.textContent = "Submitting..."; }
+          try {
+            var res = await fetch(window.BRAINFX_API + "/api/profiles", {
+              method: "POST",
+              headers: { "Content-Type": "application/json", Accept: "application/json" },
+              body: JSON.stringify(payload),
+            });
+            var data = await res.json().catch(function () { return {}; });
+            if (res.ok && data.success) {
+              window.location.href = "profile-request-success.html";
+              return;
+            }
+            var msg = data.message || "Could not submit. Please try again.";
+            if (data.errors) {
+              msg += "\n" + (Array.isArray(data.errors)
+                ? data.errors.map(function (e) { return e.msg || e.message || e; }).join("\n")
+                : JSON.stringify(data.errors));
+            }
+            alert(msg);
+            if (button) { button.disabled = false; button.textContent = "Submit profile request"; }
+          } catch (error) {
+            alert("Cannot reach the API at " + window.BRAINFX_API + ". Please start the backend and try again.");
+            if (button) { button.disabled = false; button.textContent = "Submit profile request"; }
+          }
+        });
+      })();
+    </script>
+  </body>
 </html>

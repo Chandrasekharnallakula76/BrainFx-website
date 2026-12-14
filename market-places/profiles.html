@@ -9,6 +9,90 @@
   <link rel="icon" type="image/png" sizes="16x16" href="../assets/images/favicon-16x16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/images/apple-touch-icon.png" />
   <link rel="stylesheet" href="assets/brainfx-directory.css">
+  <style>
+    /* ---- profiles.html — refined, shadcn-style surface (scoped) ---- */
+    body[data-page="profiles"]{background:#f8fafc}
+
+    /* Hero — deep navy → blue gradient (matches Join Network) */
+    body[data-page="profiles"] .page-hero{background:linear-gradient(135deg,var(--navy) 0%,var(--blue) 60%,#2f8f6a 150%);border-bottom:0;color:#fff;position:relative;overflow:hidden}
+    body[data-page="profiles"] .page-hero .hero-inner{align-items:center;gap:40px;position:relative;z-index:2}
+    body[data-page="profiles"] .page-hero h1{font-size:clamp(30px,4vw,46px);line-height:1.08;letter-spacing:-.02em;font-weight:900;color:#fff}
+    body[data-page="profiles"] .page-hero .lead{color:rgba(226,240,255,.82);font-size:17px;line-height:1.6;max-width:520px;margin-top:14px}
+    body[data-page="profiles"] .pp-eyebrow{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);color:#bfe39a;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px}
+    body[data-page="profiles"] .pp-eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:#9ddf6a;box-shadow:0 0 0 3px rgba(157,223,106,.25)}
+
+    /* Hero stat strip — glass cards on the dark hero */
+    body[data-page="profiles"] .hero-panel{background:transparent;box-shadow:none;border:0;padding:0}
+    body[data-page="profiles"] .hero-stat-grid{gap:14px}
+    body[data-page="profiles"] .hero-stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:18px 16px;backdrop-filter:blur(6px)}
+    body[data-page="profiles"] .hero-stat strong{font-size:28px;font-weight:900;color:#fff;letter-spacing:-.01em}
+    body[data-page="profiles"] .hero-stat span{color:rgba(226,240,255,.7);font-size:12.5px;font-weight:600}
+
+    /* Section head */
+    body[data-page="profiles"] .section-head{display:block;margin-bottom:22px}
+    body[data-page="profiles"] .section-head h2{font-size:26px;font-weight:900;letter-spacing:-.02em;color:#0f172a}
+    body[data-page="profiles"] .section-head p{color:#64748b;margin-top:6px;max-width:640px}
+    body[data-page="profiles"] .section-head > a.btn{display:none} /* de-clutter: Join is already in nav/hero */
+
+    /* Controls card — one tidy surface holding tabs + search */
+    body[data-page="profiles"] .pp-controls{background:#fff;border:1px solid #eef1f5;border-radius:18px;box-shadow:0 1px 2px rgba(15,23,42,.05);padding:14px;margin-bottom:22px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;position:sticky;top:12px;z-index:5}
+
+    /* shadcn-style segmented tabs */
+    body[data-page="profiles"] .toolbar{display:inline-flex;flex-wrap:wrap;gap:4px;background:#f1f5f9;border:1px solid #e9eef4;border-radius:12px;padding:5px}
+    body[data-page="profiles"] .toolbar .filter{appearance:none;border:0;background:transparent;height:36px;padding:0 15px;border-radius:9px;font-size:13.5px;font-weight:600;color:#64748b;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s;line-height:1}
+    body[data-page="profiles"] .toolbar .filter:hover{color:#0f172a}
+    body[data-page="profiles"] .toolbar .filter.on{background:#fff;color:#0f172a;font-weight:700;box-shadow:0 1px 2px rgba(15,23,42,.10),0 0 0 1px rgba(15,23,42,.04)}
+
+    /* Search field — shadcn input with leading icon */
+    body[data-page="profiles"] .search-row{max-width:none!important;margin:0!important;flex:1 1 280px;min-width:240px;display:flex;gap:10px;align-items:center}
+    body[data-page="profiles"] .pp-search{position:relative;flex:1}
+    body[data-page="profiles"] .pp-search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:#94a3b8;pointer-events:none}
+    body[data-page="profiles"] .search-row input[data-search]{width:100%;height:42px;border:1px solid #e2e8f0;border-radius:11px;padding:0 14px 0 40px;font-size:14px;color:#0f172a;background:#fff;outline:none;transition:border-color .15s,box-shadow .15s}
+    body[data-page="profiles"] .search-row input[data-search]::placeholder{color:#94a3b8}
+    body[data-page="profiles"] .search-row input[data-search]:focus{border-color:#93c5fd;box-shadow:0 0 0 4px rgba(59,130,246,.12)}
+    body[data-page="profiles"] #resetSearch{height:42px;border-radius:11px;border:1px solid #e2e8f0;background:#fff;color:#475569;font-weight:700;font-size:13.5px;padding:0 16px}
+    body[data-page="profiles"] #resetSearch:hover{background:#f8fafc;color:#0f172a}
+
+    /* ---- Directory grid + cards (shadcn-style) ---- */
+    body[data-page="profiles"] .directory-grid{gap:22px}
+    body[data-page="profiles"] .profile-card{
+      background:#fff;border:1px solid #eef1f5;border-radius:20px;padding:22px;
+      box-shadow:0 1px 2px rgba(15,23,42,.05);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+    body[data-page="profiles"] .profile-card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(15,23,42,.10);border-color:#e2e8f0}
+
+    body[data-page="profiles"] .profile-card .card-top{gap:14px;align-items:center}
+    body[data-page="profiles"] .profile-card .avatar{width:58px;height:58px;border-radius:16px;font-size:18px;font-weight:800;box-shadow:0 6px 16px rgba(16,110,96,.22)}
+    body[data-page="profiles"] .profile-card .name{font-size:17px;font-weight:800;color:#0f172a;letter-spacing:-.01em}
+    body[data-page="profiles"] .profile-card .role{color:#64748b;font-size:13.5px;margin-top:1px}
+    body[data-page="profiles"] .profile-card .badge{display:inline-block;margin-top:8px;background:#ecfdf5;color:#047857;border:1px solid #c7f0dd;border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:800;letter-spacing:.01em}
+
+    body[data-page="profiles"] .profile-card .trust-row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+    body[data-page="profiles"] .profile-card .trust-row span{background:#f0fdf4;color:#15803d;border:1px solid #dcfce7;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700}
+
+    body[data-page="profiles"] .profile-card .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 14px}
+    body[data-page="profiles"] .profile-card .stat{background:#f8fafc;border:1px solid #eef1f5;border-radius:14px;padding:12px}
+    body[data-page="profiles"] .profile-card .stat strong{display:block;font-size:15px;font-weight:800;color:#0f172a;line-height:1.25}
+    body[data-page="profiles"] .profile-card .stat span{display:block;margin-top:3px;font-size:11.5px;font-weight:600;color:#94a3b8}
+
+    body[data-page="profiles"] .profile-card .chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+    body[data-page="profiles"] .profile-card .chip{background:#eff6ff;color:#1d4ed8;border:1px solid #dbeafe;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700}
+    body[data-page="profiles"] .profile-card .bio{color:#64748b;font-size:14px;line-height:1.6;margin:0 0 18px}
+
+    /* ---- Buttons — consistent, professional, rounded ---- */
+    body[data-page="profiles"] .card-actions{display:flex;gap:10px}
+    body[data-page="profiles"] .btn{height:44px;border-radius:12px;font-weight:700;font-size:14px;letter-spacing:.01em;display:inline-flex;align-items:center;justify-content:center;padding:0 18px;transition:background .15s,box-shadow .15s,transform .12s,border-color .15s;cursor:pointer}
+    body[data-page="profiles"] .btn:active{transform:translateY(1px)}
+    body[data-page="profiles"] .btn.green{background:linear-gradient(180deg,#34c76b,#1faa57);border:1px solid #1a9c4f;color:#fff;box-shadow:0 4px 12px rgba(31,170,87,.25)}
+    body[data-page="profiles"] .btn.green:hover{background:linear-gradient(180deg,#2fbe64,#199a4e);box-shadow:0 6px 16px rgba(31,170,87,.32)}
+    body[data-page="profiles"] .btn.ghost{background:#fff;border:1px solid #e2e8f0;color:#0f172a}
+    body[data-page="profiles"] .btn.ghost:hover{background:#f8fafc;border-color:#cbd5e1}
+    body[data-page="profiles"] .card-actions .btn{flex:1}
+
+    @media(max-width:860px){
+      body[data-page="profiles"] .pp-controls{position:static}
+      body[data-page="profiles"] .toolbar{width:100%;justify-content:flex-start}
+    }
+  </style>
 </head>
 <body data-page="profiles">
   <nav class="site-nav">
@@ -29,8 +113,9 @@
   <header class="page-hero">
     <div class="hero-inner">
       <div>
-        <h1>Browse BrainFX verified clinicians and clinics.</h1>
-        <p class="lead">Review experience, services, availability, specialties, and booking options in one clean directory.</p>
+        <span class="pp-eyebrow">BrainFX Verified Network</span>
+        <h1>Find the right clinician or clinic.</h1>
+        <p class="lead">Browse verified brain health professionals and care teams. Compare experience, services, and availability, then book in one place.</p>
         <div class="card-actions" style="max-width:390px"><a class="btn green" href="#directory">View profiles</a><a class="btn ghost" href="find-care.html">Find Care</a></div>
       </div>
       <div class="hero-panel">
@@ -47,11 +132,10 @@
   <main class="section" id="directory">
     <div class="wrap">
       <div class="section-head">
-        <div>
-          <h2>Clinicians &amp; Clinics</h2>
-          <p>Compare BrainFX verified professionals and care teams with full profile detail and booking actions.</p>
-        </div>
-        <a class="btn green" href="create-profile.html">Join Network</a>
+        <h2>Clinicians &amp; Clinics</h2>
+        <p>Compare BrainFX verified professionals and care teams with full profile detail and booking actions.</p>
+      </div>
+      <div class="pp-controls">
         <div class="toolbar">
           <button class="filter on" data-filter="All">All</button>
           <button class="filter" data-filter="clinician">Clinicians</button>
@@ -61,10 +145,13 @@
           <button class="filter" data-filter="Concussion">Concussion</button>
           <button class="filter" data-filter="Stroke">Stroke</button>
         </div>
-      </div>
-      <div class="search-row" style="max-width:620px;margin-bottom:18px">
-        <input data-search type="text" placeholder="Search clinician, clinic, city, specialty, service...">
-        <button class="btn ghost" id="resetSearch" type="button">Reset</button>
+        <div class="search-row">
+          <div class="pp-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+            <input data-search type="text" placeholder="Search name, city, specialty, service...">
+          </div>
+          <button class="btn ghost" id="resetSearch" type="button">Reset</button>
+        </div>
       </div>
       <div class="directory-grid" id="directoryGrid"></div>
     </div>
@@ -94,6 +181,7 @@
     <input name="calendly">
   </form>
   <div class="toast" id="toast"></div>
+  <script src="assets/brainfx-config.js"></script>
   <script src="assets/brainfx-directory.js"></script>
 </body>
 </html>

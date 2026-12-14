@@ -10,6 +10,81 @@
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/images/apple-touch-icon.png" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="assets/brainfx-directory.css">
+  <style>
+    /* ---- find-care.html — refined, shadcn-style (scoped) ---- */
+    body[data-page="find"]{background:#f8fafc}
+    body[data-page="find"] .map-page{padding:22px 20px 40px}
+    body[data-page="find"] .map-grid{gap:22px}
+
+    /* Search panel */
+    body[data-page="find"] .search-panel{background:#fff;border:1px solid #eef1f5;border-radius:20px;box-shadow:0 1px 2px rgba(15,23,42,.05);padding:24px;backdrop-filter:none}
+    body[data-page="find"] .search-panel .section-head h2{font-size:28px!important;font-weight:900;letter-spacing:-.02em;color:#0f172a}
+    body[data-page="find"] .search-panel .section-head p{color:#64748b;margin-top:6px;font-size:14.5px;line-height:1.55}
+
+    /* Search field — icon input */
+    body[data-page="find"] .search-row{display:flex;gap:10px;align-items:center;max-width:none}
+    body[data-page="find"] .pp-search{position:relative;flex:1}
+    body[data-page="find"] .pp-search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:#94a3b8;pointer-events:none}
+    body[data-page="find"] .search-row input[data-search]{width:100%;height:44px;border:1px solid #e2e8f0;border-radius:12px;padding:0 14px 0 40px;font-size:14px;color:#0f172a;background:#fff;outline:none;transition:border-color .15s,box-shadow .15s}
+    body[data-page="find"] .search-row input[data-search]::placeholder{color:#94a3b8}
+    body[data-page="find"] .search-row input[data-search]:focus{border-color:#93c5fd;box-shadow:0 0 0 4px rgba(59,130,246,.12)}
+
+    /* shadcn-style segmented tabs — single scrolling line */
+    body[data-page="find"] .toolbar{display:flex;flex-wrap:nowrap;gap:4px;background:#f1f5f9;border:1px solid #e9eef4;border-radius:12px;padding:5px;margin-top:14px!important;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;scroll-snap-type:x proximity}
+    body[data-page="find"] .toolbar::-webkit-scrollbar{display:none}
+    body[data-page="find"] .toolbar .filter{flex:0 0 auto;white-space:nowrap;scroll-snap-align:start;appearance:none;border:0;background:transparent;height:34px;padding:0 14px;border-radius:9px;font-size:13px;font-weight:600;color:#64748b;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s;line-height:1}
+    body[data-page="find"] .toolbar .filter:hover{color:#0f172a}
+    body[data-page="find"] .toolbar .filter.on{background:#fff;color:#0f172a;font-weight:700;box-shadow:0 1px 2px rgba(15,23,42,.10),0 0 0 1px rgba(15,23,42,.04)}
+
+    /* Stat tiles */
+    body[data-page="find"] .hero-stat-grid{gap:12px}
+    body[data-page="find"] .hero-stat{background:#f8fafc;border:1px solid #eef1f5;border-radius:14px;padding:16px;box-shadow:none}
+    body[data-page="find"] .hero-stat strong{font-size:26px;font-weight:900;color:#0f172a;letter-spacing:-.01em}
+    body[data-page="find"] .hero-stat span{color:#94a3b8;font-size:12px;font-weight:600}
+
+    body[data-page="find"] .results-count{margin:18px 0 10px;font-size:12.5px;font-weight:700;color:#94a3b8;letter-spacing:.02em}
+
+    /* Results list — scrollable but with a slim, quiet scrollbar */
+    body[data-page="find"] .results{scrollbar-width:thin;scrollbar-color:#dbe2ea transparent;padding-right:4px}
+    body[data-page="find"] .results::-webkit-scrollbar{width:6px}
+    body[data-page="find"] .results::-webkit-scrollbar-track{background:transparent}
+    body[data-page="find"] .results::-webkit-scrollbar-thumb{background:#dbe2ea;border-radius:999px}
+    body[data-page="find"] .results::-webkit-scrollbar-thumb:hover{background:#c3ccd6}
+
+    /* Result cards */
+    body[data-page="find"] .result-card{background:#fff;border:1px solid #eef1f5;border-radius:16px;padding:16px;box-shadow:0 1px 2px rgba(15,23,42,.04);transition:border-color .15s,box-shadow .15s,transform .15s}
+    body[data-page="find"] .result-card:hover{border-color:#e2e8f0;box-shadow:0 10px 24px rgba(15,23,42,.08);transform:translateY(-2px)}
+    body[data-page="find"] .result-card .name{font-size:15.5px;font-weight:800;color:#0f172a}
+    body[data-page="find"] .result-card .role{color:#64748b;font-size:13px}
+    body[data-page="find"] .result-card .badge{display:inline-block;margin-top:7px;background:#ecfdf5;color:#047857;border:1px solid #c7f0dd;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:800}
+    body[data-page="find"] .result-card .chip{background:#eff6ff;color:#1d4ed8;border:1px solid #dbeafe;border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:700}
+    body[data-page="find"] .result-card .bio{color:#64748b;font-size:13px;line-height:1.55}
+    body[data-page="find"] .result-card .result-photo{border-radius:14px}
+
+    /* Map canvas + label */
+    body[data-page="find"] .map-canvas{border:1px solid #eef1f5;border-radius:20px;overflow:hidden;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+    body[data-page="find"] .map-label{background:#fff;border:1px solid #eef1f5;border-radius:14px;box-shadow:0 8px 24px rgba(15,23,42,.12);backdrop-filter:none;padding:14px 16px}
+    body[data-page="find"] .map-label strong{color:#0f172a;font-weight:800}
+    body[data-page="find"] .map-label span{color:#64748b}
+
+    /* Buttons */
+    body[data-page="find"] .btn{height:44px;border-radius:12px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;justify-content:center;padding:0 18px;transition:background .15s,box-shadow .15s,transform .12s,border-color .15s;cursor:pointer}
+    body[data-page="find"] .btn:active{transform:translateY(1px)}
+    body[data-page="find"] .btn.green{background:linear-gradient(180deg,#34c76b,#1faa57);border:1px solid #1a9c4f;color:#fff;box-shadow:0 4px 12px rgba(31,170,87,.25)}
+    body[data-page="find"] .btn.green:hover{background:linear-gradient(180deg,#2fbe64,#199a4e);box-shadow:0 6px 16px rgba(31,170,87,.32)}
+    body[data-page="find"] .btn.ghost{background:#fff;border:1px solid #e2e8f0;color:#0f172a}
+    body[data-page="find"] .btn.ghost:hover{background:#f8fafc;border-color:#cbd5e1}
+
+    /* Responsive — stack the panel above the map so nothing is clipped */
+    @media(max-width:860px){
+      body[data-page="find"] .map-page{height:auto;min-height:0;overflow:visible}
+      body[data-page="find"] .map-grid{grid-template-columns:1fr!important;min-height:0!important;height:auto}
+      body[data-page="find"] .search-panel{min-width:0;max-width:100%}
+      body[data-page="find"] .search-panel{order:1}
+      body[data-page="find"] .map-canvas{order:2;min-height:440px;height:62vh}
+      body[data-page="find"] .results{max-height:460px}
+    }
+  </style>
 </head>
 <body data-page="find">
   <nav class="site-nav">
@@ -36,7 +111,10 @@
           <p>Search verified profiles, compare availability, and request booking from one simple map view.</p>
         </div>
         <div class="search-row">
-          <input data-search type="text" placeholder="Search city, clinician, clinic, specialty...">
+          <div class="pp-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+            <input data-search type="text" placeholder="Search city, clinician, clinic, specialty...">
+          </div>
           <button class="btn green" type="button" id="resetSearch">Clear</button>
         </div>
         <div class="toolbar" style="margin-top:12px">
@@ -89,6 +167,7 @@
   </form>
   <div class="toast" id="toast"></div>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="assets/brainfx-config.js"></script>
   <script src="assets/brainfx-directory.js"></script>
 </body>
 </html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Directory Profiles — BrainFX Admin</title>
+  <link rel="icon" href="../assets/images/favicon.ico" sizes="any" />
+  <link rel="stylesheet" href="assets/brainfx-directory.css">
+  <style>
+    body{background:var(--bg)}
+    /* Gate */
+    .ap-gate{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(135deg,var(--navy),var(--blue) 70%)}
+    .ap-gate-card{width:min(420px,100%);background:#fff;border-radius:24px;box-shadow:0 30px 70px rgba(10,14,46,.3);padding:34px}
+    .ap-gate-card .brand{margin-bottom:18px}
+    .ap-gate-card h1{font-size:26px;font-weight:900}
+    .ap-gate-card p{color:var(--muted);margin:6px 0 20px;font-size:14px}
+    .ap-gate-card label{display:block;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:#475467;margin-bottom:7px}
+    .ap-gate-card input{width:100%;height:46px;border:1px solid var(--line);border-radius:14px;padding:0 14px;outline:none;margin-bottom:14px}
+    .ap-gate-card input:focus{border-color:rgba(11,95,149,.5);box-shadow:0 0 0 4px rgba(11,95,149,.08)}
+    .ap-login-error{display:none;color:#b42318;background:#fff1f3;border:1px solid #ffd5dc;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:800;margin-bottom:14px}
+    .ap-gate-card .btn{width:100%;height:48px}
+
+    /* App */
+    .ap-app{max-width:1180px;margin:auto;padding:28px 20px 64px}
+    .ap-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+    .ap-head h1{font-size:clamp(26px,3vw,36px);font-weight:900}
+    .ap-head p{color:var(--muted);margin-top:6px;max-width:560px}
+    .ap-head-actions{display:flex;gap:10px}
+    .ap-toolbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+    .ap-filters{display:flex;gap:8px;flex-wrap:wrap}
+    .ap-chip{height:38px;padding:0 16px;border-radius:999px;background:#fff;border:1px solid var(--line);color:#344054;font-size:13px;font-weight:900;cursor:pointer}
+    .ap-chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+    .ap-search{height:40px;min-width:260px;border:1px solid var(--line);border-radius:999px;padding:0 16px;background:#fff;outline:none}
+    .ap-search:focus{border-color:rgba(11,95,149,.5);box-shadow:0 0 0 4px rgba(11,95,149,.08)}
+
+    /* Table */
+    .ap-table-wrap{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+    table.ap-table{width:100%;border-collapse:collapse;font-size:14px}
+    .ap-table thead th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:900;padding:16px 18px;background:#f8fafc;border-bottom:1px solid var(--line)}
+    .ap-table td{padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:middle}
+    .ap-table tbody tr:last-child td{border-bottom:0}
+    .ap-table tbody tr:hover td{background:#fafbfd}
+    .ap-empty{text-align:center;color:var(--muted);padding:40px 18px!important;font-weight:700}
+    .ap-name-cell{display:flex;align-items:center;gap:12px}
+    .ap-avatar{width:40px;height:40px;border-radius:12px;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--green));color:#fff;font-weight:900;font-size:14px}
+    .ap-name-cell strong{display:block;font-weight:900}
+    .ap-sub{display:block;font-size:12px;color:var(--muted)}
+    .ap-pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:900;text-transform:capitalize}
+    .ap-green{background:#eef8df;color:#3a8f36;border:1px solid #dff0bf}
+    .ap-gray{background:#f2f4f7;color:#667085;border:1px solid #e4e7ec}
+    .ap-blue{background:#eef7ff;color:var(--blue);border:1px solid #d9ecfb}
+    .ap-amber{background:#fff6e5;color:#b76e00;border:1px solid #ffe4b0}
+    .ap-red{background:#fff1f3;color:#b42318;border:1px solid #ffd5dc}
+    .ap-actions-cell{text-align:right;white-space:nowrap}
+    .ap-icon-btn{height:34px;padding:0 14px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--blue);font-weight:900;font-size:13px;cursor:pointer;margin-left:6px}
+    .ap-icon-btn:hover{background:#eef7ff}
+    .ap-icon-btn.ap-danger{color:#b42318}
+    .ap-icon-btn.ap-danger:hover{background:#fff1f3}
+
+    /* Pagination */
+    .ap-pager{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+    .ap-pager .muted{color:var(--muted);font-size:13px;font-weight:800}
+    .ap-pager-ctrls{display:flex;align-items:center;gap:10px}
+    .ap-page-btn{height:38px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:900;font-size:13px;cursor:pointer}
+    .ap-page-btn:disabled{opacity:.45;cursor:not-allowed}
+
+    /* Modal form */
+    .ap-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .ap-form-grid .full{grid-column:1/-1}
+    .ap-check{display:flex;align-items:center;gap:8px;font-weight:800;color:#344054;font-size:14px}
+    .ap-danger-note{background:#fff1f3;border:1px solid #ffd5dc;color:#b42318;border-radius:14px;padding:14px;font-size:14px;line-height:1.6}
+    @media(max-width:720px){.ap-form-grid{grid-template-columns:1fr}.ap-sub{display:none}}
+  </style>
+</head>
+<body>
+  <!-- App -->
+  <main class="ap-app" id="apApp">
+    <div class="ap-head">
+      <div>
+        <h1>Directory profiles</h1>
+        <p>Review profile requests from the Join Network form. Approve them to show them in the public directory, or edit and delete them. Everything here is saved to the backend API.</p>
+      </div>
+      <div class="ap-head-actions">
+        <a class="btn ghost" href="admin.html">Back to admin</a>
+      </div>
+    </div>
+
+    <div class="ap-toolbar">
+      <div class="ap-filters">
+        <button class="ap-chip on" type="button" data-status-filter="">All</button>
+        <button class="ap-chip" type="button" data-status-filter="pending">Pending</button>
+        <button class="ap-chip" type="button" data-status-filter="approved">Approved</button>
+        <button class="ap-chip" type="button" data-status-filter="rejected">Rejected</button>
+      </div>
+      <div class="ap-filters">
+        <input class="ap-search" id="apSearch" type="search" placeholder="Search name, role, city, specialty...">
+        <button class="btn green" id="apAddBtn" type="button">+ Add profile</button>
+      </div>
+    </div>
+
+    <div class="ap-table-wrap">
+      <table class="ap-table">
+        <thead>
+          <tr>
+            <th>Name</th><th>Type</th><th>Role</th><th>Location</th><th>Status</th><th style="text-align:right">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="apTableBody">
+          <tr><td colspan="6" class="ap-empty">Loading…</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="ap-pager">
+      <span class="muted" id="apPageInfo">0–0 of 0</span>
+      <div class="ap-pager-ctrls">
+        <button class="ap-page-btn" id="apPrev" type="button">← Prev</button>
+        <span class="muted" id="apPageNow">Page 1 of 1</span>
+        <button class="ap-page-btn" id="apNext" type="button">Next →</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Edit / Add dialog -->
+  <div class="modal" id="apEditModal">
+    <div class="modal-scrim"></div>
+    <div class="modal-card">
+      <div class="modal-head" style="grid-template-columns:1fr auto">
+        <div><h3 id="apEditTitle">Edit profile</h3><p id="apEditSub"></p></div>
+        <button class="close" type="button" id="apEditCancel" aria-label="Close">×</button>
+      </div>
+      <form id="apEditForm" class="modal-body" style="display:block">
+        <div class="ap-form-grid">
+          <div class="field"><label for="apf_displayName">Name shown to patients</label><input id="apf_displayName" required></div>
+          <div class="field"><label for="apf_profileType">Type</label>
+            <select id="apf_profileType"><option value="individual">Clinician</option><option value="clinic">Clinic</option></select>
+          </div>
+          <div class="field"><label for="apf_role">Role or clinic type</label><input id="apf_role"></div>
+          <div class="field"><label for="apf_status">Status</label>
+            <select id="apf_status"><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option></select>
+          </div>
+          <div class="field"><label for="apf_contactName">Contact name</label><input id="apf_contactName"></div>
+          <div class="field"><label for="apf_email">Email</label><input id="apf_email" type="email"></div>
+          <div class="field"><label for="apf_phone">Phone</label><input id="apf_phone"></div>
+          <div class="field"><label for="apf_availability">Availability</label><input id="apf_availability" placeholder="Available this week"></div>
+          <div class="field"><label for="apf_city">City</label><input id="apf_city"></div>
+          <div class="field"><label for="apf_province">Province or region</label><input id="apf_province"></div>
+          <div class="field full"><label for="apf_specialties">Specialties (comma separated)</label><input id="apf_specialties" placeholder="ABI, Stroke, Concussion"></div>
+          <div class="field full"><label for="apf_languages">Languages (comma separated)</label><input id="apf_languages" placeholder="English, French"></div>
+          <div class="field full"><label for="apf_education">Education</label><input id="apf_education"></div>
+          <div class="field full"><label for="apf_experience">Experience</label><input id="apf_experience" placeholder="10 years"></div>
+          <div class="field full"><label for="apf_services">Services</label><input id="apf_services"></div>
+          <div class="field full"><label for="apf_calendlyLink">Calendly link</label><input id="apf_calendlyLink" placeholder="https://calendly.com/..."></div>
+          <div class="field full"><label for="apf_shortDescription">Short description</label><textarea id="apf_shortDescription"></textarea></div>
+        </div>
+      </form>
+      <div class="modal-actions">
+        <button class="btn ghost" type="button" id="apEditCancel2" onclick="document.getElementById('apEditModal').classList.remove('open')">Cancel</button>
+        <button class="btn green" type="submit" form="apEditForm" id="apSaveBtn">Save profile</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete confirm dialog -->
+  <div class="modal" id="apDeleteModal">
+    <div class="modal-scrim"></div>
+    <div class="modal-card lead-card">
+      <div class="modal-head" style="grid-template-columns:1fr auto;background:linear-gradient(135deg,#7a1020,#b42318)">
+        <div><h3>Delete profile</h3><p>This cannot be undone.</p></div>
+        <button class="close" type="button" id="apDeleteCancel" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body" style="display:block">
+        <div class="ap-danger-note">Are you sure you want to delete <strong id="apDeleteName"></strong>? It will be removed from the directory for good.</div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn ghost" type="button" onclick="document.getElementById('apDeleteModal').classList.remove('open')">Cancel</button>
+        <button class="btn" style="background:#b42318;border-color:#b42318" type="button" id="apDeleteConfirm">Delete profile</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="apToast"></div>
+  <script src="assets/brainfx-config.js"></script>
+  <script src="assets/brainfx-admin-profiles.js"></script>
+</body>
+</html>
