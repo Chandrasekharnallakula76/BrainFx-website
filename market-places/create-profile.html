@@ -322,6 +322,100 @@
       .field textarea {
         min-height: 110px;
       }
+      .multi-select {
+        position: relative;
+      }
+      .multi-select summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: 46px;
+        padding: 12px 13px;
+        border: 1px solid var(--ds-border-2);
+        border-radius: 12px;
+        background: #fff;
+        color: var(--ink);
+        font-size: 14px;
+        cursor: pointer;
+        list-style: none;
+      }
+      .multi-select summary::-webkit-details-marker {
+        display: none;
+      }
+      .multi-select summary::after {
+        content: "";
+        width: 8px;
+        height: 8px;
+        flex: none;
+        border-right: 2px solid var(--muted);
+        border-bottom: 2px solid var(--muted);
+        transform: rotate(45deg) translateY(-2px);
+        transition: transform 0.15s ease;
+      }
+      .multi-select[open] summary::after {
+        transform: rotate(225deg) translate(-2px, -1px);
+      }
+      .multi-select summary:focus-visible {
+        outline: none;
+        border-color: #93c5fd;
+        box-shadow: var(--ds-ring);
+      }
+      .multi-select-options {
+        position: absolute;
+        z-index: 20;
+        top: calc(100% + 6px);
+        right: 0;
+        left: 0;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-content: start;
+        gap: 4px;
+        padding: 7px;
+        border: 1px solid var(--ds-border-2);
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+      }
+      .multi-select-option {
+        display: flex !important;
+        align-items: center;
+        gap: 9px !important;
+        padding: 9px 10px;
+        border-radius: 8px;
+        color: var(--ink) !important;
+        font-size: 13px !important;
+        font-weight: 600 !important;
+        letter-spacing: 0 !important;
+        text-transform: none !important;
+        cursor: pointer;
+      }
+      .multi-select-option:hover {
+        background: #f1f5f9;
+      }
+      .multi-select-option input {
+        width: 16px !important;
+        height: 16px;
+        flex: none;
+        margin: 0;
+        padding: 0 !important;
+        accent-color: var(--blue);
+      }
+      .multi-select-other {
+        display: grid;
+        grid-column: 1 / -1;
+        gap: 7px;
+        padding: 10px;
+        border-top: 1px solid var(--line);
+      }
+      .multi-select-other[hidden] {
+        display: none !important;
+      }
+      .multi-select-other label {
+        font-size: 12px !important;
+        letter-spacing: 0 !important;
+        text-transform: none !important;
+      }
       .select-wrap {
         position: relative;
       }
@@ -683,26 +777,57 @@
                     required
                   />
                 </div>
-                <div class="field">
-                  <label for="languages">Languages</label>
-                  <input
-                    id="languages"
-                    name="languages"
-                    placeholder="e.g. English, French"
-                  />
-                  <span class="hint">Separate each language with a comma.</span>
+                <div class="field" data-multi-select>
+                  <label for="languagesDropdown">Languages</label>
+                  <details class="multi-select">
+                    <summary id="languagesDropdown" data-placeholder="Select languages">Select languages</summary>
+                    <div class="multi-select-options" role="group" aria-label="Languages">
+                      <label class="multi-select-option"><input type="checkbox" name="languages" value="English" />English</label>
+                      <label class="multi-select-option"><input type="checkbox" name="languages" value="French" />French</label>
+                      <label class="multi-select-option"><input type="checkbox" name="languages" value="Spanish" />Spanish</label>
+                      <label class="multi-select-option"><input type="checkbox" name="languages" value="Hindi" />Hindi</label>
+                      <label class="multi-select-option"><input type="checkbox" name="languages" value="Mandarin" />Mandarin</label>
+                      <label class="multi-select-option"><input type="checkbox" name="languages" value="Punjabi" />Punjabi</label>
+                      <label class="multi-select-option"><input type="checkbox" name="languages" value="Arabic" />Arabic</label>
+                      <label class="multi-select-option"><input type="checkbox" name="languages" value="German" />German</label>
+                      <label class="multi-select-option"><input type="checkbox" name="languages" value="Other" data-other-checkbox />Other</label>
+                      <div class="multi-select-other" data-other-field hidden>
+                        <label for="languagesOther">Add another language</label>
+                        <input id="languagesOther" name="languagesOther" data-other-input placeholder="Enter language(s), separated by commas" />
+                      </div>
+                    </div>
+                  </details>
+                  <span class="hint">Select one or more languages.</span>
                 </div>
-                <div class="field">
+                <div class="field" data-multi-select>
                   <label for="specialties"
                     >Specialties <span class="req">*</span></label
                   >
-                  <input
-                    id="specialties"
-                    name="specialties"
-                    placeholder="e.g. ABI, Stroke, Concussion"
-                    required
-                  />
-                  <span class="hint">Separate each one with a comma.</span>
+                  <details class="multi-select">
+                    <summary id="specialties" data-placeholder="Select specialties">Select specialties</summary>
+                    <div class="multi-select-options" role="group" aria-label="Specialties">
+                      <label class="multi-select-option"><input type="checkbox" name="specialties" value="ABI" />ABI</label>
+                      <label class="multi-select-option"><input type="checkbox" name="specialties" value="Brain Injury" />Brain Injury</label>
+                      <label class="multi-select-option"><input type="checkbox" name="specialties" value="Stroke" />Stroke</label>
+                      <label class="multi-select-option"><input type="checkbox" name="specialties" value="Concussion" />Concussion</label>
+                      <label class="multi-select-option"><input type="checkbox" name="specialties" value="Pediatric" />Pediatric</label>
+                      <label class="multi-select-option"><input type="checkbox" name="specialties" value="Neuropsychology" />Neuropsychology</label>
+                      <label class="multi-select-option"><input type="checkbox" name="specialties" value="Memory Disorders" />Memory Disorders</label>
+                      <label class="multi-select-option"><input type="checkbox" name="specialties" value="Dementia" />Dementia</label>
+                      <label class="multi-select-option"><input type="checkbox" name="specialties" value="Return to Work" />Return to Work</label>
+                      <label class="multi-select-option"><input type="checkbox" name="specialties" value="Occupational Therapy" />Occupational Therapy</label>
+                      <label class="multi-select-option"><input type="checkbox" name="specialties" value="Cognitive Rehabilitation" />Cognitive Rehabilitation</label>
+                      <label class="multi-select-option"><input type="checkbox" name="specialties" value="Communication" />Communication</label>
+                      <label class="multi-select-option"><input type="checkbox" name="specialties" value="Memory Care" />Memory Care</label>
+                      <label class="multi-select-option"><input type="checkbox" name="specialties" value="Rehabilitation" />Rehabilitation</label>
+                      <label class="multi-select-option"><input type="checkbox" name="specialties" value="Other" data-other-checkbox />Other</label>
+                      <div class="multi-select-other" data-other-field hidden>
+                        <label for="specialtiesOther">Add another specialty</label>
+                        <input id="specialtiesOther" name="specialtiesOther" data-other-input placeholder="Enter specialty(s), separated by commas" />
+                      </div>
+                    </div>
+                  </details>
+                  <span class="hint">Select one or more specialties.</span>
                 </div>
                 <div class="field full">
                   <label for="bio"
@@ -810,6 +935,46 @@
             })
             .filter(Boolean);
         }
+        function selectedValues(formData, name) {
+          return formData
+            .getAll(name)
+            .filter(function (value) {
+              return value !== "Other";
+            })
+            .concat(list(formData.get(name + "Other")));
+        }
+        function refreshMultiSelects() {
+          form.querySelectorAll("[data-multi-select]").forEach(function (field) {
+            var summary = field.querySelector("summary");
+            var checkboxes = field.querySelectorAll(
+              'input[type="checkbox"][name]',
+            );
+            var otherCheckbox = field.querySelector("[data-other-checkbox]");
+            var otherField = field.querySelector("[data-other-field]");
+            var otherInput = field.querySelector("[data-other-input]");
+            var selected = [];
+            checkboxes.forEach(function (checkbox) {
+              if (checkbox.checked && checkbox.value !== "Other") {
+                selected.push(checkbox.value);
+              }
+            });
+            summary.textContent =
+              selected.join(", ") || summary.getAttribute("data-placeholder");
+            if (otherField && otherInput) {
+              otherField.hidden = !otherCheckbox.checked;
+              otherInput.required = otherCheckbox.checked;
+            }
+          });
+        }
+        refreshMultiSelects();
+        form.querySelectorAll("[data-multi-select] input[type='checkbox']").forEach(
+          function (checkbox) {
+            checkbox.addEventListener("change", refreshMultiSelects);
+          },
+        );
+        form.addEventListener("reset", function () {
+          window.setTimeout(refreshMultiSelects, 0);
+        });
         var success = document.getElementById("cpSuccess");
         var errorBox = document.getElementById("cpError");
         function showError(msg) {
@@ -852,8 +1017,14 @@
           event.preventDefault();
           errorBox.hidden = true;
           var button = form.querySelector('button[type="submit"]');
+          var formData = new FormData(form);
+          var specialties = selectedValues(formData, "specialties");
+          if (!specialties.length) {
+            showError("Select at least one specialty.");
+            return;
+          }
           var f = {};
-          new FormData(form).forEach(function (value, key) {
+          formData.forEach(function (value, key) {
             f[key] = value;
           });
           // Map the form fields to the backend API (BrainFX Website Backend).
@@ -871,8 +1042,8 @@
             role: f.role,
             city: f.city,
             province: f.region,
-            languages: list(f.languages),
-            specialties: list(f.specialties),
+            languages: selectedValues(formData, "languages"),
+            specialties: specialties,
             shortDescription: f.bio,
             education: f.education,
             experience: f.experience,

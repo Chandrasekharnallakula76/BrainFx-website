@@ -135,7 +135,7 @@ function cardMarkup(p){
   const place = [p.city, p.region].filter(Boolean).join(", ");
   const exp = shortExperience(p.experience);
   const avail = p.availability || "";
-  const open = /available|week|today/i.test(avail);
+  const open = /available|today/i.test(avail);
   const tags = p.specialties.slice(0,3);
   const more = p.specialties.length - tags.length;
   return `<article class="profile-card pc" data-id="${p.id}">

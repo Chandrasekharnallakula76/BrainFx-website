@@ -28,6 +28,7 @@ const apList = (v) =>
     .filter(Boolean);
 const apInitials = (name) =>
   String(name || "BF")
+    .replace(/^(dr|mr|mrs|ms|prof)\.?\s+/i, "")
     .split(/\s+/)
     .filter(Boolean)
     .slice(0, 2)
