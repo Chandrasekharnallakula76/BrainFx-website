@@ -49,8 +49,9 @@ function normalizeProfile(profile, index=0){
     experienceList: safeArray(profile.experienceList || fallback.experienceList),
     services: safeArray(profile.services || fallback.services),
     team: safeArray(profile.team || fallback.team),
-    lat: Number(profile.lat ?? fallback.lat ?? 43.6532),
-    lng: Number(profile.lng ?? fallback.lng ?? -79.3832),
+    // No default location: a pin is shown only where the profile's own place is known.
+    lat: Number(profile.lat ?? fallback.lat ?? NaN),
+    lng: Number(profile.lng ?? fallback.lng ?? NaN),
     rating: String(profile.rating || fallback.rating || "4.8"),
     reviews: Number(profile.reviews ?? fallback.reviews ?? 0),
     published: profile.published !== false
@@ -206,12 +207,74 @@ function initLeafletMap(container){
   setTimeout(() => map.invalidateSize(), 80);
   return state;
 }
+/* ---- Place lookup: profile city/province -> map coordinates ----
+   Uses OpenStreetMap's Nominatim search (same provider as the map tiles).
+   Each place is looked up once, then cached in this browser. Requests run
+   one at a time, at most one per second, per Nominatim's usage policy. */
+const geoCacheKey = "brainfxGeoCacheV2";
+let geoCache = {};
+try { geoCache = JSON.parse(localStorage.getItem(geoCacheKey) || "{}") || {}; } catch (error) { geoCache = {}; }
+const geoPending = new Set();
+const geoQueue = [];
+let geoBusy = false;
+function placeKey(p){
+  return [p.city, p.region].map(v => String(v || "").trim().toLowerCase()).filter(Boolean).join("|");
+}
+function profileCoords(p){
+  if(Number.isFinite(p.lat) && Number.isFinite(p.lng)) return [p.lat, p.lng];
+  const hit = geoCache[placeKey(p)];
+  return Array.isArray(hit) && Number.isFinite(hit[0]) && Number.isFinite(hit[1]) ? hit : null;
+}
+function queueGeocode(list){
+  list.forEach(p => {
+    const key = placeKey(p);
+    if(!key || !p.city || key in geoCache || geoPending.has(key) || profileCoords(p)) return;
+    geoPending.add(key);
+    geoQueue.push({key, city:String(p.city).trim(), region:String(p.region || "").trim()});
+  });
+  runGeoQueue();
+}
+async function runGeoQueue(){
+  if(geoBusy || !geoQueue.length) return;
+  geoBusy = true;
+  let found = false;
+  while(geoQueue.length){
+    const {key, city, region} = geoQueue.shift();
+    try {
+      // Structured search: city + province/state first; if the province does not
+      // match (e.g. a typo or the wrong state), fall back to the city alone.
+      const lookup = async params => {
+        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&${params}`, {headers:{Accept:"application/json"}});
+        const rows = res.ok ? await res.json() : [];
+        return rows && rows[0];
+      };
+      let hit = region ? await lookup(`city=${encodeURIComponent(city)}&state=${encodeURIComponent(region)}`) : null;
+      if(!hit){
+        if(region) await new Promise(r => setTimeout(r, 1100));
+        hit = await lookup(`city=${encodeURIComponent(city)}`);
+      }
+      // Store misses as null so an unknown place is not looked up again.
+      geoCache[key] = hit ? [Number(hit.lat), Number(hit.lon)] : null;
+      if(hit) found = true;
+      try { localStorage.setItem(geoCacheKey, JSON.stringify(geoCache)); } catch (error) {}
+    } catch (error) {
+      // Network problem: leave it uncached so it is retried on the next visit.
+    }
+    geoPending.delete(key);
+    if(geoQueue.length) await new Promise(r => setTimeout(r, 1100));
+  }
+  geoBusy = false;
+  if(found) renderLeafletMaps(filteredProfiles());
+}
 function renderLeafletMaps(list){
+  queueGeocode(list);
   $$(".real-map").forEach(container => {
     const state = initLeafletMap(container);
     if(!state) return;
     state.layer.clearLayers();
-    const located = list.filter(profile => Number.isFinite(profile.lat) && Number.isFinite(profile.lng));
+    const located = list.map(profile => ({profile, at:profileCoords(profile)}))
+      .filter(item => item.at)
+      .map(({profile, at}) => ({...profile, lat:at[0], lng:at[1]}));
     located.forEach(profile => {
       const marker = L.marker([profile.lat, profile.lng], {icon:markerIcon(profile), keyboard:true, title:profile.name});
       marker.on("click", () => openProfile(profile.id));
