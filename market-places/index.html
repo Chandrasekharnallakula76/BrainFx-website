@@ -44,9 +44,117 @@
     .footer-inner .brand{color:#fff}
     .footer-inner p{color:rgba(255,255,255,.74)}
     @media(max-width:900px){.market-search,.info-panel{grid-template-columns:1fr}.info-item:not(:last-child):after{left:32px;right:32px;top:auto;bottom:0;width:auto;height:1px}.market-search input,.market-search select{border-right:0;border-bottom:1px solid var(--line)}.market-hero{min-height:auto}.home-map-shell{height:auto}.footer-inner{display:grid}}
+
+    /* ================= Home — refined, shadcn-style (scoped to body.home) ================= */
+    body.home{background:#f8fafc}
+
+    /* Hero: contained rounded card */
+    body.home .market-hero{min-height:min(calc(100svh - 74px),640px);margin:0;border-radius:0;padding:48px 24px;box-shadow:none;background:linear-gradient(135deg,var(--navy) 0%,var(--blue) 60%,#2f8f6a 150%)}
+    body.home .market-hero:before{background:radial-gradient(circle at 15% 15%,rgba(255,255,255,.12),transparent 30%),radial-gradient(circle at 85% 80%,rgba(134,194,62,.14),transparent 32%)}
+    body.home .hm-eyebrow{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 15px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);color:#bfe39a;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:22px}
+    body.home .hm-eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:#9ddf6a;box-shadow:0 0 0 3px rgba(157,223,106,.25)}
+    body.home .market-hero h1{font-size:clamp(34px,4.4vw,58px);line-height:1.06;letter-spacing:-.025em;font-weight:900;max-width:820px;text-wrap:balance}
+    body.home .hm-eyebrow{margin-bottom:18px}
+    body.home .market-copy{font-size:17px;color:rgba(226,240,255,.85);max-width:640px;margin:16px auto 26px}
+    body.home .market-actions{margin-top:22px!important}
+
+    /* Hero: two columns — content left, card right */
+    body.home .market-inner{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.65fr);gap:48px;align-items:center;text-align:left}
+    body.home .market-hero h1{margin:0;max-width:none}
+    body.home .market-copy{margin:16px 0 26px;max-width:600px}
+    body.home .market-search{width:100%}
+    body.home .market-actions{justify-content:flex-start}
+    @media(max-width:960px){body.home .market-inner{grid-template-columns:1fr;gap:28px}}
+
+    /* Hero search: one rounded bar with an inset button */
+    body.home .market-search{grid-template-columns:1fr 190px auto;align-items:center;gap:6px;padding:6px;border-radius:18px;border:1px solid rgba(255,255,255,.4);box-shadow:0 20px 50px rgba(10,14,46,.25)}
+    body.home .market-search input,body.home .market-search select{height:52px;border:0;border-radius:12px;padding:0 16px;font-size:15px;background:#fff}
+    body.home .market-search input{padding-left:46px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E") no-repeat 16px center/18px}
+    body.home .market-search select{background:#f1f5f9;color:#334155;font-weight:600;cursor:pointer}
+    body.home .market-search .btn{height:52px;border-radius:12px;padding:0 26px}
+    body.home .market-actions{margin-top:26px}
+    body.home .market-actions .btn{min-width:200px}
+
+    /* Info cards: three separate rounded cards */
+    body.home .home-band{background:transparent;padding:64px 0 40px}
+    body.home .center-head h2{font-size:clamp(26px,3vw,34px);font-weight:900;letter-spacing:-.02em;color:#0f172a}
+    body.home .center-head p{color:#64748b;max-width:620px}
+    body.home .info-panel{gap:20px;border:0;background:transparent;box-shadow:none;overflow:visible}
+    body.home .info-item{min-height:0;padding:32px 28px;background:#fff;border:1px solid #eef1f5;border-radius:20px;box-shadow:0 1px 2px rgba(15,23,42,.05);text-align:left;place-items:start;align-content:start;gap:12px;transition:transform .18s,box-shadow .18s,border-color .18s}
+    body.home .info-item:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(15,23,42,.10);border-color:#e2e8f0}
+    body.home .info-item:not(:last-child):after{display:none}
+    body.home .info-icon{width:52px;height:52px;border-radius:14px;background:#eff6ff;border:1px solid #dbeafe}
+    body.home .info-icon.green{background:#f0fdf4;border-color:#dcfce7}
+    body.home .info-icon svg{width:24px;height:24px;stroke-width:2.2}
+    body.home .info-item h3{font-size:19px;font-weight:800;color:#0f172a}
+    body.home .info-item p{color:#64748b;font-size:14.5px;line-height:1.65;margin:0;max-width:none}
+
+    /* Map section */
+    body.home .home-map-section{background:transparent;padding:30px 0 64px}
+    body.home .home-map-shell{height:640px;border-radius:24px;border:1px solid #eef1f5;box-shadow:0 1px 2px rgba(15,23,42,.05);background:#fff}
+    body.home .home-map-shell .map-bg{display:none}
+    body.home .home-map-shell .map-grid{padding:14px;gap:14px}
+    body.home .home-map-shell .search-panel{background:#fff;border:1px solid #eef1f5;border-radius:18px;box-shadow:none;padding:20px;backdrop-filter:none}
+    body.home .home-map-shell .search-panel .section-head h2{font-size:22px!important;font-weight:900;color:#0f172a}
+    body.home .home-map-shell .search-panel .section-head p{color:#64748b;font-size:14px;margin-top:4px}
+    body.home .home-map-shell .map-canvas{border-radius:18px;border:1px solid #eef1f5;overflow:hidden;background:#eaf2f4}
+    body.home .map-label{background:#fff;border:1px solid #eef1f5;border-radius:14px;box-shadow:0 8px 24px rgba(15,23,42,.12);backdrop-filter:none;padding:12px 16px}
+    body.home .map-label strong{color:#0f172a;font-weight:800}
+    body.home .map-label span{color:#64748b}
+
+    /* Panel search input with icon */
+    body.home .home-map-shell .search-row{display:flex;gap:10px;align-items:center}
+    body.home .home-map-shell .search-row input[data-search]{flex:1;min-width:0;height:44px;border:1px solid #e2e8f0;border-radius:12px;padding:0 14px 0 40px;font-size:14px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E") no-repeat 13px center/17px;outline:none;transition:border-color .15s,box-shadow .15s}
+    body.home .home-map-shell .search-row input[data-search]:focus{border-color:#93c5fd;box-shadow:0 0 0 4px rgba(59,130,246,.12)}
+
+    /* shadcn-style segmented tabs, single scrolling line */
+    body.home .toolbar{display:flex;flex-wrap:nowrap;gap:4px;background:#f1f5f9;border:1px solid #e9eef4;border-radius:12px;padding:5px;margin-top:14px!important;overflow-x:auto;scrollbar-width:none}
+    body.home .toolbar::-webkit-scrollbar{display:none}
+    body.home .search-panel > *:not(.results){flex-shrink:0}
+    body.home .toolbar .filter{flex:0 0 auto;white-space:nowrap;border:0;background:transparent;height:34px;padding:0 14px;border-radius:9px;font-size:13px;font-weight:600;color:#64748b;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
+    body.home .toolbar .filter:hover{color:#0f172a}
+    body.home .toolbar .filter.on{background:#fff;color:#0f172a;font-weight:700;box-shadow:0 1px 2px rgba(15,23,42,.10),0 0 0 1px rgba(15,23,42,.04)}
+
+    /* Stat tiles + results */
+    body.home .home-map-shell .hero-stat-grid{gap:10px}
+    body.home .home-map-shell .hero-stat{background:#f8fafc;border:1px solid #eef1f5;border-radius:14px;padding:14px;box-shadow:none;backdrop-filter:none}
+    body.home .home-map-shell .hero-stat strong{font-size:24px;font-weight:900;color:#0f172a}
+    body.home .home-map-shell .hero-stat span{color:#94a3b8;font-size:12px;font-weight:600}
+    body.home .results-count{margin:16px 0 10px;font-size:12.5px;font-weight:700;color:#94a3b8}
+    body.home .results{scrollbar-width:none}
+    body.home .results::-webkit-scrollbar{display:none}
+    body.home .result-card{background:#fff;border:1px solid #eef1f5;border-radius:16px;padding:16px;box-shadow:0 1px 2px rgba(15,23,42,.04);transition:border-color .15s,box-shadow .15s}
+    body.home .result-card:hover{border-color:#e2e8f0;box-shadow:0 10px 24px rgba(15,23,42,.08)}
+    body.home .result-card .name{font-size:15px;font-weight:800;color:#0f172a}
+    body.home .result-card .role{color:#64748b;font-size:13px}
+    body.home .result-card .badge{display:inline-block;margin-top:6px;background:#ecfdf5;color:#047857;border:1px solid #c7f0dd;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:800}
+    body.home .result-card .chip{background:#eff6ff;color:#1d4ed8;border:1px solid #dbeafe;border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:700}
+    body.home .result-card .bio{color:#64748b;font-size:13px}
+    body.home .result-card .result-photo{border-radius:14px}
+
+    /* Buttons */
+    body.home .btn{height:46px;border-radius:12px;font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;justify-content:center;padding:0 20px;transition:background .15s,box-shadow .15s,transform .12s,border-color .15s}
+    body.home .btn:active{transform:translateY(1px)}
+    body.home .btn.green{background:linear-gradient(180deg,#34c76b,#1faa57);border:1px solid #1a9c4f;color:#fff;box-shadow:0 4px 12px rgba(31,170,87,.25)}
+    body.home .btn.green:hover{box-shadow:0 6px 16px rgba(31,170,87,.32)}
+    body.home .btn.ghost{background:#fff;border:1px solid #e2e8f0;color:#0f172a}
+    body.home .btn.ghost:hover{background:#f8fafc;border-color:#cbd5e1}
+    body.home .market-hero .btn.ghost{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.35);color:#fff}
+    body.home .market-hero .btn.ghost:hover{background:rgba(255,255,255,.18)}
+
+    /* Footer: rounded, contained */
+    body.home .market-footer{padding:30px 0}
+
+    @media(max-width:900px){
+      body.home .market-search{grid-template-columns:1fr}
+      body.home .market-hero{padding:44px 18px 40px}
+      body.home .home-map-shell{height:auto}
+      body.home .home-map-shell .map-grid{grid-template-columns:1fr!important;min-height:0!important}
+      body.home .home-map-shell .map-canvas{min-height:420px}
+    }
   </style>
 </head>
-<body>
+<body class="home">
   <nav class="site-nav">
     <div class="nav-inner">
       <a class="brand" href="index.html"><img src="assets/brainfx-mark-cropped.png" alt="BrainFX"><span>Brain<span>FX</span></span></a>
@@ -57,15 +165,17 @@
         <a href="https://www.brainfx.com" target="_blank" rel="noopener">About Us</a>
       </div>
       <div class="nav-actions">
-        <a class="icon-btn" href="admin.html" aria-label="Private admin"><span class="admin-lock"></span></a>
+        <a class="icon-btn owner-btn" href="admin.html" aria-label="Owner login"><span class="admin-lock"></span><span>Owner login</span></a>
       </div>
     </div>
   </nav>
 
   <header class="market-hero">
     <div class="market-inner">
+      <div class="market-main">
+      <span class="hm-eyebrow">BrainFX Marketplace</span>
       <h1>Cognitive care, wherever you are</h1>
-      <p class="market-copy">Search BrainFX verified clinicians and clinics, compare availability, review full profiles, and request booking through a clean patient first marketplace.</p>
+      <p class="market-copy">Find BrainFX verified clinicians and clinics, compare availability, and book care in one simple place.</p>
       <form class="market-search" id="marketSearch">
         <input id="homeQuery" type="search" placeholder="Search city, clinician, clinic, or specialty" autocomplete="off">
         <select id="homeFilter" aria-label="Specialty filter">
@@ -79,9 +189,20 @@
         <button class="btn" type="submit">Search</button>
       </form>
       <div class="market-actions">
-        <a class="btn green" href="clinicians.html">Find a Clinician</a>
-        <a class="btn ghost" href="profiles.html">View Clinicians &amp; Clinics</a>
+        <a class="btn green" href="clinicians.html">Find a clinician</a>
+        <a class="btn ghost" href="profiles.html">View clinicians &amp; clinics</a>
       </div>
+      </div>
+      <aside class="hero-checklist">
+        <div class="hc-head"><strong>Why BrainFX Marketplace</strong><span class="hc-pill">Verified network</span></div>
+        <ul>
+          <li>Search verified clinicians and clinics</li>
+          <li>Compare experience, services, and availability</li>
+          <li>Request a booking online in minutes</li>
+          <li>Get a direct follow-up from the provider</li>
+        </ul>
+        <a class="btn green" href="find-care.html">Find care on the map</a>
+      </aside>
     </div>
   </header>
 
@@ -91,7 +212,7 @@
         <div class="section-head center-head">
           <div>
             <h2>Verified care profiles in one place</h2>
-            <p>A structured marketplace experience for finding, reviewing, and onboarding BrainFX verified care providers.</p>
+            <p>Find, review, and connect with BrainFX verified care providers.</p>
           </div>
         </div>
         <div class="info-panel">

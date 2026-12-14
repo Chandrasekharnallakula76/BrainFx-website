@@ -3,15 +3,50 @@
  *            PATCH /api/profiles/:id/status  ({status: pending|approved|rejected})
  * Response envelope: { success, data, pagination }. No auth header required.
  */
-const AP_API = (typeof window !== "undefined" && window.BRAINFX_API) || "http://localhost:5000";
+// Owner sign-in is shared with admin.html (same browser session flag).
+if (localStorage.getItem("brainfxOwnerAdminSession") !== "open") {
+  window.location.replace("admin.html");
+}
+const AP_API =
+  (typeof window !== "undefined" && window.BRAINFX_API) ||
+  "https://brainfx-website-backend-610993990979.us-east4.run.app";
 
 const ap$ = (sel, root = document) => root.querySelector(sel);
-const apEscape = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const apArr = (v) => Array.isArray(v) ? v.join(", ") : (v || "");
-const apList = (v) => String(v || "").split(",").map((s) => s.trim()).filter(Boolean);
-const apInitials = (name) => String(name || "BF").split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]).join("").toUpperCase() || "BF";
+const apEscape = (v) =>
+  String(v ?? "").replace(
+    /[&<>"']/g,
+    (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        c
+      ],
+  );
+const apArr = (v) => (Array.isArray(v) ? v.join(", ") : v || "");
+const apList = (v) =>
+  String(v || "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+const apInitials = (name) =>
+  String(name || "BF")
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((p) => p[0])
+    .join("")
+    .toUpperCase() || "BF";
 
-const apState = { page: 1, limit: 8, status: "", q: "", pages: 1, total: 0, rows: [], editingId: null, editingOrig: null, deletingId: null };
+const apState = {
+  page: 1,
+  limit: 8,
+  status: "",
+  q: "",
+  pages: 1,
+  total: 0,
+  rows: [],
+  editingId: null,
+  editingOrig: null,
+  deletingId: null,
+};
 
 /* ----------------------------------------------------------------- toast */
 let apToastTimer;
@@ -26,19 +61,27 @@ function apToast(message) {
 
 /* ----------------------------------------------------------------- load */
 async function apLoad() {
-  const params = new URLSearchParams({ page: apState.page, limit: apState.limit });
+  const params = new URLSearchParams({
+    page: apState.page,
+    limit: apState.limit,
+  });
   if (apState.status) params.set("status", apState.status);
   if (apState.q) params.set("search", apState.q);
   const body = ap$("#apTableBody");
   let data;
   try {
-    const res = await fetch(`${AP_API}/api/profiles?${params}`, { headers: { Accept: "application/json" } });
+    const res = await fetch(`${AP_API}/api/profiles?${params}`, {
+      headers: { Accept: "application/json" },
+    });
     data = await res.json();
   } catch (error) {
     body.innerHTML = `<tr><td colspan="6" class="ap-empty">Cannot reach the API at ${apEscape(AP_API)}. Start the backend and reload.</td></tr>`;
     return;
   }
-  apState.rows = (data && data.data) || [];
+  apState.rows = ((data && data.data) || []).map((r) => ({
+    ...r,
+    _id: r._id || r.id,
+  }));
   const pg = (data && data.pagination) || {};
   apState.pages = pg.pages || 1;
   apState.total = pg.total || apState.rows.length;
@@ -49,19 +92,25 @@ async function apLoad() {
 /* ---------------------------------------------------------------- table */
 function apStatusPill(status) {
   const s = (status || "pending").toLowerCase();
-  const cls = s === "approved" ? "ap-green" : s === "rejected" ? "ap-red" : "ap-amber";
+  const cls =
+    s === "approved" ? "ap-green" : s === "rejected" ? "ap-red" : "ap-amber";
   return `<span class="ap-pill ${cls}">${apEscape(s)}</span>`;
 }
 function apRenderTable() {
   const body = ap$("#apTableBody");
   if (!apState.rows.length) {
-    body.innerHTML = `<tr><td colspan="6" class="ap-empty">No profile requests yet. Submissions from the Join Network form appear here.</td></tr>`;
+    body.innerHTML = `<tr><td colspan="6" class="ap-empty">No profiles yet. New requests from the Join Network form will appear here.</td></tr>`;
     return;
   }
-  body.innerHTML = apState.rows.map((p) => {
-    const name = p.displayName || p.contactName || "—";
-    const type = /clinic/i.test(p.profileType || "") && !/individual|clinician/i.test(p.profileType || "") ? "clinic" : "individual";
-    return `
+  body.innerHTML = apState.rows
+    .map((p) => {
+      const name = p.displayName || p.contactName || "—";
+      const type =
+        /clinic/i.test(p.profileType || "") &&
+        !/individual|clinician/i.test(p.profileType || "")
+          ? "clinic"
+          : "individual";
+      return `
     <tr>
       <td>
         <div class="ap-name-cell">
@@ -78,7 +127,8 @@ function apRenderTable() {
         <button class="ap-icon-btn ap-danger" type="button" data-delete="${apEscape(p._id)}" title="Delete">Delete</button>
       </td>
     </tr>`;
-  }).join("");
+    })
+    .join("");
 }
 
 /* ------------------------------------------------------------- pagination */
@@ -117,7 +167,11 @@ function apFillForm(p) {
     const el = ap$(`#apf_${id}`);
     if (!el) return;
     if (id === "profileType") {
-      el.value = /clinic/i.test(p.profileType || "") && !/individual|clinician/i.test(p.profileType || "") ? "clinic" : "individual";
+      el.value =
+        /clinic/i.test(p.profileType || "") &&
+        !/individual|clinician/i.test(p.profileType || "")
+          ? "clinic"
+          : "individual";
       return;
     }
     let value = p[key];
@@ -144,7 +198,9 @@ function apOpenAdd() {
   ap$("#apEditSub").textContent = "Create a new profile";
   ap$("#apEditModal").classList.add("open");
 }
-function apCloseEdit() { ap$("#apEditModal").classList.remove("open"); }
+function apCloseEdit() {
+  ap$("#apEditModal").classList.remove("open");
+}
 
 async function apSave(event) {
   event.preventDefault();
@@ -155,29 +211,43 @@ async function apSave(event) {
   });
   const status = ap$("#apf_status").value;
   const saveBtn = ap$("#apSaveBtn");
-  saveBtn.disabled = true; saveBtn.textContent = "Saving...";
+  saveBtn.disabled = true;
+  saveBtn.textContent = "Saving...";
   try {
     const editing = apState.editingId;
     let id = editing;
     if (editing) {
       const res = await fetch(`${AP_API}/api/profiles/${editing}`, {
-        method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.success) { apToast(apErr(data)); return; }
+      if (!res.ok || !data.success) {
+        apToast(apErr(data));
+        return;
+      }
     } else {
       const res = await fetch(`${AP_API}/api/profiles`, {
-        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.success) { apToast(apErr(data)); return; }
-      id = data.data && data.data._id;
+      if (!res.ok || !data.success) {
+        apToast(apErr(data));
+        return;
+      }
+      id = data.data && (data.data._id || data.data.id);
     }
     // Apply status via the dedicated endpoint when it changed (or on create).
-    const origStatus = (apState.editingOrig && apState.editingOrig.status) || "pending";
+    const origStatus =
+      (apState.editingOrig && apState.editingOrig.status) || "pending";
     if (id && status && status !== origStatus) {
       await fetch(`${AP_API}/api/profiles/${id}/status`, {
-        method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ status }),
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status }),
       });
     }
     apCloseEdit();
@@ -186,11 +256,13 @@ async function apSave(event) {
   } catch (error) {
     apToast("Cannot reach the API.");
   } finally {
-    saveBtn.disabled = false; saveBtn.textContent = "Save profile";
+    saveBtn.disabled = false;
+    saveBtn.textContent = "Save profile";
   }
 }
 function apErr(data) {
-  if (data && data.errors && Array.isArray(data.errors)) return data.errors.map((e) => e.message || e.msg || e).join(", ");
+  if (data && data.errors && Array.isArray(data.errors))
+    return data.errors.map((e) => e.message || e.msg || e).join(", ");
   return (data && data.message) || "Could not save profile.";
 }
 
@@ -199,17 +271,23 @@ function apOpenDelete(id) {
   const p = apState.rows.find((r) => r._id === id);
   if (!p) return;
   apState.deletingId = id;
-  ap$("#apDeleteName").textContent = p.displayName || p.contactName || "this profile";
+  ap$("#apDeleteName").textContent =
+    p.displayName || p.contactName || "this profile";
   ap$("#apDeleteModal").classList.add("open");
 }
-function apCloseDelete() { ap$("#apDeleteModal").classList.remove("open"); }
+function apCloseDelete() {
+  ap$("#apDeleteModal").classList.remove("open");
+}
 async function apConfirmDelete() {
   const id = apState.deletingId;
   if (!id) return;
   const btn = ap$("#apDeleteConfirm");
-  btn.disabled = true; btn.textContent = "Deleting...";
+  btn.disabled = true;
+  btn.textContent = "Deleting...";
   try {
-    const res = await fetch(`${AP_API}/api/profiles/${id}`, { method: "DELETE" });
+    const res = await fetch(`${AP_API}/api/profiles/${id}`, {
+      method: "DELETE",
+    });
     const data = await res.json().catch(() => ({}));
     if (res.ok && data.success) {
       apCloseDelete();
@@ -222,7 +300,8 @@ async function apConfirmDelete() {
   } catch (error) {
     apToast("Cannot reach the API.");
   } finally {
-    btn.disabled = false; btn.textContent = "Delete profile";
+    btn.disabled = false;
+    btn.textContent = "Delete profile";
   }
 }
 
@@ -236,25 +315,55 @@ document.addEventListener("click", (event) => {
   if (filter) {
     apState.status = filter.dataset.statusFilter;
     apState.page = 1;
-    document.querySelectorAll("[data-status-filter]").forEach((b) => b.classList.toggle("on", b === filter));
+    document
+      .querySelectorAll("[data-status-filter]")
+      .forEach((b) => b.classList.toggle("on", b === filter));
     apLoad();
   }
-  if (event.target.matches(".modal-scrim")) { apCloseEdit(); apCloseDelete(); }
+  if (event.target.matches(".modal-scrim")) {
+    apCloseEdit();
+    apCloseDelete();
+  }
 });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") { apCloseEdit(); apCloseDelete(); } });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    apCloseEdit();
+    apCloseDelete();
+  }
+});
 
 let apSearchTimer;
 window.addEventListener("DOMContentLoaded", () => {
-  ap$("#apPrev").addEventListener("click", () => { if (apState.page > 1) { apState.page--; apLoad(); } });
-  ap$("#apNext").addEventListener("click", () => { if (apState.page < apState.pages) { apState.page++; apLoad(); } });
+  ap$("#apPrev").addEventListener("click", () => {
+    if (apState.page > 1) {
+      apState.page--;
+      apLoad();
+    }
+  });
+  ap$("#apNext").addEventListener("click", () => {
+    if (apState.page < apState.pages) {
+      apState.page++;
+      apLoad();
+    }
+  });
   ap$("#apSearch").addEventListener("input", (e) => {
     clearTimeout(apSearchTimer);
-    apSearchTimer = setTimeout(() => { apState.q = e.target.value.trim(); apState.page = 1; apLoad(); }, 300);
+    apSearchTimer = setTimeout(() => {
+      apState.q = e.target.value.trim();
+      apState.page = 1;
+      apLoad();
+    }, 300);
   });
   ap$("#apAddBtn").addEventListener("click", apOpenAdd);
   ap$("#apEditForm").addEventListener("submit", apSave);
   ap$("#apEditCancel").addEventListener("click", apCloseEdit);
   ap$("#apDeleteCancel").addEventListener("click", apCloseDelete);
   ap$("#apDeleteConfirm").addEventListener("click", apConfirmDelete);
+  const logout = ap$("#apLogout");
+  if (logout)
+    logout.addEventListener("click", () => {
+      localStorage.removeItem("brainfxOwnerAdminSession");
+      window.location.href = "admin.html";
+    });
   apLoad();
 });

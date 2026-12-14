@@ -32,6 +32,7 @@
     /* shadcn-style segmented tabs — single scrolling line */
     body[data-page="find"] .toolbar{display:flex;flex-wrap:nowrap;gap:4px;background:#f1f5f9;border:1px solid #e9eef4;border-radius:12px;padding:5px;margin-top:14px!important;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;scroll-snap-type:x proximity}
     body[data-page="find"] .toolbar::-webkit-scrollbar{display:none}
+    body[data-page="find"] .search-panel > *:not(.results){flex-shrink:0}
     body[data-page="find"] .toolbar .filter{flex:0 0 auto;white-space:nowrap;scroll-snap-align:start;appearance:none;border:0;background:transparent;height:34px;padding:0 14px;border-radius:9px;font-size:13px;font-weight:600;color:#64748b;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s;line-height:1}
     body[data-page="find"] .toolbar .filter:hover{color:#0f172a}
     body[data-page="find"] .toolbar .filter.on{background:#fff;color:#0f172a;font-weight:700;box-shadow:0 1px 2px rgba(15,23,42,.10),0 0 0 1px rgba(15,23,42,.04)}
@@ -97,7 +98,7 @@
         <a href="https://www.brainfx.com" target="_blank" rel="noopener">About Us</a>
       </div>
       <div class="nav-actions">
-        <a class="icon-btn" href="admin.html" aria-label="Private admin"><span class="admin-lock"></span></a>
+        <a class="icon-btn owner-btn" href="admin.html" aria-label="Owner login"><span class="admin-lock"></span><span>Owner login</span></a>
       </div>
     </div>
   </nav>

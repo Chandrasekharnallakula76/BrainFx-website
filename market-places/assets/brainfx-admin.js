@@ -71,6 +71,9 @@ function unlockAdmin(){
   selectedProfileId = adminProfiles[0]?.id || "";
   loadSettingsForm();
   renderAdmin();
+  const hashView = location.hash.slice(1);
+  const hashBtn = hashView && document.querySelector(`.side-link[data-view="${hashView}"]`);
+  if(hashBtn) openView(hashView, hashBtn);
 }
 function lockAdmin(){
   localStorage.removeItem(adminSessionKey);
@@ -95,17 +98,36 @@ function statusPill(status){
   const cls = status === "Booked" ? "blue" : status === "Closed" ? "gray" : "";
   return `<span class="pill ${cls}">${adminEscape(status)}</span>`;
 }
+function leadInitials(name){
+  return String(name || "?").split(/\s+/).filter(Boolean).slice(0,2).map(p => p[0]).join("").toUpperCase() || "?";
+}
 function leadRow(lead){
-  return `<button class="lead-row ${lead.id === selectedLeadId ? "active" : ""}" type="button" data-lead="${adminEscape(lead.id)}">
-    <div class="lead-row-top"><strong>${adminEscape(lead.patientName)}</strong>${statusPill(lead.status)}</div>
-    <p>${adminEscape(lead.need || "Care request")}, ${adminEscape(lead.profileName || "Unassigned")}</p>
-    <p>${new Date(lead.createdAt).toLocaleString()}</p>
-  </button>`;
+  const when = lead.createdAt ? new Date(lead.createdAt).toLocaleDateString(undefined, {month:"short", day:"numeric", year:"numeric"}) : "—";
+  return `<tr class="lead-tr ${lead.id === selectedLeadId && leadDrawerOpen ? "active" : ""}" data-lead="${adminEscape(lead.id)}">
+    <td><div class="lead-name-cell"><span class="lead-avatar">${adminEscape(leadInitials(lead.patientName))}</span><div><strong>${adminEscape(lead.patientName || "Unnamed")}</strong><span>${adminEscape(lead.email || "No email")}</span></div></div></td>
+    <td>${adminEscape(lead.need || "Care request")}</td>
+    <td>${adminEscape(lead.profileName || "Unassigned")}</td>
+    <td>${adminEscape(when)}</td>
+    <td>${statusPill(lead.status)}</td>
+    <td class="lead-actions-cell"><button class="lead-view-btn" type="button" data-lead="${adminEscape(lead.id)}">View</button></td>
+  </tr>`;
+}
+let leadDrawerOpen = false;
+function openLeadDrawer(){
+  leadDrawerOpen = true;
+  admin$("#leadDrawer")?.classList.add("open");
+  admin$("#leadDrawer")?.setAttribute("aria-hidden", "false");
+}
+function closeLeadDrawer(){
+  leadDrawerOpen = false;
+  admin$("#leadDrawer")?.classList.remove("open");
+  admin$("#leadDrawer")?.setAttribute("aria-hidden", "true");
+  admin$$(".lead-tr.active").forEach(row => row.classList.remove("active"));
 }
 function renderLeadList(){
   const list = filteredAdminLeads();
   const target = admin$("#leadList");
-  target.innerHTML = list.length ? list.map(leadRow).join("") : `<div class="detail-empty"><div><strong>No leads found</strong><p>Captured leads will appear here.</p></div></div>`;
+  target.innerHTML = list.length ? list.map(leadRow).join("") : `<tr><td colspan="6" class="lead-empty"><strong>No leads yet</strong><span>New booking requests from the public directory will appear here.</span></td></tr>`;
   if(list.length && !list.some(lead => lead.id === selectedLeadId)){
     selectedLeadId = list[0].id;
   }
@@ -126,7 +148,8 @@ function renderLeadDetail(){
   const statuses = ["New","Contacted","Booked","Closed"];
   const settings = readSettings();
   const calendly = lead.calendly || settings.defaultCalendly || "";
-  target.innerHTML = `<div class="detail-head">
+  target.innerHTML = `<button class="drawer-close" type="button" data-close-lead aria-label="Close lead details">&times;</button>
+  <div class="detail-head">
     <div>
       <h3>${adminEscape(lead.patientName)}</h3>
       <div class="detail-meta">${statusPill(lead.status)}<span class="pill">${adminEscape(lead.priority || "Normal")}</span><span class="pill gray">${adminEscape(lead.id)}</span></div>
@@ -135,12 +158,12 @@ function renderLeadDetail(){
   </div>
   <div class="assign-card">
     <div>
-      <h4>Assign lead</h4>
-      <p>Choose a clinician or clinic and apply it to this request.</p>
+      <h4>Assign to a provider</h4>
+      <p>Choose the clinician or clinic who should follow up.</p>
     </div>
     <select id="assignLeadProfile">${profileOptions(lead.profileId)}</select>
-    <button class="btn" type="button" data-assign-lead>Assign Lead</button>
-    <button class="btn danger-btn" type="button" data-delete-lead>Delete Lead</button>
+    <button class="btn" type="button" data-assign-lead>Assign</button>
+    <button class="btn danger-btn" type="button" data-delete-lead>Delete</button>
   </div>
   <div class="detail-grid">
     ${detailCard("Email", lead.email)}
@@ -369,6 +392,9 @@ function exportCsv(){
 function openView(view, button){
   admin$$(".side-link").forEach(btn => btn.classList.toggle("active", btn === button));
   admin$$(".view").forEach(panel => panel.classList.toggle("active", panel.id === `view${view[0].toUpperCase()}${view.slice(1)}`));
+  admin$("#adminShell").dataset.view = view;
+  const title = admin$("#viewTitle");
+  if(title) title.textContent = ({leads:"Lead inbox", command:"Pipeline", profiles:"Directory profiles", settings:"Settings"})[view] || "Owner admin";
 }
 
 admin$("#loginForm").addEventListener("submit", event => {
@@ -416,9 +442,14 @@ admin$("#settingsForm").addEventListener("submit", event => {
   saveSettings(event.target);
 });
 document.addEventListener("click", event => {
+  if(event.target.closest("[data-close-lead]")){
+    closeLeadDrawer();
+    return;
+  }
   const row = event.target.closest("[data-lead]");
   if(row){
     selectedLeadId = row.dataset.lead;
+    openLeadDrawer();
     renderAdmin();
   }
   const status = event.target.closest("[data-status]");
@@ -428,7 +459,11 @@ document.addEventListener("click", event => {
   const assign = event.target.closest("[data-assign-lead]");
   if(assign) assignSelectedLead();
   const deleteLead = event.target.closest("[data-delete-lead]");
-  if(deleteLead) deleteSelectedLead();
+  if(deleteLead){
+    const deletingId = selectedLeadId;
+    deleteSelectedLead();
+    if(!adminLeads.some(lead => lead.id === deletingId)) closeLeadDrawer();
+  }
   const saveNotes = event.target.closest("[data-save-notes]");
   if(saveNotes) saveLeadNotes();
   const profile = event.target.closest("[data-profile], [data-edit-profile]");
@@ -449,3 +484,6 @@ document.addEventListener("click", event => {
 if(localStorage.getItem(adminSessionKey) === "open"){
   unlockAdmin();
 }
+document.addEventListener("keydown", event => {
+  if(event.key === "Escape" && leadDrawerOpen) closeLeadDrawer();
+});

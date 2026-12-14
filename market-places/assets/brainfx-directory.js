@@ -1,7 +1,7 @@
 // BrainFX marketplace — public directory.
 // Live data is served by the backend API (GET /api/profiles). Override the base
 // URL by setting window.BRAINFX_API before this script loads.
-const BRAINFX_API_BASE = (typeof window !== "undefined" && window.BRAINFX_API) || "http://localhost:5000";
+const BRAINFX_API_BASE = (typeof window !== "undefined" && window.BRAINFX_API) || "https://brainfx-website-backend-610993990979.us-east4.run.app";
 
 // Dummy data removed — the directory now shows API data only.
 const brainfxBaseProfiles = [];
@@ -124,14 +124,26 @@ function badgeText(p){
   return p.type === "clinic" ? "BrainFX Verified Clinic" : "BrainFX Verified Clinician";
 }
 function cardMarkup(p){
-  return `<article class="profile-card" data-id="${p.id}">
-    <div class="hover-cta"><button class="btn ghost" type="button" data-action="profile" data-id="${p.id}">View Profile</button></div>
-    <div class="card-top"><div class="avatar">${escapeHtml(p.initials)}</div><div><div class="name">${escapeHtml(p.name)}</div><div class="role">${escapeHtml(p.role)}</div><div class="badge">${badgeText(p)}</div></div></div>
-    <div class="trust-row"><span>Accepting requests</span><span>Calendly available</span></div>
-    <div class="stats"><div class="stat"><strong>${escapeHtml(p.rating)}</strong><span>rating</span></div><div class="stat"><strong>${escapeHtml(p.experience)}</strong><span>experience</span></div><div class="stat"><strong>${escapeHtml(p.availability)}</strong><span>availability</span></div></div>
-    <div class="chips">${p.specialties.slice(0,4).map(s => `<span class="chip">${escapeHtml(s)}</span>`).join("")}</div>
-    <p class="bio">${escapeHtml(p.bio)}</p>
-    <div class="card-actions"><button class="btn ghost" type="button" data-action="profile" data-id="${p.id}">View Profile</button><button class="btn green" type="button" data-action="book" data-id="${p.id}">Book</button></div>
+  const place = [p.city, p.region].filter(Boolean).join(", ");
+  const avail = p.availability || "";
+  const open = /available|week|today/i.test(avail);
+  const tags = p.specialties.slice(0,3);
+  const more = p.specialties.length - tags.length;
+  return `<article class="profile-card pc" data-id="${p.id}">
+    <div class="pc-head">
+      <div class="pc-avatar">${escapeHtml(p.initials)}</div>
+      <div class="pc-id">
+        <div class="pc-name">${escapeHtml(p.name)}<span class="pc-tick" title="${badgeText(p)}" aria-label="${badgeText(p)}"></span></div>
+        <div class="pc-role">${escapeHtml(p.role || (p.type === "clinic" ? "Clinic" : "Clinician"))}</div>
+      </div>
+    </div>
+    <div class="pc-meta">
+      ${place ? `<span class="pc-loc">${escapeHtml(place)}</span>` : ""}
+      ${avail ? `<span class="pc-avail${open ? " on" : ""}">${escapeHtml(avail)}</span>` : ""}
+    </div>
+    ${tags.length ? `<div class="pc-tags">${tags.map(s => `<span>${escapeHtml(s)}</span>`).join("")}${more > 0 ? `<span class="pc-more">+${more}</span>` : ""}</div>` : ""}
+    ${p.bio ? `<p class="pc-bio">${escapeHtml(p.bio)}</p>` : ""}
+    <div class="pc-actions"><button class="btn ghost" type="button" data-action="profile" data-id="${p.id}">View profile</button><button class="btn green" type="button" data-action="book" data-id="${p.id}">Book</button></div>
   </article>`;
 }
 function resultMarkup(p){
@@ -146,7 +158,7 @@ function renderDirectory(){
   const grid = $("#directoryGrid");
   if(!grid) return;
   const list = filteredProfiles();
-  grid.innerHTML = list.length ? list.map(cardMarkup).join("") : `<div class="profile-card"><div class="name">No matching profiles</div><p class="bio">Try another specialty, city, clinician, or clinic name.</p></div>`;
+  grid.innerHTML = list.length ? list.map(cardMarkup).join("") : `<div class="profile-card"><div class="name">No matching profiles</div><p class="bio">Try a different specialty, city, or name, or select All.</p></div>`;
   const count = $("#profileCount");
   if(count) count.textContent = String(list.length);
 }
@@ -207,7 +219,7 @@ function renderLeafletMaps(list){
 function renderMap(){
   const list = filteredProfiles();
   const results = $("#mapResults");
-  if(results) results.innerHTML = list.length ? list.map(resultMarkup).join("") : `<div class="result-card"><div class="name">No matching profiles</div><p class="bio">Clear search or choose All to see everyone.</p></div>`;
+  if(results) results.innerHTML = list.length ? list.map(resultMarkup).join("") : `<div class="result-card"><div class="name">No matching profiles</div><p class="bio">Clear the search or select All to see every profile.</p></div>`;
   const count = $("#mapCount");
   if(count) count.textContent = String(list.length);
   const total = $("#totalProfiles");
@@ -229,14 +241,14 @@ function profileModalMarkup(p){
   <div class="modal-body">
     <div>
       <div class="block"><h4>${p.type === "clinic" ? "Clinic profile" : "Clinician profile"}</h4><p>${escapeHtml(p.bio)}</p><p style="margin-top:10px">${escapeHtml(p.approach)}</p></div>
-      <div class="block" style="margin-top:14px"><h4>${p.type === "clinic" ? "Verification and background" : "Studies and credentials"}</h4><ul>${p.education.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul></div>
+      <div class="block" style="margin-top:14px"><h4>${p.type === "clinic" ? "Verification and background" : "Education and credentials"}</h4><ul>${p.education.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul></div>
       <div class="block" style="margin-top:14px"><h4>Experience</h4><ul>${p.experienceList.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul></div>
       ${p.team && p.team.length ? `<div class="block" style="margin-top:14px"><h4>Clinic team</h4><ul>${p.team.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul></div>` : ""}
     </div>
     <div>
       <div class="block"><h4>Specialties</h4><div class="chips">${p.specialties.map(x => `<span class="chip">${escapeHtml(x)}</span>`).join("")}</div></div>
       <div class="block" style="margin-top:14px"><h4>Services</h4><ul>${p.services.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul></div>
-      <div class="block calendly-box" style="margin-top:14px"><h4>Availability</h4><p>Request details first so BrainFX can follow up before booking.</p><div class="slot"><span>Next available</span><strong>${escapeHtml(p.availability)}</strong></div><div class="slot"><span>Session</span><strong>60 min</strong></div><button class="btn green" type="button" data-action="book" data-id="${p.id}" style="margin-top:14px;width:100%">Open Calendly</button></div>
+      <div class="block calendly-box" style="margin-top:14px"><h4>Availability</h4><p>Send a short request and the provider will follow up to confirm a time.</p><div class="slot"><span>Next available</span><strong>${escapeHtml(p.availability)}</strong></div><div class="slot"><span>Session</span><strong>60 min</strong></div><button class="btn green" type="button" data-action="book" data-id="${p.id}" style="margin-top:14px;width:100%">Request a booking</button></div>
     </div>
   </div>
   <div class="modal-actions"><button class="btn ghost" type="button" data-action="close">Close</button><button class="btn green" type="button" data-action="book" data-id="${p.id}">Book ${p.type === "clinic" ? "Clinic" : "Clinician"}</button></div>`;
@@ -287,24 +299,24 @@ function leadModalMarkup(p){
   return `<form id="leadForm">
     <div class="modal-head">
       <div class="avatar">${escapeHtml(p.initials)}</div>
-      <div><div class="badge">${badgeText(p)}</div><h3>Request booking</h3><p>${escapeHtml(p.name)}, ${escapeHtml(p.availability)}</p></div>
+      <div><div class="badge">${badgeText(p)}</div><h3>Request a booking</h3><p>${escapeHtml(p.name)}, ${escapeHtml(p.availability)}</p></div>
       <button class="close" type="button" data-action="lead-close" aria-label="Close booking form">&times;</button>
     </div>
     <div class="lead-body">
       <div class="lead-profile"><div class="avatar" style="width:48px;height:48px;border-radius:14px;font-size:14px">${escapeHtml(p.initials)}</div><div><strong>${escapeHtml(p.name)}</strong><span>${escapeHtml(p.role)}, ${escapeHtml(p.city)}, ${escapeHtml(p.region)}</span></div></div>
-      <p class="lead-note">Send your details so BrainFX can follow up. Calendly will open after the lead is captured.</p>
-      <div class="lead-error" id="leadError">Please enter your name and a valid email.</div>
+      <p class="lead-note">Share your details and the provider will follow up. Their booking calendar opens after you send this request.</p>
+      <div class="lead-error" id="leadError">Please enter your name and a valid email address.</div>
       <div class="lead-grid">
-        <div class="field"><label for="leadName">Name</label><input id="leadName" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="leadName">Full name</label><input id="leadName" name="name" autocomplete="name" required></div>
         <div class="field"><label for="leadEmail">Email</label><input id="leadEmail" name="email" type="email" autocomplete="email" required></div>
       </div>
       <div class="lead-grid">
-        <div class="field"><label for="leadPhone">Phone</label><input id="leadPhone" name="phone" autocomplete="tel"></div>
+        <div class="field"><label for="leadPhone">Phone (optional)</label><input id="leadPhone" name="phone" autocomplete="tel"></div>
         <div class="field"><label for="leadNeed">Primary need</label><select id="leadNeed" name="need"><option>Assessment</option><option>Concussion</option><option>Stroke</option><option>ABI</option><option>Dementia</option><option>Clinic referral</option></select></div>
       </div>
-      <div class="field"><label for="leadMessage">Notes</label><textarea id="leadMessage" name="message" placeholder="Share timing, city, referral details, or care needs."></textarea></div>
+      <div class="field"><label for="leadMessage">Message (optional)</label><textarea id="leadMessage" name="message" placeholder="Tell us about your needs, preferred timing, or referral details."></textarea></div>
     </div>
-    <div class="modal-actions"><button class="btn ghost" type="button" data-action="lead-close">Cancel</button><button class="btn green" type="submit">Save lead and open Calendly</button></div>
+    <div class="modal-actions"><button class="btn ghost" type="button" data-action="lead-close">Cancel</button><button class="btn green" type="submit">Send request</button></div>
   </form>`;
 }
 function openLeadCapture(id){

@@ -32,8 +32,8 @@
       .join-hero {
         position: relative;
         overflow: hidden;
-        margin: 16px;
-        border-radius: 28px;
+        margin: 0;
+        border-radius: 0;
         background: linear-gradient(
           135deg,
           var(--navy) 0%,
@@ -41,11 +41,90 @@
           #2f8f6a 150%
         );
         color: #fff;
-        padding: 70px 40px 60px;
-        box-shadow: 0 18px 50px rgba(10, 26, 58, 0.22);
+        padding: 64px 24px;
+        box-shadow: none;
+      }
+      .join-hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr);
+        gap: 48px;
+        align-items: center;
+      }
+      .join-hero h1 {
+        text-wrap: balance;
+      }
+      .join-checklist {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 20px;
+        padding: 24px;
+        backdrop-filter: blur(10px);
+      }
+      .jc-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding-bottom: 14px;
+        margin-bottom: 14px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      }
+      .jc-head strong {
+        font-size: 17px;
+        font-weight: 800;
+      }
+      .jc-head span {
+        font-size: 12px;
+        font-weight: 700;
+        color: #bfe39a;
+        background: rgba(157, 223, 106, 0.12);
+        border: 1px solid rgba(157, 223, 106, 0.28);
+        border-radius: 999px;
+        padding: 4px 10px;
+        white-space: nowrap;
+      }
+      .join-checklist ul {
+        list-style: none;
+        display: grid;
+        gap: 11px;
+        margin-bottom: 20px;
+      }
+      .join-checklist li {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        font-size: 14.5px;
+        line-height: 1.45;
+        color: rgba(226, 240, 255, 0.9);
+      }
+      .join-checklist li::before {
+        content: "";
+        flex: none;
+        width: 18px;
+        height: 18px;
+        margin-top: 1px;
+        border-radius: 50%;
+        background: #34c76b
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
+          center/11px no-repeat;
+      }
+      .join-checklist em {
+        font-style: normal;
+        color: rgba(226, 240, 255, 0.6);
+      }
+      .join-checklist .btn {
+        width: 100%;
+      }
+      @media (max-width: 900px) {
+        .join-hero-grid {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
       }
       @media (max-width: 640px) {
-        .join-hero { margin: 10px; border-radius: 20px; padding: 48px 22px 40px; }
+        .join-hero {
+          padding: 44px 20px;
+        }
       }
       .join-hero .wrap {
         position: relative;
@@ -319,26 +398,45 @@
           >
         </div>
         <div class="nav-actions">
-          <a class="icon-btn" href="admin.html" aria-label="Private admin"
-            ><span class="admin-lock"></span
-          ></a>
+          <a
+            class="icon-btn owner-btn"
+            href="admin.html"
+            aria-label="Owner login"
+            ><span class="admin-lock"></span><span>Owner login</span></a
+          >
         </div>
       </div>
     </nav>
 
     <header class="join-hero">
-      <div class="wrap">
-        <span class="join-eyebrow">Join the network</span>
-        <h1>Add your profile to the BrainFX marketplace.</h1>
-        <p>
-          Tell us about your practice. Once our team approves it, patients can
-          find you and book directly.
-        </p>
-        <div class="join-steps">
-          <span class="join-step"><b>1</b> Fill in the form</span>
-          <span class="join-step"><b>2</b> We review it</span>
-          <span class="join-step"><b>3</b> You go live</span>
+      <div class="wrap join-hero-grid">
+        <div>
+          <span class="eyebrow">Join the network</span>
+          <h1>Add your profile to the BrainFX marketplace.</h1>
+          <p>
+            Tell us about your practice. Once our team approves it, patients can
+            find you and book directly.
+          </p>
+          <div class="join-steps">
+            <span class="join-step"><b>1</b> Fill in the form</span>
+            <span class="join-step"><b>2</b> We review it</span>
+            <span class="join-step"><b>3</b> You go live</span>
+          </div>
         </div>
+        <aside class="join-checklist" aria-label="What you will need">
+          <div class="jc-head">
+            <strong>What you'll need</strong>
+            <span>About 5 minutes</span>
+          </div>
+          <ul>
+            <li>Your contact name, email, and phone</li>
+            <li>Practice city and province</li>
+            <li>Specialties, services, and languages</li>
+            <li>A short description for patients</li>
+            <li>Your Calendly link <em>(optional)</em></li>
+          </ul>
+          <a class="btn green" href="#profileForm">Start your profile</a>
+        </aside>
       </div>
     </header>
 
@@ -390,6 +488,7 @@
           </aside>
 
           <form
+            id="profileForm"
             class="profile-form"
             name="brainfx-profile-request"
             method="POST"
@@ -633,24 +732,33 @@
 
     <script src="assets/brainfx-config.js"></script>
     <script>
-      window.BRAINFX_API = window.BRAINFX_API || "http://localhost:5000";
+      window.BRAINFX_API =
+        window.BRAINFX_API ||
+        "https://brainfx-website-backend-610993990979.us-east4.run.app";
       (function () {
         var form = document.querySelector(".profile-form");
         if (!form) return;
         function list(value) {
           return String(value || "")
             .split(",")
-            .map(function (s) { return s.trim(); })
+            .map(function (s) {
+              return s.trim();
+            })
             .filter(Boolean);
         }
         form.addEventListener("submit", async function (event) {
           event.preventDefault();
           var button = form.querySelector('button[type="submit"]');
           var f = {};
-          new FormData(form).forEach(function (value, key) { f[key] = value; });
+          new FormData(form).forEach(function (value, key) {
+            f[key] = value;
+          });
           // Map the form fields to the backend API (BrainFX Website Backend).
           var payload = {
-            profileType: /clinic/i.test(f.profileType) && !/clinician/i.test(f.profileType) ? "clinic" : "individual",
+            profileType:
+              /clinic/i.test(f.profileType) && !/clinician/i.test(f.profileType)
+                ? "clinic"
+                : "individual",
             availability: f.availability,
             contactName: f.contactName,
             email: f.email,
@@ -667,29 +775,53 @@
             experience: f.experience,
             services: f.services,
           };
-          if (button) { button.disabled = true; button.textContent = "Submitting..."; }
+          if (button) {
+            button.disabled = true;
+            button.textContent = "Submitting...";
+          }
           try {
             var res = await fetch(window.BRAINFX_API + "/api/profiles", {
               method: "POST",
-              headers: { "Content-Type": "application/json", Accept: "application/json" },
+              headers: {
+                "Content-Type": "application/json",
+                Accept: "application/json",
+              },
               body: JSON.stringify(payload),
             });
-            var data = await res.json().catch(function () { return {}; });
+            var data = await res.json().catch(function () {
+              return {};
+            });
             if (res.ok && data.success) {
               window.location.href = "profile-request-success.html";
               return;
             }
             var msg = data.message || "Could not submit. Please try again.";
             if (data.errors) {
-              msg += "\n" + (Array.isArray(data.errors)
-                ? data.errors.map(function (e) { return e.msg || e.message || e; }).join("\n")
-                : JSON.stringify(data.errors));
+              msg +=
+                "\n" +
+                (Array.isArray(data.errors)
+                  ? data.errors
+                      .map(function (e) {
+                        return e.msg || e.message || e;
+                      })
+                      .join("\n")
+                  : JSON.stringify(data.errors));
             }
             alert(msg);
-            if (button) { button.disabled = false; button.textContent = "Submit profile request"; }
+            if (button) {
+              button.disabled = false;
+              button.textContent = "Submit profile request";
+            }
           } catch (error) {
-            alert("Cannot reach the API at " + window.BRAINFX_API + ". Please start the backend and try again.");
-            if (button) { button.disabled = false; button.textContent = "Submit profile request"; }
+            alert(
+              "Cannot reach the API at " +
+                window.BRAINFX_API +
+                ". Please start the backend and try again.",
+            );
+            if (button) {
+              button.disabled = false;
+              button.textContent = "Submit profile request";
+            }
           }
         });
       })();

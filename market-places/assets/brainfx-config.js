@@ -7,4 +7,5 @@
  *   window.BRAINFX_API = "https://brainfx-api.onrender.com";
  *   window.BRAINFX_API = "https://api.yourdomain.com";
  */
-window.BRAINFX_API = "http://localhost:5000";
+window.BRAINFX_API =
+  "https://brainfx-website-backend-610993990979.us-east4.run.app";

@@ -11,42 +11,43 @@
   <link rel="stylesheet" href="assets/brainfx-admin.css">
 </head>
 <body>
-  <a class="admin-home" href="index.html" aria-label="Back to marketplace"><span class="home-icon"></span></a>
+  <a class="admin-home" href="index.html" aria-label="Back to marketplace"><span class="home-icon"></span><span>Back to marketplace</span></a>
   <section class="login-gate" id="loginGate">
     <div class="login-card">
       <div class="brand"><img src="assets/brainfx-mark-cropped.png" alt="BrainFX"><span>Brain<span>FX</span></span></div>
-      <h1>Owner admin</h1>
-      <p>Private lead management for profile requests, Calendly intent, and directory bookings.</p>
+      <h1>Owner sign in</h1>
+      <p>Manage booking requests, profile submissions, and directory settings.</p>
       <form id="loginForm">
-        <label for="ownerPasscode">Owner passcode</label>
-        <input id="ownerPasscode" type="password" autocomplete="current-password" placeholder="Enter passcode">
-        <div class="login-error" id="loginError">Passcode not accepted.</div>
-        <button class="btn green" type="submit">Open admin</button>
+        <label for="ownerPasscode">Passcode</label>
+        <input id="ownerPasscode" type="password" autocomplete="current-password" placeholder="Enter your owner passcode">
+        <div class="login-error" id="loginError">That passcode is not correct. Please try again.</div>
+        <button class="btn green" type="submit">Sign in</button>
       </form>
-      <small>Use your owner passcode to manage marketplace activity.</small>
+      <small>Private area for BrainFX owners only.</small>
     </div>
   </section>
 
-  <main class="admin-shell locked" id="adminShell">
+  <main class="admin-shell locked" id="adminShell" data-view="leads">
     <aside class="side">
       <a class="brand" href="index.html"><img src="assets/brainfx-mark-cropped.png" alt="BrainFX"><span>Brain<span>FX</span></span></a>
       <nav>
-        <button class="side-link active" data-view="leads">Leads</button>
-        <button class="side-link" data-view="command">Command Centre</button>
+        <button class="side-link active" data-view="leads">Lead inbox</button>
+        <button class="side-link" data-view="command">Pipeline</button>
         <a class="side-link" href="admin-profiles.html">Profiles</a>
         <button class="side-link" data-view="settings">Settings</button>
+        <a class="side-link" href="index.html">Public site</a>
       </nav>
-      <button class="side-logout" id="logoutBtn" type="button">Lock admin</button>
+      <button class="side-logout" id="logoutBtn" type="button">Sign out</button>
     </aside>
 
     <section class="workspace">
       <header class="topbar">
         <div>
-          <p class="label">Private portal</p>
-          <h1>Command Centre</h1>
+          <p class="label">Owner admin</p>
+          <h1 id="viewTitle">Lead inbox</h1>
         </div>
         <div class="top-actions">
-          <a class="btn ghost" href="find-care.html">View public site</a>
+          <a class="btn ghost" href="index.html">View public site</a>
           <button class="btn" id="exportBtn" type="button">Export CSV</button>
         </div>
       </header>
@@ -62,10 +63,10 @@
         <div class="panel-head">
           <div>
             <h2>Lead inbox</h2>
-            <p>Captured from public booking actions before Calendly opens.</p>
+            <p>Booking requests sent from the public directory.</p>
           </div>
           <div class="filters">
-            <input id="leadSearch" type="search" placeholder="Search name, email, profile, need...">
+            <input id="leadSearch" type="search" placeholder="Search name, email, provider, or need...">
             <select id="statusFilter">
               <option>All</option>
               <option>New</option>
@@ -75,17 +76,21 @@
             </select>
           </div>
         </div>
-        <div class="lead-layout">
-          <div class="lead-list" id="leadList"></div>
-          <article class="lead-detail" id="leadDetail"></article>
+        <div class="lead-table-wrap">
+          <table class="lead-table">
+            <thead>
+              <tr><th>Name</th><th>Need</th><th>Requested provider</th><th>Received</th><th>Status</th><th style="text-align:right">Actions</th></tr>
+            </thead>
+            <tbody id="leadList"></tbody>
+          </table>
         </div>
       </section>
 
       <section class="panel view" id="viewCommand">
         <div class="panel-head">
           <div>
-            <h2>Command Centre</h2>
-            <p>Move leads through contact, booking, and close stages.</p>
+            <h2>Pipeline</h2>
+            <p>Track each request from first contact to booking.</p>
           </div>
         </div>
         <div class="command-board" id="commandBoard"></div>
@@ -118,55 +123,114 @@
             <p>Control lead routing, notifications, and directory defaults.</p>
           </div>
         </div>
-        <form class="settings-grid" id="settingsForm">
-          <div class="setting-card">
-            <h3>Lead routing</h3>
-            <label for="routingEmail">Owner email</label>
-            <input id="routingEmail" name="routingEmail" type="email" placeholder="owner@brainfx.com">
-            <label for="routingMode">Routing mode</label>
-            <select id="routingMode" name="routingMode">
-              <option>Manual assignment</option>
-              <option>Assign by city</option>
-              <option>Assign by specialty</option>
-            </select>
-          </div>
-          <div class="setting-card">
-            <h3>Calendly links</h3>
-            <label for="defaultCalendly">Fallback Calendly link</label>
-            <input id="defaultCalendly" name="defaultCalendly" type="url" placeholder="https://calendly.com/brainfx/intake">
-            <label for="bookingWindow">Default booking window</label>
-            <select id="bookingWindow" name="bookingWindow">
-              <option>Available this week</option>
-              <option>This month</option>
-              <option>2 week wait</option>
-            </select>
-          </div>
-          <div class="setting-card">
-            <h3>Email notifications</h3>
-            <label for="notifyEmail">Notification email</label>
-            <input id="notifyEmail" name="notifyEmail" type="email" placeholder="team@brainfx.com">
-            <label class="check-row"><input id="notifyLeads" name="notifyLeads" type="checkbox"> Notify on new lead</label>
-            <label class="check-row"><input id="notifyProfiles" name="notifyProfiles" type="checkbox"> Notify on profile request</label>
-          </div>
-          <div class="setting-card">
-            <h3>Directory controls</h3>
-            <label class="check-row"><input id="showOnlyPublished" name="showOnlyPublished" type="checkbox"> Show only published profiles publicly</label>
-            <button class="btn ghost" id="resetProfilesBtn" type="button">Reset directory profiles</button>
-          </div>
-          <div class="setting-card danger">
-            <h3>Lead cleanup</h3>
-            <p>Remove saved leads from this owner inbox.</p>
-            <button class="btn ghost" id="clearBtn" type="button">Clear leads</button>
-          </div>
-          <div class="setting-card action-card">
-            <h3>Save settings</h3>
-            <p>Apply these controls to this admin portal.</p>
+        <form class="st-form" id="settingsForm">
+          <section class="st-section">
+            <div class="st-meta">
+              <h3>Lead routing</h3>
+              <p>Where new booking requests go and how they are assigned.</p>
+            </div>
+            <div class="st-card">
+              <div class="st-field">
+                <label for="routingEmail">Owner email</label>
+                <input id="routingEmail" name="routingEmail" type="email" placeholder="owner@brainfx.com">
+                <span class="st-hint">Receives every new lead.</span>
+              </div>
+              <div class="st-field">
+                <label for="routingMode">Routing mode</label>
+                <select id="routingMode" name="routingMode">
+                  <option>Manual assignment</option>
+                  <option>Assign by city</option>
+                  <option>Assign by specialty</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <section class="st-section">
+            <div class="st-meta">
+              <h3>Booking</h3>
+              <p>Defaults used when a profile has no Calendly link of its own.</p>
+            </div>
+            <div class="st-card">
+              <div class="st-field">
+                <label for="defaultCalendly">Fallback Calendly link</label>
+                <input id="defaultCalendly" name="defaultCalendly" type="url" placeholder="https://calendly.com/brainfx/intake">
+              </div>
+              <div class="st-field">
+                <label for="bookingWindow">Default booking window</label>
+                <select id="bookingWindow" name="bookingWindow">
+                  <option>Available this week</option>
+                  <option>This month</option>
+                  <option>2 week wait</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <section class="st-section">
+            <div class="st-meta">
+              <h3>Notifications</h3>
+              <p>Choose which events send an email to your team.</p>
+            </div>
+            <div class="st-card">
+              <div class="st-field">
+                <label for="notifyEmail">Notification email</label>
+                <input id="notifyEmail" name="notifyEmail" type="email" placeholder="team@brainfx.com">
+              </div>
+              <label class="st-toggle" for="notifyLeads">
+                <span><b>New lead</b><small>Email when a patient sends a booking request.</small></span>
+                <input id="notifyLeads" name="notifyLeads" type="checkbox"><i></i>
+              </label>
+              <label class="st-toggle" for="notifyProfiles">
+                <span><b>New profile request</b><small>Email when a clinician or clinic joins the network.</small></span>
+                <input id="notifyProfiles" name="notifyProfiles" type="checkbox"><i></i>
+              </label>
+            </div>
+          </section>
+
+          <section class="st-section">
+            <div class="st-meta">
+              <h3>Directory</h3>
+              <p>Control what patients see in the public directory.</p>
+            </div>
+            <div class="st-card">
+              <label class="st-toggle" for="showOnlyPublished">
+                <span><b>Show only published profiles</b><small>Hide profiles that are not yet approved.</small></span>
+                <input id="showOnlyPublished" name="showOnlyPublished" type="checkbox"><i></i>
+              </label>
+            </div>
+          </section>
+
+          <section class="st-section">
+            <div class="st-meta">
+              <h3>Danger zone</h3>
+              <p>These actions cannot be undone.</p>
+            </div>
+            <div class="st-card st-danger">
+              <div class="st-row">
+                <span><b>Clear leads</b><small>Remove every saved lead from this inbox.</small></span>
+                <button class="btn st-btn-danger" id="clearBtn" type="button">Clear leads</button>
+              </div>
+              <div class="st-row">
+                <span><b>Reset directory profiles</b><small>Restore the original directory profiles.</small></span>
+                <button class="btn st-btn-danger" id="resetProfilesBtn" type="button">Reset</button>
+              </div>
+            </div>
+          </section>
+
+          <div class="st-savebar">
+            <span>Settings are saved in this browser.</span>
             <button class="btn green" type="submit">Save changes</button>
           </div>
         </form>
       </section>
     </section>
   </main>
+
+  <div class="lead-drawer" id="leadDrawer" aria-hidden="true">
+    <div class="lead-drawer-scrim" data-close-lead></div>
+    <article class="lead-detail" id="leadDetail"></article>
+  </div>
 
   <div class="toast" id="adminToast"></div>
   <script src="assets/brainfx-config.js"></script>

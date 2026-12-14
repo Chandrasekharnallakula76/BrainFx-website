@@ -21,7 +21,7 @@
         <a href="https://www.brainfx.com" target="_blank" rel="noopener">About Us</a>
       </div>
       <div class="nav-actions">
-        <a class="icon-btn" href="admin.html" aria-label="Private admin"><span class="admin-lock"></span></a>
+        <a class="icon-btn owner-btn" href="admin.html" aria-label="Owner login"><span class="admin-lock"></span><span>Owner login</span></a>
       </div>
     </div>
   </nav>
@@ -29,18 +29,21 @@
   <header class="page-hero">
     <div class="hero-inner">
       <div>
-        <h1>Find BrainFX verified clinics and care teams.</h1>
-        <p class="lead">Clinic profiles include services, team, verification background, experience, availability, and Calendly booking links.</p>
-        <div class="card-actions" style="max-width:360px"><a class="btn green" href="#directory">View clinics</a><a class="btn ghost" href="find-care.html">Find Care</a></div>
+        <span class="eyebrow">Verified clinics</span>
+        <h1>Find a BrainFX verified clinic.</h1>
+        <p class="lead">Compare clinic teams, services, and availability, then request a booking with the clinic that fits your needs.</p>
+        <div class="card-actions" style="max-width:380px"><a class="btn green" href="#directory">Browse clinics</a><a class="btn ghost" href="find-care.html">Search on the map</a></div>
       </div>
-      <div class="hero-panel">
-        <div class="hero-stat-grid">
-          <div class="hero-stat"><strong id="profileCount">0</strong><span>verified clinics</span></div>
-          <div class="hero-stat"><strong>12+</strong><span>team members</span></div>
-          <div class="hero-stat"><strong>4.8</strong><span>average rating</span></div>
-          <div class="hero-stat"><strong>3</strong><span>intake pathways</span></div>
-        </div>
-      </div>
+      <aside class="hero-checklist">
+        <div class="hc-head"><strong>Why patients choose BrainFX</strong><span class="hc-pill"><b id="profileCount">0</b> verified clinics</span></div>
+        <ul>
+          <li>Every profile is reviewed by the BrainFX team</li>
+          <li>Compare experience, services, and languages</li>
+          <li>See availability before you reach out</li>
+          <li>Request a booking online in minutes</li>
+        </ul>
+        <a class="btn green" href="#directory">Browse clinics</a>
+      </aside>
     </div>
   </header>
 
@@ -49,20 +52,21 @@
       <div class="section-head">
         <div>
           <h2>Clinics</h2>
-          <p>Each clinic has a complete profile for patients to understand the team, services, availability, and BrainFX verification.</p>
+          <p>Every clinic below has been reviewed and approved by the BrainFX team.</p>
         </div>
-        <a class="btn green" href="create-profile.html">Join Network</a>
+      </div>
+      <div class="pp-controls">
         <div class="toolbar">
           <button class="filter on" data-filter="All">All</button>
           <button class="filter" data-filter="ABI">ABI</button>
           <button class="filter" data-filter="Concussion">Concussion</button>
           <button class="filter" data-filter="Dementia">Dementia</button>
-          <button class="filter" data-filter="Return to Work">Return to Work</button>
+          <button class="filter" data-filter="Return to Work">Return to work</button>
         </div>
-      </div>
-      <div class="search-row" style="max-width:560px;margin-bottom:18px">
-        <input data-search type="text" placeholder="Search clinic, city, specialty, service...">
-        <button class="btn ghost" id="resetSearch" type="button">Reset</button>
+        <div class="search-row">
+          <input data-search type="text" placeholder="Search clinic, city, specialty, or service...">
+          <button class="btn ghost" id="resetSearch" type="button">Reset</button>
+        </div>
       </div>
       <div class="directory-grid" id="directoryGrid"></div>
     </div>
