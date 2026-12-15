@@ -99,6 +99,713 @@
         color: #ffffff !important;
       }
     </style>
+    <style>
+      /* Request a Demo form */
+      .demo-form-card {
+        --demo-blue: #1182cf;
+        --demo-blue-dark: #0b5f95;
+        --demo-ink: #10233a;
+        --demo-muted: #5b6b7f;
+        --demo-border: #d6e1ec;
+        --demo-error: #d64545;
+        position: relative;
+        background: #ffffff;
+        border: 1px solid #e3ebf3;
+        border-radius: 20px;
+        box-shadow:
+          0 24px 60px rgba(11, 95, 149, 0.12),
+          0 2px 6px rgba(16, 35, 58, 0.05);
+        padding: 2.5rem 2.5rem 2rem;
+        overflow: hidden;
+        align-self: start;
+      }
+
+      .demo-form-head {
+        margin-bottom: 1.75rem;
+      }
+
+      .demo-form-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.35rem 0.8rem;
+        border-radius: 8px;
+        background: rgba(17, 130, 207, 0.1);
+        color: var(--demo-blue-dark);
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+
+      .demo-form-title {
+        margin: 0.9rem 0 0.4rem;
+        color: var(--demo-ink);
+        font-size: 2rem;
+        line-height: 1.15;
+        font-weight: 700;
+      }
+
+      .demo-form-sub {
+        margin: 0;
+        color: var(--demo-muted);
+        font-size: 0.92rem;
+        line-height: 1.5;
+      }
+
+      .demo-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.1rem;
+      }
+
+      .demo-form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.1rem;
+      }
+
+      .demo-field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        min-width: 0;
+      }
+
+      .demo-field label {
+        color: var(--demo-ink);
+        font-size: 0.88rem;
+        font-weight: 600;
+      }
+
+      .demo-field label span {
+        color: var(--demo-blue);
+      }
+
+      .demo-input {
+        position: relative;
+      }
+
+      .demo-input i {
+        position: absolute;
+        left: 0.95rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #8aa0b6;
+        font-size: 0.9rem;
+        pointer-events: none;
+        transition: color 0.2s ease;
+      }
+
+      .demo-field input,
+      .demo-field textarea {
+        width: 100%;
+        box-sizing: border-box;
+        margin: 0;
+        border: 1.5px solid var(--demo-border);
+        border-radius: 12px;
+        background: #f8fbfe;
+        color: var(--demo-ink);
+        font: inherit;
+        font-size: 0.97rem;
+        transition:
+          border-color 0.2s ease,
+          box-shadow 0.2s ease,
+          background-color 0.2s ease;
+      }
+
+      .demo-field input {
+        height: 50px;
+        padding: 0 1rem 0 2.6rem;
+      }
+
+      .demo-field textarea {
+        min-height: 120px;
+        padding: 0.85rem 1rem;
+        line-height: 1.5;
+        resize: vertical;
+      }
+
+      .demo-field input::placeholder,
+      .demo-field textarea::placeholder {
+        color: #9aabbc;
+      }
+
+      .demo-field input:hover,
+      .demo-field textarea:hover {
+        border-color: #b9cde0;
+      }
+
+      .demo-field input:focus,
+      .demo-field textarea:focus {
+        outline: none;
+        border-color: var(--demo-blue);
+        background: #ffffff;
+        box-shadow: 0 0 0 4px rgba(17, 130, 207, 0.14);
+      }
+
+      .demo-input:focus-within i {
+        color: var(--demo-blue);
+      }
+
+      .demo-error {
+        display: none;
+        margin: 0;
+        color: var(--demo-error);
+        font-size: 0.8rem;
+      }
+
+      .demo-field.is-invalid input,
+      .demo-field.is-invalid textarea {
+        border-color: var(--demo-error);
+        background: #fffafa;
+      }
+
+      .demo-field.is-invalid input:focus,
+      .demo-field.is-invalid textarea:focus {
+        box-shadow: 0 0 0 4px rgba(214, 69, 69, 0.12);
+      }
+
+      .demo-field.is-invalid .demo-error {
+        display: block;
+      }
+
+      .demo-submit {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+        width: 100%;
+        height: 54px;
+        margin-top: 0.4rem;
+        border: 0;
+        border-radius: 12px;
+        background: #1182cf;
+        color: #ffffff;
+        font: inherit;
+        font-size: 1.02rem;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 14px 28px rgba(17, 130, 207, 0.25);
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease,
+          background-color 0.2s ease;
+      }
+
+      .demo-submit:hover {
+        transform: translateY(-1px);
+        background: #0b5f95;
+        box-shadow: 0 18px 32px rgba(17, 130, 207, 0.32);
+      }
+
+      .demo-submit:focus-visible {
+        outline: 3px solid rgba(17, 130, 207, 0.35);
+        outline-offset: 3px;
+      }
+
+      .demo-submit-icon {
+        transition: transform 0.2s ease;
+      }
+
+      .demo-submit:hover .demo-submit-icon {
+        transform: translateX(3px);
+      }
+
+      .demo-spinner {
+        display: none;
+        width: 18px;
+        height: 18px;
+        border: 2px solid rgba(255, 255, 255, 0.4);
+        border-top-color: #ffffff;
+        border-radius: 50%;
+        animation: demo-spin 0.8s linear infinite;
+      }
+
+      .demo-submit.is-loading {
+        cursor: progress;
+        opacity: 0.9;
+        transform: none;
+      }
+
+      .demo-submit.is-loading .demo-submit-icon {
+        display: none;
+      }
+
+      .demo-submit.is-loading .demo-spinner {
+        display: inline-block;
+      }
+
+      @keyframes demo-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .demo-success {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem 0.5rem;
+        text-align: center;
+      }
+
+      .demo-success[hidden],
+      .demo-form[hidden] {
+        display: none;
+      }
+
+      .demo-success-icon {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 76px;
+        height: 76px;
+        margin-bottom: 1.4rem;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #8cc63f 0%, #5ea82b 100%);
+        box-shadow: 0 14px 28px rgba(140, 198, 63, 0.35);
+      }
+
+      .demo-success-icon::before,
+      .demo-success-icon::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 2px solid rgba(140, 198, 63, 0.45);
+        opacity: 0;
+      }
+
+      .demo-success-icon svg {
+        width: 44px;
+        height: 44px;
+      }
+
+      .demo-success-check {
+        stroke: #ffffff;
+        stroke-width: 4.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-dasharray: 40;
+        stroke-dashoffset: 40;
+      }
+
+      .demo-success.is-shown .demo-success-icon {
+        animation: demo-pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+      }
+
+      .demo-success.is-shown .demo-success-icon::before {
+        animation: demo-ripple 1.6s ease-out 0.4s 2;
+      }
+
+      .demo-success.is-shown .demo-success-icon::after {
+        animation: demo-ripple 1.6s ease-out 0.9s 2;
+      }
+
+      .demo-success.is-shown .demo-success-check {
+        animation: demo-draw 0.45s ease-out 0.4s forwards;
+      }
+
+      .demo-success.is-shown h3 {
+        animation: demo-rise 0.5s ease-out 0.55s both;
+      }
+
+      .demo-success.is-shown p {
+        animation: demo-rise 0.5s ease-out 0.7s both;
+      }
+
+      .demo-success-timer {
+        width: 160px;
+        height: 4px;
+        margin-top: 2rem;
+        overflow: hidden;
+        border-radius: 4px;
+        background: #e8eef4;
+      }
+
+      .demo-success-timer span {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #1182cf, #8cc63f);
+        transform-origin: left center;
+      }
+
+      .demo-success.is-shown .demo-success-timer {
+        animation: demo-rise 0.5s ease-out 0.85s both;
+      }
+
+      .demo-success.is-shown .demo-success-timer span {
+        animation: demo-countdown 8s linear forwards;
+      }
+
+      @keyframes demo-pop {
+        0% {
+          transform: scale(0);
+          opacity: 0;
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      @keyframes demo-ripple {
+        0% {
+          transform: scale(1);
+          opacity: 0.8;
+        }
+        100% {
+          transform: scale(1.8);
+          opacity: 0;
+        }
+      }
+
+      @keyframes demo-draw {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+
+      @keyframes demo-rise {
+        0% {
+          transform: translateY(12px);
+          opacity: 0;
+        }
+        100% {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      @keyframes demo-countdown {
+        from {
+          transform: scaleX(1);
+        }
+        to {
+          transform: scaleX(0);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .demo-success.is-shown *,
+        .demo-success.is-shown *::before,
+        .demo-success.is-shown *::after {
+          animation: none !important;
+        }
+
+        .demo-success-check {
+          stroke-dashoffset: 0;
+        }
+      }
+
+      .demo-success h3 {
+        margin: 0 0 0.5rem;
+        color: var(--demo-ink);
+        font-size: 1.6rem;
+        font-weight: 700;
+      }
+
+      .demo-success p {
+        margin: 0 auto 0;
+        max-width: 26rem;
+        color: var(--demo-muted);
+        line-height: 1.55;
+      }
+
+      .demo-botcheck {
+        display: none !important;
+      }
+
+      .demo-form-alert {
+        margin: 0;
+        padding: 0.8rem 1rem;
+        border: 1px solid rgba(214, 69, 69, 0.3);
+        border-radius: 10px;
+        background: #fff5f5;
+        color: #b23a3a;
+        font-size: 0.9rem;
+      }
+
+      .demo-form-alert[hidden] {
+        display: none;
+      }
+
+      @media (max-width: 767px) {
+        .demo-form-card {
+          padding: 2rem 1.25rem 1.5rem;
+          border-radius: 16px;
+        }
+
+        .demo-form-row {
+          grid-template-columns: 1fr;
+        }
+
+        .demo-form-title {
+          font-size: 1.65rem;
+        }
+      }
+
+      /* ---- Contact page layout ---- */
+      .demo-field label {
+        margin: 0;
+      }
+      .ct-container {
+        width: min(1180px, 100% - 3rem);
+        margin: 0 auto;
+      }
+
+      /* Header band */
+      .ct-hero {
+        position: relative;
+        overflow: hidden;
+        /* Clears the fixed site navigation bar. */
+        padding: calc(76px + 4rem) 0 9.5rem;
+        background:
+          radial-gradient(50% 80% at 90% 10%, rgba(140, 198, 63, 0.22), transparent 60%),
+          radial-gradient(45% 70% at 5% 100%, rgba(17, 130, 207, 0.35), transparent 60%),
+          linear-gradient(135deg, #0a1f3d 0%, #0b4f80 55%, #0b5f95 100%);
+        color: #ffffff;
+      }
+      .ct-hero::after {
+        /* Faint dot grid for texture. */
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+        background-size: 22px 22px;
+        mask-image: linear-gradient(180deg, transparent, #000 30%, #000 70%, transparent);
+        pointer-events: none;
+      }
+      .ct-hero .ct-container {
+        position: relative;
+        z-index: 1;
+      }
+      .ct-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.4rem 0.85rem;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        color: #d6ecfb;
+        font-size: 0.82rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .ct-eyebrow i {
+        color: #a5d86a;
+      }
+      .ct-title {
+        margin: 1.1rem 0 0.9rem;
+        color: #ffffff;
+        font-size: clamp(2.3rem, 4.2vw, 3.4rem);
+        line-height: 1.08;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      .ct-lead {
+        margin: 0;
+        max-width: 38rem;
+        color: rgba(255, 255, 255, 0.82);
+        font-size: 1.12rem;
+        line-height: 1.6;
+      }
+
+      /* Cards overlap the bottom of the header band */
+      .ct-main {
+        position: relative;
+        /* flow-root keeps the cards' negative margin inside this section, so its
+           background does not slide up over the header band. */
+        display: flow-root;
+        padding: 0 0 5rem;
+        background: linear-gradient(180deg, #f5f8fc 0%, #ffffff 40%);
+      }
+      .ct-grid {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+        gap: 1.75rem;
+        align-items: start;
+        margin-top: -6.5rem;
+      }
+
+      /* Contact information panel */
+      .ct-info {
+        background: #ffffff;
+        border: 1px solid #e3ebf3;
+        border-radius: 20px;
+        padding: 2.25rem 2rem 2rem;
+        box-shadow:
+          0 24px 60px rgba(11, 95, 149, 0.12),
+          0 2px 6px rgba(16, 35, 58, 0.05);
+      }
+      .ct-info-title {
+        margin: 0 0 0.35rem;
+        color: #10233a;
+        font-size: 1.45rem;
+        font-weight: 700;
+      }
+      .ct-info-sub {
+        margin: 0 0 1.25rem;
+        color: #5b6b7f;
+        font-size: 0.95rem;
+        line-height: 1.55;
+      }
+      .ct-card {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 1.1rem 0.75rem;
+        margin: 0 -0.75rem;
+        border-top: 1px solid #edf2f7;
+        border-radius: 12px;
+        color: inherit;
+        text-decoration: none;
+        transition: background-color 0.2s ease;
+      }
+      .ct-info-sub + .ct-card {
+        border-top: 0;
+      }
+      .ct-card:hover {
+        background: #f5f9fd;
+      }
+      .ct-card:hover + .ct-card {
+        border-top-color: transparent;
+      }
+      .ct-card:focus-visible {
+        outline: 3px solid rgba(17, 130, 207, 0.35);
+        outline-offset: 0;
+      }
+      .ct-card-icon {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: rgba(17, 130, 207, 0.1);
+        color: #1182cf;
+        font-size: 1.05rem;
+      }
+      .ct-card-body {
+        flex: 1;
+        min-width: 0;
+        display: grid;
+        gap: 0.25rem;
+      }
+      .ct-card-label {
+        color: #7a8aa0;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .ct-card-value {
+        color: #10233a;
+        font-size: 1rem;
+        font-weight: 600;
+        word-break: break-word;
+      }
+      .ct-card-address {
+        font-weight: 500;
+        line-height: 1.55;
+        color: #33475e;
+      }
+      .ct-card-arrow {
+        flex: none;
+        margin-top: 0.9rem;
+        color: #a9b8c8;
+        font-size: 0.85rem;
+        transition: color 0.2s ease, transform 0.2s ease;
+      }
+      .ct-card:hover .ct-card-arrow {
+        color: #1182cf;
+        transform: translateX(2px);
+      }
+
+      /* Demo call-out inside the panel */
+      .ct-demo {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1.25rem;
+        padding: 1.25rem;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #0b5f95 0%, #1182cf 100%);
+        color: #ffffff;
+      }
+      .ct-demo-icon {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.16);
+        font-size: 1rem;
+      }
+      .ct-demo strong {
+        display: block;
+        font-size: 1.02rem;
+      }
+      .ct-demo p {
+        margin: 0.3rem 0 0.75rem;
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 0.9rem;
+        line-height: 1.5;
+      }
+      .ct-demo-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.5rem 0.9rem;
+        border-radius: 10px;
+        background: #ffffff;
+        color: #0b5f95;
+        font-weight: 700;
+        font-size: 0.88rem;
+        text-decoration: none;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .ct-demo-link:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 8px 18px rgba(10, 31, 61, 0.25);
+      }
+
+      /* Form card sits level with the panel */
+      .ct-grid .demo-form-card {
+        padding: 2.25rem 2.25rem 2rem;
+      }
+
+      @media (max-width: 991px) {
+        .ct-grid {
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
+          margin-top: -5rem;
+        }
+        .ct-hero {
+          padding: calc(76px + 2.5rem) 0 7.5rem;
+        }
+        .ct-grid .demo-form-card {
+          order: -1;
+        }
+      }
+      @media (max-width: 767px) {
+        .ct-info {
+          padding: 1.75rem 1.25rem 1.25rem;
+        }
+        .ct-grid .demo-form-card {
+          padding: 2rem 1.25rem 1.5rem;
+        }
+      }
+    </style>
   </head>
   <body>
     <div class="page-wrapper">
@@ -614,323 +1321,273 @@
             </div>
           </div>
         </nav>
-        <section class="section is-providers-hero">
-          <div class="content">
-            <div class="container-padding-global">
-              <div class="section-wrapper is-providers-hero">
-                <div class="hero-page-label no-padding">
-                  <h1 class="display-size-s ch-16">
-                    Thanks for your interest in BrainFx AI Inc.
-                  </h1>
-                </div>
-              </div>
-            </div>
+        <section class="ct-hero">
+          <div class="ct-container">
+            <span class="ct-eyebrow"><i class="fa-solid fa-headset"></i> Contact us</span>
+            <h1 class="ct-title">Get in touch with BrainFx</h1>
+            <p class="ct-lead">
+              Questions about our assessments, pricing, or partnerships? Send
+              us a message and our team will get back to you.
+            </p>
           </div>
         </section>
-        <section class="section">
-          <div class="content">
-            <div class="container-padding-global">
-              <div class="section-wrapper is-our-story">
-                <div class="_2-col-grid is-contant-form custom">
-                  <div class="contact-info-wrap">
-                    <div class="contact-links-top">
-                      <!-- <a
-                        href="tel:844-427-2463"
-                        class="contact-links w-inline-block"
-                        ><div class="contact-btn-icon">
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="100%"
-                            viewbox="0 0 22 22"
-                            fill="none"
-                            class="contact-icon"
-                          >
-                            <path
-                              d="M3 7.03078C3 6.80544 3.01906 6.57844 3.06544 6.35792C3.07746 6.30073 3.09029 6.24402 3.10458 6.18828C3.21752 5.75732 3.43085 5.37657 3.74876 5.05858C4.42984 4.3815 5.11092 3.70442 5.78783 3.02734C5.78932 3.02585 5.79091 3.02447 5.7926 3.0232C5.81035 3.00989 5.83518 3.01166 5.85087 3.02734C7.18962 4.36645 8.52858 5.70578 9.89827 7.07971C9.94904 7.13063 9.9277 7.20019 9.87686 7.25105C9.25359 7.86611 8.63033 8.48536 8.01124 9.1046C7.67242 9.43933 7.65569 9.6067 7.9485 9.97908C8.96078 11.272 10.0358 12.5063 11.3409 13.5188C11.5835 13.7071 11.8303 13.8912 12.0771 14.0711C12.3741 14.2887 12.5665 14.2678 12.8342 14.0084C13.4784 13.3682 14.1268 12.7322 14.771 12.0962C14.8208 12.0464 14.9012 12.0507 14.951 12.1005C16.086 13.2357 17.2181 14.3653 18.3451 15.4917C18.709 15.8553 18.7195 16.4479 18.3558 16.8117C17.9041 17.2594 17.4439 17.7029 16.9963 18.1548C16.5153 18.636 15.9422 18.9079 15.2688 18.9749C15.2087 18.9835 15.1501 19 15.0894 19C14.9637 19 14.8368 19 14.7108 19C14.6284 19 14.5464 18.9911 14.4656 18.9749C14.1435 18.9121 13.8173 18.8703 13.5035 18.7866C12.3783 18.477 11.3744 17.9247 10.4207 17.2636C8.14928 15.6904 6.26275 13.7406 4.7234 11.4561C4.07503 10.4937 3.52288 9.47699 3.20497 8.35146C3.14494 8.14403 3.10448 7.93125 3.06503 7.71777C3.02306 7.49064 3 7.26175 3 7.03078Z"
-                              fill="currentColor"
-                            ></path>
-                          </svg>
-                        </div>
-                        <div class="h5-size">844-427- 2463</div>
-                        
-                        </a
-                      > -->
-                      <a
-                        href="mailto:connect@brainfx.com"
-                        class="contact-links w-inline-block"
-                        ><div class="contact-btn-icon">
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="100%"
-                            viewbox="0 0 22 22"
-                            fill="none"
-                            class="contact-icon"
-                          >
-                            <path
-                              d="M2.00375 6.19748L10.9999 10.8622L19.9962 6.19742C19.9284 4.97201 18.9486 4 17.75 4H4.25C3.05133 4 2.07159 4.97204 2.00375 6.19748Z"
-                              fill="currentColor"
-                            ></path>
-                            <path
-                              d="M20 8.80422L10.9999 13.4709L2 8.80428V15.6667C2 16.9553 3.00736 18 4.25 18H17.75C18.9926 18 20 16.9553 20 15.6667V8.80422Z"
-                              fill="currentColor"
-                            ></path>
-                          </svg>
-                        </div>
-                        <div class="h5-size">connect@brainfx.com</div></a
-                      >
-                    </div>
-                    <div class="contact-links-bottom">
-                      <a
-                        href="https://www.google.com/maps/place/1200+Bay+St.+Suite%23202,+Toronto,+ON+M5R+2A5,+Canada/@43.6699987,-79.3924224,17z/data=!3m1!4b1!4m6!3m5!1s0x882b34afc0b48151:0x2a1c707a07566a53!8m2!3d43.6699987!4d-79.3898475!16s%2Fg%2F11htm585j7?entry=ttu&g_ep=EgoyMDI1MDYxNS4wIKXMDSoASAFQAw%3D%3D"
-                        target="_blank"
-                        class="contact-links w-inline-block"
-                        ><div class="contact-btn-icon">
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="100%"
-                            viewbox="0 0 18 22"
-                            fill="none"
-                            class="contact-icon"
-                          >
-                            <path
-                              d="M7.27208 19.9934C7.82758 20.4517 8.40692 20.8706 9 21.2795C9.59436 20.876 10.1709 20.4469 10.7279 19.9934C11.6565 19.2309 12.5304 18.4042 13.3432 17.5193C15.2168 15.4705 17.25 12.5005 17.25 9.16663C17.25 8.08322 17.0366 7.01042 16.622 6.00949C16.2074 5.00855 15.5997 4.09908 14.8336 3.33299C14.0675 2.56691 13.1581 1.95922 12.1571 1.54462C11.1562 1.13002 10.0834 0.916626 9 0.916626C7.91659 0.916626 6.8438 1.13002 5.84286 1.54462C4.84193 1.95922 3.93245 2.56691 3.16637 3.33299C2.40029 4.09908 1.7926 5.00855 1.37799 6.00949C0.963392 7.01042 0.75 8.08322 0.75 9.16663C0.75 12.5005 2.78317 15.4696 4.65683 17.5193C5.46957 18.4045 6.34347 19.2306 7.27208 19.9934ZM9 12.1458C8.20988 12.1458 7.45211 11.8319 6.89341 11.2732C6.33471 10.7145 6.02083 9.95675 6.02083 9.16663C6.02083 8.3765 6.33471 7.61874 6.89341 7.06004C7.45211 6.50133 8.20988 6.18746 9 6.18746C9.79012 6.18746 10.5479 6.50133 11.1066 7.06004C11.6653 7.61874 11.9792 8.3765 11.9792 9.16663C11.9792 9.95675 11.6653 10.7145 11.1066 11.2732C10.5479 11.8319 9.79012 12.1458 9 12.1458Z"
-                              fill="currentColor"
-                            ></path>
-                          </svg>
-                        </div>
-                        <div class="contant-location-wrap">
-                          <div class="h5-size">Canada Office</div>
-                          <div class="h6-size txt-regular">
-                            2000 Argentia Rd,<br />
-                            Unit 105, plaza 5,<br />
-                            Mississauga, ON, L5N 1W1
-                          </div>
-                        </div></a
-                      ><a
-                        href="https://www.google.com/maps/place/204+Ark+Rd+Ste+208-O,+Mt+Laurel+Township,+NJ+08054,+USA/@39.9695785,-74.8758778,667m/data=!3m2!1e3!4b1!4m6!3m5!1s0x89c149f86e155555:0x428f38db8bf73fcf!8m2!3d39.9695785!4d-74.8733029!16s%2Fg%2F11q1s3rdk1?entry=ttu&g_ep=EgoyMDI2MDcyOS4wIKXMDSoASAFQAw%3D%3D"
-                        target="_blank"
-                        class="contact-links w-inline-block"
-                        ><div class="contact-btn-icon">
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="100%"
-                            viewbox="0 0 18 22"
-                            fill="none"
-                            class="contact-icon"
-                          >
-                            <path
-                              d="M7.27208 19.9934C7.82758 20.4517 8.40692 20.8706 9 21.2795C9.59436 20.876 10.1709 20.4469 10.7279 19.9934C11.6565 19.2309 12.5304 18.4042 13.3432 17.5193C15.2168 15.4705 17.25 12.5005 17.25 9.16663C17.25 8.08322 17.0366 7.01042 16.622 6.00949C16.2074 5.00855 15.5997 4.09908 14.8336 3.33299C14.0675 2.56691 13.1581 1.95922 12.1571 1.54462C11.1562 1.13002 10.0834 0.916626 9 0.916626C7.91659 0.916626 6.8438 1.13002 5.84286 1.54462C4.84193 1.95922 3.93245 2.56691 3.16637 3.33299C2.40029 4.09908 1.7926 5.00855 1.37799 6.00949C0.963392 7.01042 0.75 8.08322 0.75 9.16663C0.75 12.5005 2.78317 15.4696 4.65683 17.5193C5.46957 18.4045 6.34347 19.2306 7.27208 19.9934ZM9 12.1458C8.20988 12.1458 7.45211 11.8319 6.89341 11.2732C6.33471 10.7145 6.02083 9.95675 6.02083 9.16663C6.02083 8.3765 6.33471 7.61874 6.89341 7.06004C7.45211 6.50133 8.20988 6.18746 9 6.18746C9.79012 6.18746 10.5479 6.50133 11.1066 7.06004C11.6653 7.61874 11.9792 8.3765 11.9792 9.16663C11.9792 9.95675 11.6653 10.7145 11.1066 11.2732C10.5479 11.8319 9.79012 12.1458 9 12.1458Z"
-                              fill="currentColor"
-                            ></path>
-                          </svg>
-                        </div>
-                        <div class="contant-location-wrap">
-                          <div class="h5-size">US Office</div>
-                          <div class="h6-size txt-regular">
-                            204 Ark Road,<br />Suite 208-O,<br />Mount Laurel,
-                            NJ 08054
-                          </div>
-                        </div></a
-                      >
-                    </div>
-                  </div>
-                  <!-- <div class="contant-from-wrap">
-                    <div class="contact-form-header">
-                      <div class="h1-size">General inquiry</div>
-                      <div class="p-size">
-                        Request a Demo with us to learn more
-                      </div>
-                    </div>
-                    <div class="form-contact w-form">
-                      <form
-                        action="https://api.web3forms.com/submit"
-                        method="POST"
-                        id="wf-form-Contact-Form"
-                        class="form-elements-wrap is-contact-form"
-                      >
-                        <input
-                          type="hidden"
-                          name="access_key"
-                          value="0e2dadf4-eef2-44e1-847e-7754a72df47c"
-                        />
-                        <input
-                          type="hidden"
-                          name="subject"
-                          id="form-subject"
-                          value="Request a Demo Request"
-                        />
+        <section class="ct-main">
+          <div class="ct-container ct-grid">
+            <aside class="ct-info" aria-label="Contact information">
+              <h2 class="ct-info-title">Contact information</h2>
+              <p class="ct-info-sub">
+                Reach us by email or visit one of our offices.
+              </p>
 
-                        <div class="_2-col-form-wrap">
-                          <input
-                            class="form-txt-field w-input"
-                            maxlength="256"
-                            name="first_name"
-                            placeholder="First name"
-                            id="name"
-                            0
-                            type="text"
-                            required
-                          />
-                          <input
-                            class="form-txt-field w-input"
-                            maxlength="256"
-                            name="last_name"
-                            placeholder="Last name"
-                            type="text"
-                            required
-                          />
-                        </div>
+              <a class="ct-card" href="mailto:connect@brainfx.com">
+                <span class="ct-card-icon"><i class="fa-regular fa-envelope"></i></span>
+                <span class="ct-card-body">
+                  <span class="ct-card-label">Email</span>
+                  <span class="ct-card-value">connect@brainfx.com</span>
+                </span>
+                <i class="fa-solid fa-arrow-right ct-card-arrow" aria-hidden="true"></i>
+              </a>
 
-                        <div class="_2-col-form-wrap">
-                          <input
-                            class="form-txt-field w-input"
-                            maxlength="256"
-                            name="email"
-                            placeholder="Email"
-                            type="email"
-                            required
-                          />
-                          <input
-                            class="form-txt-field w-input"
-                            maxlength="256"
-                            name="telephone"
-                            placeholder="Telephone"
-                            type="tel"
-                            required
-                          />
-                        </div>
+              <a
+                class="ct-card"
+                href="https://www.google.com/maps/place/1200+Bay+St.+Suite%23202,+Toronto,+ON+M5R+2A5,+Canada/@43.6699987,-79.3924224,17z/data=!3m1!4b1!4m6!3m5!1s0x882b34afc0b48151:0x2a1c707a07566a53!8m2!3d43.6699987!4d-79.3898475!16s%2Fg%2F11htm585j7?entry=ttu&g_ep=EgoyMDI1MDYxNS4wIKXMDSoASAFQAw%3D%3D"
+                target="_blank"
+                rel="noopener"
+              >
+                <span class="ct-card-icon"><i class="fa-solid fa-location-dot"></i></span>
+                <span class="ct-card-body">
+                  <span class="ct-card-label">Canada Office</span>
+                  <span class="ct-card-value ct-card-address">
+                    2000 Argentia Rd, Unit 105, Plaza 5<br />
+                    Mississauga, ON L5N 1W1
+                  </span>
+                </span>
+                <i class="fa-solid fa-arrow-up-right-from-square ct-card-arrow" aria-hidden="true"></i>
+              </a>
 
-                        <input
-                          class="form-txt-field w-input"
-                          maxlength="256"
-                          name="job_role"
-                          placeholder="Job role"
-                          type="text"
-                        />
-                        <input
-                          class="form-txt-field w-input"
-                          maxlength="256"
-                          name="organization"
-                          placeholder="Organization / Institution"
-                          type="text"
-                          required
-                        />
+              <a
+                class="ct-card"
+                href="https://www.google.com/maps/place/204+Ark+Rd+Ste+208-O,+Mt+Laurel+Township,+NJ+08054,+USA/@39.9695785,-74.8758778,667m/data=!3m2!1e3!4b1!4m6!3m5!1s0x89c149f86e155555:0x428f38db8bf73fcf!8m2!3d39.9695785!4d-74.8733029!16s%2Fg%2F11q1s3rdk1?entry=ttu&g_ep=EgoyMDI2MDcyOS4wIKXMDSoASAFQAw%3D%3D"
+                target="_blank"
+                rel="noopener"
+              >
+                <span class="ct-card-icon"><i class="fa-solid fa-location-dot"></i></span>
+                <span class="ct-card-body">
+                  <span class="ct-card-label">US Office</span>
+                  <span class="ct-card-value ct-card-address">
+                    204 Ark Road, Suite 208-O<br />
+                    Mount Laurel, NJ 08054
+                  </span>
+                </span>
+                <i class="fa-solid fa-arrow-up-right-from-square ct-card-arrow" aria-hidden="true"></i>
+              </a>
 
-                        <textarea
-                          name="message"
-                          maxlength="5000"
-                          placeholder="Please explain the situation or problem you are trying to address"
-                          class="form-message-area w-input"
-                          required
-                        ></textarea>
-
-                        <input
-                          type="submit"
-                          class="submit-button w-button"
-                          value="Submit"
-                        />
-                      </form>
-                      <script>
-                        // Update subject dynamically as user types their name
-                        const nameInput = document.getElementById("name");
-                        const subjectInput =
-                          document.getElementById("form-subject");
-
-                        nameInput.addEventListener("input", () => {
-                          subjectInput.value =
-                            "Request a Demo Request from " + nameInput.value;
-                        });
-                      </script>
-                      <div class="contact-sucess-message-form w-form-done">
-                        <div class="success-message-wrap">
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="100%"
-                            viewbox="0 0 90 90"
-                            fill="none"
-                            class="success-icon"
-                          >
-                            <path
-                              d="M40.3343 1.61701C43.0805 -0.539004 46.9195 -0.539003 49.6657 1.61701L56.5812 7.04628C57.8366 8.03189 59.3649 8.59525 60.9521 8.65751L69.6956 9.00047C73.1676 9.13666 76.1084 11.6358 76.8438 15.0752L78.6955 23.7363C79.0317 25.3086 79.8449 26.7351 81.0213 27.8161L87.5015 33.7708C90.0748 36.1354 90.7414 39.9644 89.1218 43.0778L85.0434 50.9181C84.303 52.3414 84.0206 53.9635 84.2357 55.5575L85.4205 64.3376C85.891 67.8243 83.9715 71.1914 80.7548 72.5221L72.6545 75.873C71.184 76.4814 69.9381 77.5401 69.0913 78.9012L64.4263 86.3985C62.5738 89.3757 58.9664 90.7055 55.6577 89.6308L47.3257 86.9244C45.8132 86.4331 44.1868 86.4331 42.6743 86.9244L34.3423 89.6308C31.0336 90.7055 27.4262 89.3757 25.5737 86.3985L20.9088 78.9012C20.0619 77.5401 18.816 76.4814 17.3455 75.873L9.24521 72.5221C6.02851 71.1914 4.10904 67.8243 4.57953 64.3377L5.76433 55.5575C5.97941 53.9635 5.69699 52.3414 4.95661 50.9181L0.878162 43.0778C-0.741426 39.9644 -0.0748038 36.1354 2.49853 33.7708L8.97871 27.8161C10.1551 26.7351 10.9683 25.3086 11.3045 23.7363L13.1562 15.0752C13.8916 11.6358 16.8324 9.13666 20.3044 9.00047L29.0479 8.65751C30.6351 8.59525 32.1634 8.03189 33.4188 7.04628L40.3343 1.61701Z"
-                              fill="currentColor"
-                              class="check-success-bgr"
-                            ></path>
-                            <path
-                              fill-rule="evenodd"
-                              clip-rule="evenodd"
-                              d="M64.6875 35.8933L38.7912 61.875L22.5 45.5302L27.4396 40.5743L38.7912 51.9633L59.7479 30.9375L64.6875 35.8933Z"
-                              fill="currentColor"
-                              class="check-success-icon"
-                            ></path>
-                          </svg>
-                          <div class="h1-size txt-light ch-18">
-                            Thank you for submitting your request!
-                          </div>
-                          <div class="h4-size txt-light ch-18">
-                            We&#x27;ll contact you shortly to answer your
-                            request.
-                          </div>
-                        </div>
-                      </div>
-                      <div class="error-message-form w-form-fail">
-                        <div class="error-message-wrap">
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="100%"
-                            viewbox="0 0 86 86"
-                            fill="none"
-                            class="error-message-icon"
-                          >
-                            <circle
-                              cx="43"
-                              cy="43"
-                              r="43"
-                              fill="currentColor"
-                            ></circle>
-                            <path
-                              d="M30.7148 30.7144L55.2863 55.2858"
-                              stroke="currentColor"
-                              stroke-width="6"
-                              stroke-linecap="square"
-                              stroke-linejoin="round"
-                              class="error-x-icon"
-                            ></path>
-                            <path
-                              d="M55.2852 30.7144L30.7137 55.2858"
-                              stroke="currentColor"
-                              stroke-width="6"
-                              stroke-linecap="square"
-                              stroke-linejoin="round"
-                              class="error-x-icon"
-                            ></path>
-                          </svg>
-                          <div class="h6-size ch-30">
-                            Oops! Something went wrong while submitting the
-                            form.
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div> -->
-
-                  <iframe
-                    src="https://forms.zohopublic.ca/brainfxinc1/form/ContactSalesForm/formperma/SwEam6_6YrpBTMznNuQH5_UveWQv437ZSaG1QVrxC3c"
-                    src=""
-                    width="100%"
-                    height="96%"
-                    style="
-                      border: 0;
-                      border-radius: 9px;
-                      overflow: hidden;
-                      height: 840px;
-                    "
-                    allowfullscreen=""
-                    loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade"
-                  ></iframe>
+              <div class="ct-demo">
+                <span class="ct-demo-icon"><i class="fa-solid fa-calendar-check"></i></span>
+                <div>
+                  <strong>Looking for a demo?</strong>
+                  <p>See BrainFx in action with a walkthrough tailored to your practice.</p>
+                  <a href="request-a-demo.html" class="ct-demo-link">Request a demo <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
               </div>
+            </aside>
+
+            <div class="demo-form-card" id="inquiry-form-card">
+              <div class="demo-form-head">
+                <span class="demo-form-badge"
+                  ><i class="fa-solid fa-envelope-open-text"></i> Send us a message</span
+                >
+                <h2 class="demo-form-title">General Inquiry</h2>
+                <p class="demo-form-sub">
+                  Get in touch with us to learn more.
+                </p>
+              </div>
+
+              <form
+                id="inquiry-form"
+                class="demo-form"
+                action="https://api.web3forms.com/submit"
+                method="POST"
+                novalidate
+              >
+                <input type="hidden" name="access_key" value="99eb91e2-7415-448a-9224-76c15004c5ff" />
+                <input type="hidden" name="subject" id="inquiry-subject" value="New General Inquiry submission" />
+                <input type="hidden" name="from_name" value="BrainFx Website" />
+                <input type="hidden" name="form_type" value="General Inquiry" />
+                <input type="hidden" name="name" id="inquiry-fullname" value="" />
+                <input type="checkbox" name="botcheck" class="demo-botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+                <div class="demo-form-row">
+                  <div class="demo-field">
+                    <label for="inquiry-first">First name <span aria-hidden="true">*</span></label>
+                    <div class="demo-input">
+                      <i class="fa-regular fa-user"></i>
+                      <input id="inquiry-first" name="first_name" type="text" maxlength="255" autocomplete="given-name" placeholder="Jane" required />
+                    </div>
+                    <p class="demo-error">Please enter your first name.</p>
+                  </div>
+                  <div class="demo-field">
+                    <label for="inquiry-last">Last name <span aria-hidden="true">*</span></label>
+                    <div class="demo-input">
+                      <i class="fa-regular fa-user"></i>
+                      <input id="inquiry-last" name="last_name" type="text" maxlength="255" autocomplete="family-name" placeholder="Smith" required />
+                    </div>
+                    <p class="demo-error">Please enter your last name.</p>
+                  </div>
+                </div>
+
+                <div class="demo-form-row">
+                  <div class="demo-field">
+                    <label for="inquiry-email">Work email <span aria-hidden="true">*</span></label>
+                    <div class="demo-input">
+                      <i class="fa-regular fa-envelope"></i>
+                      <input id="inquiry-email" name="email" type="email" maxlength="255" autocomplete="email" placeholder="jane@clinic.com" required />
+                    </div>
+                    <p class="demo-error">Please enter a valid email address.</p>
+                  </div>
+                  <div class="demo-field">
+                    <label for="inquiry-phone">Phone <span aria-hidden="true">*</span></label>
+                    <div class="demo-input">
+                      <i class="fa-solid fa-phone"></i>
+                      <input id="inquiry-phone" name="phone" type="tel" maxlength="20" autocomplete="tel" placeholder="(555) 123-4567" pattern="[0-9+()\-.\s]{7,20}" required />
+                    </div>
+                    <p class="demo-error">Please enter a valid phone number.</p>
+                  </div>
+                </div>
+
+                <div class="demo-form-row">
+                  <div class="demo-field">
+                    <label for="inquiry-role">Job role <span aria-hidden="true">*</span></label>
+                    <div class="demo-input">
+                      <i class="fa-solid fa-briefcase"></i>
+                      <input id="inquiry-role" name="job_role" type="text" maxlength="255" autocomplete="organization-title" placeholder="e.g. Therapist" required />
+                    </div>
+                    <p class="demo-error">Please enter your job role.</p>
+                  </div>
+                  <div class="demo-field">
+                    <label for="inquiry-org">Organization / Institution <span aria-hidden="true">*</span></label>
+                    <div class="demo-input">
+                      <i class="fa-regular fa-building"></i>
+                      <input id="inquiry-org" name="organization" type="text" maxlength="255" autocomplete="organization" placeholder="e.g. Northside Rehab" required />
+                    </div>
+                    <p class="demo-error">Please enter your organization.</p>
+                  </div>
+                </div>
+
+                <div class="demo-field">
+                  <label for="inquiry-message">How can we help? <span aria-hidden="true">*</span></label>
+                  <textarea id="inquiry-message" name="message" rows="4" maxlength="5000" placeholder="Tell us what you'd like to know about BrainFx." required></textarea>
+                  <p class="demo-error">Please add a few details so we can help.</p>
+                </div>
+
+                <p class="demo-form-alert" id="inquiry-form-alert" role="alert" hidden>
+                  Sorry, something went wrong while sending your message.
+                  Please try again in a moment.
+                </p>
+
+                <button type="submit" class="demo-submit">
+                  <span class="demo-submit-label">Send message</span>
+                  <i class="fa-solid fa-arrow-right demo-submit-icon"></i>
+                  <span class="demo-spinner" aria-hidden="true"></span>
+                </button>
+              </form>
+
+              <div class="demo-success" id="inquiry-success" role="status" aria-live="polite" hidden>
+                <div class="demo-success-icon">
+                  <svg viewBox="0 0 52 52" aria-hidden="true">
+                    <path class="demo-success-check" fill="none" d="M15 27l7.5 7.5L38 19" />
+                  </svg>
+                </div>
+                <h3>Thank you for reaching out!</h3>
+                <p>Our team will get back to you shortly.</p>
+                <div class="demo-success-timer" aria-hidden="true"><span></span></div>
+              </div>
             </div>
+
+            <script>
+              (function () {
+                var form = document.getElementById("inquiry-form");
+                var success = document.getElementById("inquiry-success");
+                var alertBox = document.getElementById("inquiry-form-alert");
+                var button = form.querySelector(".demo-submit");
+                var fields = form.querySelectorAll(".demo-field input, .demo-field textarea");
+
+                function checkField(field) {
+                  var wrap = field.closest(".demo-field");
+                  if (field.type !== "email" && field.value.trim() === "") field.value = "";
+                  var ok = field.checkValidity();
+                  wrap.classList.toggle("is-invalid", !ok);
+                  field.setAttribute("aria-invalid", ok ? "false" : "true");
+                  return ok;
+                }
+
+                fields.forEach(function (field) {
+                  field.addEventListener("blur", function () {
+                    if (field.value !== "") checkField(field);
+                  });
+                  field.addEventListener("input", function () {
+                    if (field.closest(".demo-field").classList.contains("is-invalid")) checkField(field);
+                  });
+                });
+
+                function setLoading(isLoading) {
+                  button.disabled = isLoading;
+                  button.classList.toggle("is-loading", isLoading);
+                }
+
+                form.addEventListener("submit", function (event) {
+                  event.preventDefault();
+                  alertBox.hidden = true;
+
+                  var firstBad = null;
+                  fields.forEach(function (field) {
+                    if (!checkField(field) && !firstBad) firstBad = field;
+                  });
+                  if (firstBad) {
+                    firstBad.focus();
+                    return;
+                  }
+
+                  var fullName = (form.first_name.value.trim() + " " + form.last_name.value.trim()).trim();
+                  document.getElementById("inquiry-fullname").value = fullName;
+                  document.getElementById("inquiry-subject").value = "General Inquiry from " + fullName;
+
+                  setLoading(true);
+                  fetch(form.action, {
+                    method: "POST",
+                    headers: { Accept: "application/json" },
+                    body: new FormData(form),
+                  })
+                    .then(function (response) {
+                      return response.json().catch(function () {
+                        return { success: false };
+                      });
+                    })
+                    .then(function (data) {
+                      if (!data || !data.success) throw new Error("Submit failed");
+                      success.style.minHeight = form.offsetHeight + "px";
+                      form.reset();
+                      form.hidden = true;
+                      success.hidden = false;
+                      void success.offsetWidth;
+                      success.classList.add("is-shown");
+                      setTimeout(function () {
+                        success.classList.remove("is-shown");
+                        success.hidden = true;
+                        success.style.minHeight = "";
+                        form.hidden = false;
+                      }, 8000);
+                      document.getElementById("inquiry-form-card").scrollIntoView({ behavior: "smooth", block: "start" });
+                    })
+                    .catch(function () {
+                      alertBox.hidden = false;
+                    })
+                    .then(function () {
+                      setLoading(false);
+                    });
+                });
+              })();
+            </script>
           </div>
         </section>
         <footer
