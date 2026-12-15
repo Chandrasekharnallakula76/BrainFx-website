@@ -142,7 +142,8 @@
           <div class="field full"><label for="apf_education">Education</label><input id="apf_education"></div>
           <div class="field full"><label for="apf_experience">Experience</label><input id="apf_experience" placeholder="10 years"></div>
           <div class="field full"><label for="apf_services">Services</label><input id="apf_services"></div>
-          <div class="field full"><label for="apf_calendlyLink">Calendly link</label><input id="apf_calendlyLink" placeholder="https://calendly.com/..."></div>
+          <!-- Calendly link is hidden from the form but kept, so saving never erases it. -->
+          <input type="hidden" id="apf_calendlyLink">
           <div class="field full"><label for="apf_shortDescription">Short description</label><textarea id="apf_shortDescription"></textarea></div>
         </div>
       </form>
@@ -173,6 +174,7 @@
 
   <div class="toast" id="apToast"></div>
   <script src="assets/brainfx-config.js"></script>
+  <script src="assets/brainfx-select.js"></script>
   <script src="assets/brainfx-admin-profiles.js"></script>
 </body>
 </html>

@@ -565,7 +565,6 @@
             <li>Practice city and province</li>
             <li>Specialties, services, and languages</li>
             <li>A short description for patients</li>
-            <li>Your Calendly link <em>(optional)</em></li>
           </ul>
           <a class="btn green" href="#profileForm">Start your profile</a>
         </aside>
@@ -603,8 +602,8 @@
                   <div>
                     <strong>Start getting bookings</strong
                     ><span
-                      >Approved profiles appear in the directory with Calendly
-                      booking.</span
+                      >Approved profiles appear in the directory and patients
+                      can send booking requests.</span
                     >
                   </div>
                 </div>
@@ -710,18 +709,6 @@
                     autocomplete="tel"
                     placeholder="Optional"
                   />
-                </div>
-                <div class="field">
-                  <label for="calendly">Calendly link</label>
-                  <input
-                    id="calendly"
-                    name="calendly"
-                    type="url"
-                    placeholder="https://calendly.com/..."
-                  />
-                  <span class="hint"
-                    >Where patients will book a time with you.</span
-                  >
                 </div>
               </div>
             </div>
@@ -920,6 +907,7 @@
     </main>
 
     <script src="assets/brainfx-config.js"></script>
+    <script src="assets/brainfx-select.js"></script>
     <script>
       window.BRAINFX_API =
         window.BRAINFX_API ||
@@ -1037,7 +1025,6 @@
             contactName: f.contactName,
             email: f.email,
             phone: f.phone,
-            calendlyLink: f.calendly,
             displayName: f.displayName,
             role: f.role,
             city: f.city,
